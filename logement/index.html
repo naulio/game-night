@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vote logement · Fafe Trip</title>
+<meta name="description" content="On choisit la maison du voyage ensemble : 5 maisons, une note chacun, résultat en direct.">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f7; --surface: #fff; --fill: #f5f5f7; --fill-2: #e8e8ed; --fill-3: #d2d2d7;
+    --text: #1d1d1f; --muted: #6e6e73; --muted-2: #86868b; --line: rgba(0,0,0,.08);
+    --accent: #0a62d8; --accent-soft: rgba(10,98,216,.09);
+    --green: #1a7f37; --green-mark: #34c759; --orange: #b25000; --orange-mark: #ff9f0a; --red: #d70015;
+    --shadow: 0 1px 1px rgba(0,0,0,.02), 0 2px 12px rgba(0,0,0,.05);
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.4; letter-spacing: -.011em; -webkit-font-smoothing: antialiased; overflow: hidden; display: flex; flex-direction: column; height: 100dvh; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: var(--accent); text-decoration: none; }
+
+  header { flex: none; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; }
+  header h1 { font-size: 20px; font-weight: 800; letter-spacing: -.04em; flex: 1; }
+  header h1 small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .live { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow); font-size: 12px; font-weight: 600; color: var(--muted); }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .live.on { color: var(--green); }
+  .live.off { color: var(--orange); }
+
+  .dots { flex: none; display: flex; justify-content: center; gap: 6px; padding: 2px 0 8px; }
+  .dots button { width: 8px; height: 8px; border-radius: 99px; background: var(--fill-3); transition: width .25s, background .25s; }
+  .dots button.on { width: 22px; background: var(--text); }
+  .dots button.voted:not(.on) { background: var(--accent); }
+
+  .deck { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .deck::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: center; padding: 0 14px 10px; overflow-y: auto; scrollbar-width: none; }
+  .slide::-webkit-scrollbar { display: none; }
+  .card { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+  .cover { --tone: #1f2a44; position: relative; padding: 18px 18px 16px; color: #fff; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; background-color: var(--tone);
+    background-image: linear-gradient(160deg, rgba(255,255,255,.18), rgba(255,255,255,0) 45%), linear-gradient(0deg, rgba(0,0,0,.28), rgba(0,0,0,0) 65%), repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px); }
+  .cover .num { position: absolute; top: 14px; left: 18px; font-size: 13px; font-weight: 700; opacity: .7; }
+  .cover .country { position: absolute; top: 12px; right: 14px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,.18); letter-spacing: .02em; }
+  .cover h2 { font-size: 26px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+  .cover p { margin-top: 4px; font-size: 14px; opacity: .85; }
+  .body { padding: 16px 16px 18px; display: grid; gap: 16px; }
+
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .price { background: var(--fill); border-radius: 14px; padding: 10px 10px 9px; display: grid; gap: 1px; }
+  .price span { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+  .price b { font-size: 19px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .price.main { background: var(--accent-soft); }
+  .price.main b { color: var(--accent); }
+  .note { font-size: 12.5px; color: var(--muted); }
+  .trust { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; }
+  .trust i { width: 8px; height: 8px; border-radius: 50%; background: var(--green-mark); flex: none; }
+  .trust.mid i { background: var(--orange-mark); }
+  .trust.low i { background: var(--red); }
+
+  h3 { font-size: 13px; font-weight: 700; color: var(--muted-2); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+  .facts { display: flex; gap: 8px; }
+  .facts div { flex: 1; text-align: center; background: var(--fill); border-radius: 12px; padding: 8px 4px; }
+  .facts b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+  .facts span { font-size: 11.5px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; font-weight: 500; padding: 5px 10px; border-radius: 99px; background: var(--fill); }
+  .chip.star { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .acts { list-style: none; display: grid; gap: 2px; }
+  .acts li { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .acts li:last-child { border-bottom: 0; }
+  .acts li span { flex: 1; }
+  .acts li b { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .warn { font-size: 13px; background: rgba(255,159,10,.12); color: #7a3d00; border-radius: 12px; padding: 9px 11px; }
+  .link { font-size: 14px; font-weight: 600; }
+
+  footer { flex: none; background: rgba(245,245,247,.88); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: grid; gap: 10px; }
+  .vote { display: flex; align-items: center; gap: 10px; }
+  .vote span { font-size: 13px; font-weight: 600; color: var(--muted); width: 64px; }
+  .stars { flex: 1; display: flex; justify-content: space-between; }
+  .stars button { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--surface); box-shadow: var(--shadow); transition: transform .15s, background .15s; }
+  .stars button:active { transform: scale(.92); }
+  .stars svg { width: 26px; height: 26px; fill: var(--fill-3); }
+  .stars button.on svg { fill: #ffb800; }
+  .bar { display: flex; gap: 8px; }
+  .btn { flex: 1; height: 46px; border-radius: 99px; font-weight: 600; font-size: 15px; background: var(--fill-2); display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform .15s; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--accent); color: #fff; }
+
+  .sheet { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; animation: up .28s cubic-bezier(.25,.1,.25,1); }
+  @keyframes up { from { transform: translateY(24px); opacity: 0; } }
+  .sheet header { padding-bottom: 12px; }
+  .sheet .close { width: 36px; height: 36px; border-radius: 50%; background: var(--fill-2); display: grid; place-items: center; font-size: 18px; font-weight: 600; color: var(--muted); }
+  .sheet .scroll { flex: 1; overflow-y: auto; padding: 0 14px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 10px; align-content: start; }
+  .rank { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; display: grid; gap: 8px; }
+  .rank.first { box-shadow: var(--shadow), inset 0 0 0 2px var(--green-mark); }
+  .rank-top { display: flex; align-items: center; gap: 12px; }
+  .pos { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--fill); flex: none; }
+  .rank.first .pos { background: var(--green-mark); color: #fff; }
+  .rank-top div { flex: 1; min-width: 0; }
+  .rank-top b { display: block; font-size: 16px; letter-spacing: -.02em; }
+  .rank-top small { font-size: 12.5px; color: var(--muted); }
+  .avg { font-size: 24px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .avg small { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .meter { height: 6px; border-radius: 99px; background: var(--fill-2); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+  .rank.first .meter i { background: var(--green-mark); }
+  .who { display: flex; flex-wrap: wrap; gap: 5px; }
+  .who span { font-size: 12px; padding: 3px 8px; border-radius: 99px; background: var(--fill); }
+  .who span b { color: #b07800; }
+  .people { font-size: 13.5px; color: var(--muted); padding: 2px 4px; }
+
+  .modal { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.32); backdrop-filter: blur(4px); display: grid; place-items: end center; }
+  .modal .box { width: 100%; max-width: 520px; background: var(--surface); border-radius: 24px 24px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 12px; animation: up .28s cubic-bezier(.25,.1,.25,1); }
+  .modal h2 { font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
+  .modal p { font-size: 14.5px; color: var(--muted); }
+  .modal input { height: 50px; border-radius: 14px; border: 0; background: var(--fill); padding: 0 14px; font: inherit; font-size: 17px; outline: none; }
+  .modal input:focus { box-shadow: inset 0 0 0 2px var(--accent); background: #fff; }
+  .toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0; z-index: 40; pointer-events: none; padding: 10px 16px; border-radius: 99px; background: rgba(29,29,31,.92); color: #fff; font-size: 14px; font-weight: 500; transition: all .25s; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (min-width: 640px) { .deck, footer, header, .dots { width: 100%; max-width: 560px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>On vote la maison<small id="sub">7 nuits · 13 voyageurs · juillet 2027</small></h1>
+    <span class="live" id="live"><i></i><span>Connexion…</span></span>
+  </header>
+  <nav class="dots" id="dots" aria-label="Maisons"></nav>
+  <main class="deck" id="deck"></main>
+  <footer>
+    <div class="vote"><span>Ma note</span><div class="stars" id="stars"></div></div>
+    <div class="bar">
+      <button class="btn" id="invite">Inviter</button>
+      <button class="btn primary" id="openResults">Résultats</button>
+    </div>
+  </footer>
+
+  <section class="sheet" id="results" hidden>
+    <header><h1>Résultats en direct<small id="resSub"></small></h1><button class="close" id="closeResults" aria-label="Fermer">✕</button></header>
+    <div class="scroll" id="resList"></div>
+  </section>
+
+  <div class="modal" id="nameModal" hidden>
+    <form class="box" id="nameForm">
+      <h2>Ton prénom</h2>
+      <p>Pour que les autres voient ta note. Fais défiler les maisons, puis note-les de 1 à 5 étoiles.</p>
+      <input id="nameInput" maxlength="20" autocomplete="given-name" placeholder="Prénom" required>
+      <button class="btn primary" type="submit">C'est parti</button>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  /* ---------- Les maisons (prix pour 7 nuits, 13 personnes) ----------
+     « Total voyage » = maison ÷ 13 + ≈ 303 € (3 voitures ≈ 132 € + courses, sorties et activités ≈ 171 €). */
+  const NIGHTS = 7, PEOPLE = 13, OTHER = 303;
+  const HOUSES = [
+    { id: "digna", name: "Casa Digna da Reina", place: "Cotobade, près de Pontevedra", country: "Espagne", tone: "#1f4e8c",
+      cap: "16–20", rooms: 8, baths: null, total: 3276, priceNote: "≈ 36 € par personne et par nuit (tarif indicatif du site)",
+      trust: ["mid", "Annonce vérifiée · prix indicatif"],
+      star: ["Piscine", "Terrain multisport", "Tennis", "Salle de jeux"], more: ["Aire de jeux", "Barbecue", "Grand terrain", "Wi-Fi", "Louée à un seul groupe"],
+      acts: [["Pontevedra, centre historique", "≈ 30 min"], ["Plages de Marín", "≈ 40 min"], ["Sanxenxo, plages et port", "≈ 50 min"], ["Îles Cíes (bateau depuis Vigo)", "≈ 50 min"], ["Saint-Jacques-de-Compostelle", "≈ 50 min"]],
+      url: "https://www.escapadarural.com/casa-rural/pontevedra/casa-digna-da-reina" },
+    { id: "mourinho", name: "Quinta de Mourinho", place: "Feitosa, Ponte de Lima", country: "Portugal", tone: "#2f6b3a",
+      cap: "14–16", rooms: 6, baths: 4, total: 2800, priceNote: "≈ 400 € la nuit, prix affiché pour décembre : juillet sera sans doute plus cher",
+      trust: ["mid", "Annonce vérifiée · prix de décembre"],
+      star: ["Piscine privée", "Terrain de foot ≈ 1 ha", "Salle ping-pong"], more: ["Barbecue", "Climatisation", "Jardin", "Noté 9,8/10"],
+      acts: [["Ponte de Lima, vieille ville et plage de rivière", "≈ 10 min"], ["Plages de Viana do Castelo", "≈ 30 min"], ["Braga", "≈ 35 min"], ["Parc national du Gerês", "≈ 50 min"]],
+      url: "https://www.vrbo.com/11291299ha" },
+    { id: "manteiga", name: "Casa Manteiga", place: "Campo Lameiro, près de Pontevedra", country: "Espagne", tone: "#7a4a1f",
+      cap: "14–20", rooms: 7, baths: 8, total: 1820, priceNote: "« dès 20 € par personne et par nuit » : le site dit aussi « prix sur demande »",
+      trust: ["mid", "Annonce vérifiée · prix à confirmer"],
+      star: ["Piscine", "Manoir du XVIIIe", "Jeux"], more: ["Jardin", "Wi-Fi", "Quad, parapente, équitation proposés"],
+      acts: [["Parc des gravures rupestres de Campo Lameiro", "≈ 5 min"], ["Pontevedra", "≈ 20 min"], ["Plages de Sanxenxo et Marín", "≈ 45 min"], ["Saint-Jacques-de-Compostelle", "≈ 50 min"]],
+      url: "https://www.sensacionrural.es/casas-rurales-en-pontevedra/casa-manteiga_40807" },
+    { id: "aqualecer", name: "Aqualecer – La Refrada", place: "Sanxenxo, bord de mer", country: "Espagne", tone: "#0f6b78",
+      cap: "jusqu'à 24", rooms: null, baths: null, total: null, priceNote: "Prix non affiché : à demander au propriétaire",
+      trust: ["mid", "Annonce vérifiée · prix inconnu"],
+      star: ["Piscines d'eau salée", "Jacuzzi extérieur", "Plage à 900 m"], more: ["Jeux", "Barbecue", "Wi-Fi", "7 appartements loués ensemble (pas une seule maison)"],
+      acts: [["Plage de Bascuas, à pied", "≈ 10 min à pied"], ["Sanxenxo, port et soirées", "≈ 10 min"], ["Plage de A Lanzada, O Grove", "≈ 15 min"], ["Pontevedra", "≈ 25 min"]],
+      url: "https://www.sensacionrural.es/casas-rurales-en-pontevedra/aqualecer-la-refrada_55515" },
+    { id: "villa16", name: "Villa 16 personnes", place: "Nord du Portugal, ≈ 30 min de Porto", country: "Portugal", tone: "#8a2d4d",
+      cap: "16", rooms: 6, baths: 6, total: 1960, priceNote: "« dès 1 960 € la semaine » vu dans un résultat de recherche, page non lisible",
+      trust: ["low", "Non vérifiée · lieu exact incertain"],
+      star: ["Piscine privée avec plongeoir", "Salle de jeux"], more: ["Barbecue", "Internet"],
+      acts: [["Porto", "≈ 30 min"], ["Plages de la côte nord", "à confirmer"]],
+      warn: "Lieu exact incertain (Vila do Conde ou Caminha) : à vérifier avant de voter pour elle.",
+      url: "https://www.simplyowners.net/portugal/northern-portugal/pools/" }
+  ];
+
+  const $ = s => document.querySelector(s);
+  const eur = n => n == null ? "?" : Math.round(n).toLocaleString("fr-FR") + " €";
+  const eur1 = n => n == null ? "?" : n.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " €";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
+
+  /* ---------- Salle, identité, état local ---------- */
+  const params = new URLSearchParams(location.search);
+  const randomId = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
+  let ROOM = (params.get("salle") || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
+  if (!ROOM) { ROOM = randomId(6); params.set("salle", ROOM); history.replaceState(null, "", location.pathname + "?" + params.toString()); }
+  const KEY = "vote-logement:" + ROOM;
+  const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+  const me = store.me || (store.me = { id: "v" + randomId(10), name: "", scores: {}, t: 0 });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* stockage bloqué */ } };
+  const voters = new Map(); // id -> {name, scores, t}
+  let current = 0;
+
+  /* ---------- Cartes ---------- */
+  function slideHTML(h, i) {
+    const pp = h.total == null ? null : h.total / PEOPLE;
+    const ppn = h.total == null ? null : h.total / PEOPLE / NIGHTS;
+    const trip = pp == null ? null : pp + OTHER;
+    return `<article class="slide" data-i="${i}"><div class="card">
+      <div class="cover" style="--tone:${h.tone}"><span class="num">${i + 1} / ${HOUSES.length}</span><span class="country">${h.country}</span>
+        <h2>${esc(h.name)}</h2><p>${esc(h.place)}</p></div>
+      <div class="body">
+        <div>
+          <div class="prices">
+            <div class="price"><span>Maison, 7 nuits</span><b>${eur(h.total)}</b></div>
+            <div class="price"><span>Par pers. / nuit</span><b>${eur1(ppn)}</b></div>
+            <div class="price main"><span>Voyage complet</span><b>${trip == null ? "?" : "≈ " + eur(trip)}</b></div>
+          </div>
+          <p class="note" style="margin-top:8px">${esc(h.priceNote)}. Voyage complet = maison + ≈ ${OTHER} € (route, courses, sorties) par personne.</p>
+          <p class="trust ${h.trust[0]}" style="margin-top:6px"><i></i>${esc(h.trust[1])}</p>
+        </div>
+        <div class="facts"><div><b>${esc(h.cap)}</b><span>personnes</span></div><div><b>${h.rooms ?? "?"}</b><span>chambres</span></div><div><b>${h.baths ?? "?"}</b><span>salles de bain</span></div></div>
+        <div><h3>Sur place</h3><div class="chips">${h.star.map(s => `<span class="chip star">${esc(s)}</span>`).join("")}${h.more.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div></div>
+        <div><h3>À proximité, en voiture</h3><ul class="acts">${h.acts.map(a => `<li><span>${esc(a[0])}</span><b>${esc(a[1])}</b></li>`).join("")}</ul></div>
+        ${h.warn ? `<p class="warn">${esc(h.warn)}</p>` : ""}
+        <a class="link" href="${h.url}" target="_blank" rel="noopener">Voir l'annonce ›</a>
+      </div></div></article>`;
+  }
+  $("#deck").innerHTML = HOUSES.map(slideHTML).join("");
+  $("#dots").innerHTML = HOUSES.map((h, i) => `<button aria-label="${esc(h.name)}" data-go="${i}"></button>`).join("");
+  $("#stars").innerHTML = [1, 2, 3, 4, 5].map(n => `<button data-n="${n}" aria-label="${n} étoile${n > 1 ? "s" : ""}">${STAR}</button>`).join("");
+
+  const deck = $("#deck");
+  deck.addEventListener("scroll", () => {
+    const i = Math.round(deck.scrollLeft / deck.clientWidth);
+    if (i !== current) { current = Math.max(0, Math.min(HOUSES.length - 1, i)); renderVote(); }
+  }, { passive: true });
+  $("#dots").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) deck.scrollTo({ left: +b.dataset.go * deck.clientWidth, behavior: "smooth" }); });
+  $("#stars").addEventListener("click", e => {
+    const b = e.target.closest("[data-n]");
+    if (!b) return;
+    if (!me.name) { askName(); return; }
+    const id = HOUSES[current].id, n = +b.dataset.n;
+    if (me.scores[id] === n) delete me.scores[id]; else me.scores[id] = n;
+    me.t = Date.now();
+    save(); publishMe(); renderVote(); renderResults();
+    if (navigator.vibrate) navigator.vibrate(12);
+    const left = HOUSES.findIndex(h => !me.scores[h.id]);
+    if (me.scores[id] && left === -1) toast("Tout est noté : regarde les résultats !");
+    else if (me.scores[id] && current < HOUSES.length - 1) setTimeout(() => deck.scrollTo({ left: (current + 1) * deck.clientWidth, behavior: "smooth" }), 350);
+  });
+  function renderVote() {
+    const s = me.scores[HOUSES[current].id] || 0;
+    document.querySelectorAll("#stars button").forEach(b => b.classList.toggle("on", +b.dataset.n <= s));
+    document.querySelectorAll("#dots button").forEach((b, i) => { b.classList.toggle("on", i === current); b.classList.toggle("voted", !!me.scores[HOUSES[i].id]); });
+  }
+
+  /* ---------- Résultats ---------- */
+  function allVoters() {
+    const list = new Map(voters);
+    if (me.name) list.set(me.id, me);
+    return Array.from(list.values()).filter(v => v && v.name);
+  }
+  function renderResults() {
+    if ($("#results").hidden) return;
+    const vs = allVoters();
+    const rows = HOUSES.map(h => {
+      const notes = vs.filter(v => v.scores && v.scores[h.id]).map(v => ({ name: v.name, n: v.scores[h.id] }));
+      const avg = notes.length ? notes.reduce((a, x) => a + x.n, 0) / notes.length : 0;
+      return { h, notes, avg, fives: notes.filter(x => x.n === 5).length };
+    }).sort((a, b) => b.avg - a.avg || b.notes.length - a.notes.length || b.fives - a.fives);
+    const done = vs.filter(v => HOUSES.every(h => v.scores && v.scores[h.id])).length;
+    $("#resSub").textContent = `${vs.length} votant${vs.length > 1 ? "s" : ""} · ${done} ${done > 1 ? "ont" : "a"} tout noté`;
+    $("#resList").innerHTML = rows.map((r, i) => {
+      const trip = r.h.total == null ? "prix ?" : "≈ " + eur(r.h.total / PEOPLE + OTHER) + " / pers.";
+      return `<div class="rank ${i === 0 && r.avg > 0 ? "first" : ""}">
+        <div class="rank-top"><span class="pos">${i + 1}</span><div><b>${esc(r.h.name)}</b><small>${r.h.country} · ${trip}</small></div>
+          <span class="avg">${r.notes.length ? r.avg.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) : "–"}<small>/5</small></span></div>
+        <div class="meter"><i style="width:${r.avg / 5 * 100}%"></i></div>
+        <div class="who">${r.notes.length ? r.notes.map(x => `<span>${esc(x.name)} <b>${"★".repeat(x.n)}</b></span>`).join("") : '<span>Pas encore de note</span>'}</div>
+      </div>`;
+    }).join("") + `<p class="people">Classement par note moyenne, puis par nombre de votes, puis par nombre de 5 étoiles.</p>`;
+  }
+  $("#openResults").onclick = () => { $("#results").hidden = false; renderResults(); };
+  $("#closeResults").onclick = () => { $("#results").hidden = true; };
+
+  /* ---------- Prénom, invitation, toasts ---------- */
+  function askName() { $("#nameModal").hidden = false; $("#nameInput").value = me.name || ""; setTimeout(() => $("#nameInput").focus(), 60); }
+  $("#nameForm").onsubmit = e => {
+    e.preventDefault();
+    const n = $("#nameInput").value.trim().slice(0, 20);
+    if (!n) return;
+    me.name = n; me.t = Date.now(); save(); publishMe();
+    $("#nameModal").hidden = true;
+    renderResults();
+  };
+  $("#invite").onclick = async () => {
+    const url = location.origin + location.pathname + "?salle=" + ROOM;
+    try {
+      if (navigator.share) await navigator.share({ title: "Vote logement", text: "On choisit la maison du voyage, note-les ici :", url });
+      else { await navigator.clipboard.writeText(url); toast("Lien copié"); }
+    } catch (e) { /* partage annulé */ }
+  };
+  let toastTimer = null;
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2400); }
+
+  /* ---------- Direct : petit client MQTT 3.1.1 sur WebSocket (comme Game Night) ----------
+     Chaque votant publie ses notes en message « retenu » : un nouvel arrivant reçoit tout de suite l'état complet. */
+  const BROKER = params.get("broker") || "wss://broker.emqx.io:8084/mqtt";
+  const TOPIC = "fafe-trip-logement/v1/" + ROOM + "/";
+  const te = new TextEncoder(), td = new TextDecoder();
+  const u16 = n => [(n >> 8) & 255, n & 255];
+  const mstr = s => u16(te.encode(s).length).concat(Array.from(te.encode(s)));
+  function mpacket(head, body) {
+    const len = []; let x = body.length;
+    do { let d = x % 128; x = Math.floor(x / 128); if (x > 0) d |= 128; len.push(d); } while (x > 0);
+    return new Uint8Array([head].concat(len, body));
+  }
+  const live = {
+    ws: null, ready: false, buf: new Uint8Array(0), retry: 0, timer: null, ping: null, lastRx: 0, id: "fl" + randomId(10),
+    connect() {
+      clearTimeout(this.timer);
+      let ws;
+      try { ws = new WebSocket(BROKER, "mqtt"); } catch (e) { this.later(); return; }
+      ws.binaryType = "arraybuffer"; this.ws = ws; this.buf = new Uint8Array(0);
+      ws.onopen = () => ws.send(mpacket(0x10, mstr("MQTT").concat([4, 0x02], u16(30), mstr(this.id))));
+      ws.onmessage = e => this.feed(new Uint8Array(e.data));
+      ws.onclose = () => { if (this.ws !== ws) return; this.ws = null; this.ready = false; clearInterval(this.ping); setLive(false); this.later(); };
+      ws.onerror = () => {};
+    },
+    later() { this.retry = Math.min(this.retry + 1, 6); this.timer = setTimeout(() => this.connect(), Math.min(1000 * 2 ** (this.retry - 1), 20000)); },
+    feed(chunk) {
+      this.lastRx = Date.now();
+      const b = new Uint8Array(this.buf.length + chunk.length); b.set(this.buf); b.set(chunk, this.buf.length);
+      let off = 0;
+      while (b.length - off >= 2) {
+        let mult = 1, len = 0, i = off + 1, byte;
+        do { if (i >= b.length) { this.buf = b.slice(off); return; } byte = b[i++]; len += (byte & 127) * mult; mult *= 128; } while (byte & 128);
+        if (b.length - i < len) break;
+        this.handle(b[off], b.subarray(i, i + len)); off = i + len;
+      }
+      this.buf = b.slice(off);
+    },
+    handle(head, body) {
+      const type = head >> 4;
+      if (type === 2) {
+        if (body[1] !== 0) { this.ws.close(); return; }
+        this.retry = 0; this.ready = true;
+        this.send(mpacket(0x82, u16(1).concat(mstr(TOPIC + "#"), [0])));
+        clearInterval(this.ping);
+        this.ping = setInterval(() => { if (Date.now() - this.lastRx > 45000) { try { this.ws.close(); } catch (e) { /* */ } return; } this.send(new Uint8Array([0xC0, 0])); }, 15000);
+        setLive(true);
+        setTimeout(publishMe, 400); // après réception de l'état retenu
+      } else if (type === 3) {
+        const qos = (head >> 1) & 3, tl = (body[0] << 8) | body[1];
+        const topic = td.decode(body.subarray(2, 2 + tl));
+        let p = 2 + tl; if (qos) { if (qos === 1) this.send(new Uint8Array([0x40, 2, body[p], body[p + 1]])); p += 2; }
+        if (topic.indexOf(TOPIC) === 0) onMessage(topic.slice(TOPIC.length), td.decode(body.subarray(p)));
+      }
+    },
+    send(bytes) { if (this.ws && this.ws.readyState === 1) this.ws.send(bytes); },
+    publish(sub, data) { if (!this.ready) return; this.send(mpacket(0x31, mstr(TOPIC + sub).concat(Array.from(te.encode(JSON.stringify(data)))))); }
+  };
+  function publishMe() { if (me.name) live.publish("v/" + me.id, { name: me.name, scores: me.scores, t: me.t }); }
+  function onMessage(sub, text) {
+    if (!sub.startsWith("v/") || !text) return;
+    const id = sub.slice(2);
+    let v; try { v = JSON.parse(text); } catch (e) { return; }
+    if (!v || typeof v.name !== "string" || typeof v.scores !== "object") return;
+    const scores = {};
+    for (const h of HOUSES) { const n = +v.scores[h.id]; if (n >= 1 && n <= 5) scores[h.id] = Math.round(n); }
+    const rec = { name: v.name.slice(0, 20), scores, t: +v.t || 0 };
+    if (id === me.id) { if (rec.t > me.t) { Object.assign(me, rec); save(); renderVote(); } }
+    else voters.set(id, rec);
+    renderResults();
+    $("#openResults").textContent = `Résultats (${allVoters().length})`;
+  }
+  function setLive(on) {
+    const el = $("#live"); el.className = "live " + (on ? "on" : "off");
+    el.querySelector("span").textContent = on ? "En direct · " + ROOM : "Hors ligne";
+  }
+  window.addEventListener("online", () => { if (!live.ws) live.connect(); });
+
+  renderVote();
+  live.connect();
+  if (!me.name) askName();
+  $("#openResults").textContent = `Résultats (${allVoters().length})`;
+})();
+</script>
+</body>
+</html>
