@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vote logement · Fafe Trip</title>
-<meta name="description" content="On choisit la maison du voyage ensemble : 5 maisons, une note chacun, résultat en direct.">
+<meta name="description" content="On choisit la maison du voyage ensemble : top 10 des maisons, une note chacun, résultat en direct.">
 <meta name="theme-color" content="#f5f5f7">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,7 +165,7 @@
 </head>
 <body>
   <header>
-    <h1>On vote la maison<small>7 nuits · 13 voyageurs · juillet 2027 · touche pour les détails</small></h1>
+    <h1>Top 10 des maisons<small>7 nuits · 13 voyageurs · 16–23 juillet 2027 · touche pour les détails</small></h1>
     <span class="live" id="live"><i></i><span>Connexion…</span></span>
   </header>
   <nav class="dots" id="dots" aria-label="Maisons"></nav>
@@ -195,175 +195,372 @@
 (function () {
   "use strict";
   /* =====================================================================
-     Données (relevées sur les annonces le 4 déc. 2026). « non indiqué » = absent de l'annonce.
-     Prix pour 7 nuits, 13 personnes. Voyage complet = maison ÷ 13 + ≈ 303 € par personne
-     (3 voitures ≈ 132 € : carburant + péages ; courses, sorties, activités ≈ 171 €).
+     Données relevées sur les annonces le 4 déc. 2026. « non indiqué » = absent de l'annonce.
+     Prix vérifiés en remplissant les formulaires (13 voyageurs, 16 → 23 juillet 2027).
+     Voyage complet = maison ÷ 13 + route (≈ 132 € Galice, ≈ 138 € nord du Portugal) + ≈ 171 € sur place.
      ===================================================================== */
-  const NIGHTS = 7, PEOPLE = 13, ROAD = 132, LIFE = 171, OTHER = ROAD + LIFE;
+  const NIGHTS = 7, PEOPLE = 13, ROAD = 132, LIFE = 171;
+  const COMPARE = "Comparaison faite le 4 déc. 2026 avec les mêmes dates et 13 adultes : Booking est parfois moins cher qu'Airbnb pour la même maison (Casa dos Músicos 3 670 € contre 4 697 € ; Casa Vilar 3 755 € contre 4 050 € ; Casa do Americano 2 761 € contre 2 863 €), parfois plus cher (chalet de Vilagarcía 4 027 € contre 3 929 €). Avant de réserver, vérifier les deux sites.";
   const NA = '<span class="na">non indiqué</span>';
+  const AB = p => "https://a0.muscache.com/im/pictures/" + p + "?im_w=1200";
+  const VERIF = "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, arrivée le 16 juillet 2027, départ le 23 juillet 2027 (7 nuits), relevé le 4 décembre 2026. Frais de service Airbnb compris.";
+  const AB_FEES = "Taxe de séjour et caution éventuelles : affichées au moment de réserver. Le prix peut bouger d'ici là : il est vrai à la date du relevé.";
   const HOUSES = [
     {
-      id: "digna", name: "Casa Digna da Reina", place: "Valongo, Cerdedo-Cotobade (Pontevedra)", country: "Espagne", tone: "#1f4e8c",
-      photos: ["https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/63473a298c057.webp", "https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/610c09d75394c.webp", "https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/6675fcb074c72.webp", "https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/634739a02ba43.webp", "https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/610c0a2be4d80.webp"],
-      total: 3276, ppnLabel: "36 €",
-      price: { basis: "≈ 36 € par personne et par nuit : prix indicatif de la liste EscapadaRural. La fiche n'affiche aucun prix (formulaire « voir espaces et prix »).", fees: "Ménage, caution, taxe de séjour : non indiqués.", minStay: "Séjour minimum : non indiqué." },
-      trust: ["mid", "Annonce vérifiée · prix indicatif"],
-      cap: "20", capNote: "20 personnes en utilisant les canapés-lits, 14 lits. Louée entière à un seul groupe, espaces communs réservés aux occupants.",
-      bedrooms: 8,
-      rooms: ["Maison principale : 5 chambres avec lit double (2 avec salle de bain privée)", "1 chambre avec lits superposés", "1 chambre avec 2 lits simples + 1 canapé-lit, salle de bain privée", "2 petits salons avec canapé-lit", "Petite maison : 1 chambre double + 1 canapé-lit, 1 salle de bain, un bureau"],
-      beds: { double: 6, single: 2, bunk: "1 (couchages non précisés)", sofa: 4, total: 14 },
-      baths: "6", bathsNote: "3 privatives (2 chambres doubles + chambre aux lits simples), 2 communes dans la maison principale, 1 dans la petite maison. Douche ou baignoire : non indiqué.",
-      size: null,
-      kitchens: "2", kitchenNote: "2 cuisines équipées : lave-vaisselle, lave-linge, micro-ondes. Frigo, four, nombre de couverts : non indiqués.",
-      living: "1 salon-salle à manger + 2 petits salons",
-      equip: [
-        ["Piscine", "Piscine avec solarium. Taille, sel ou chlore, saison : non indiqués.", true],
-        ["Terrain multisport", "Terrain polyvalent : futsal et pickleball.", true],
-        ["Tennis", "Tennis listé dans les équipements (sans plus de détails).", true],
-        ["Salle de jeux", "Présente dans la liste ; son contenu n'est pas décrit.", true],
-        ["Barbecue", "Barbecue avec tonnelle intégrée.", false],
-        ["Aire de jeux", "Aire de jeux pour enfants.", false],
-        ["Hórreo chill-out", "Grenier galicien traditionnel aménagé pour se détendre, espace boisé avec coin chill-out, belvédère.", false],
-        ["Wi-Fi", "« Accès internet » listé. Débit : non indiqué.", false],
-        ["Parking privé", "Parking privé sur la propriété.", false],
-        ["Chauffage", "Chauffage oui ; climatisation non indiquée.", false]
-      ],
-      acts: [
-        ["Pontevedra", "≈ 30 min", "25 km par la PO-532 (distance de l'annonce). Vieille ville piétonne, places à terrasses, supermarchés."],
-        ["Plages de Marín", "≈ 40 min", "Plages de la ria de Pontevedra (temps estimé)."],
-        ["Sanxenxo", "≈ 50 min", "La station balnéaire la plus animée de Galice : plage de Silgar, port, soirées (temps estimé)."],
-        ["Îles Cíes", "≈ 50 min + bateau", "Bateau depuis Vigo. Autorisation de la Xunta obligatoire en été, puis billet de bateau (≈ 20–25 €)."],
-        ["Saint-Jacques-de-Compostelle", "≈ 50 min", "Cathédrale et vieille ville (temps estimé)."]
-      ],
-      rules: ["Animaux admis", "Lit bébé disponible", "Mineurs, fêtes, horaires : non indiqués", "Enregistrement VUT-PO-006998, gérée par un professionnel"],
-      pros: ["Le plus d'équipements sportifs vérifiés (multisport + tennis)", "20 couchages : de la place pour 13", "2 cuisines"],
-      cons: ["Pas de plage proche (40–50 min)", "Prix à confirmer auprès de la propriétaire"],
-      url: "https://www.escapadarural.com/casa-rural/pontevedra/casa-digna-da-reina", maps: "Casa Digna da Reina Cotobade"
-    },
-    {
-      id: "mourinho", name: "Quinta de Mourinho", place: "Feitosa, Ponte de Lima (Viana do Castelo)", country: "Portugal", tone: "#2f6b3a",
+      id: "mourinho", pick: "Top 1", name: "Quinta de Mourinho", place: "Feitosa, Ponte de Lima (Viana do Castelo)", country: "Portugal", tone: "#2f6b3a", road: 138,
       photos: ["https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/3c9afcbb.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/43056d27.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/6ebc3120.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/0615ac84.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/9df43eaf.jpg?impolicy=resizecrop&rw=1200&ra=fit"],
-      total: 2800, ppnLabel: "≈ 31 €",
-      price: { basis: "« À partir de 436 $ » par nuit, taxes et frais compris : prix affiché pour le 7 déc. 2026 (2 adultes). Juillet sera sans doute plus cher. Estimation : ≈ 400 € × 7 nuits.", fees: "« Prix tout compris, pas de frais cachés » d'après Vrbo. Frais par personne supplémentaire possibles. Caution possible à l'arrivée (montant non indiqué).", minStay: "Séjour minimum : non indiqué." },
-      trust: ["mid", "Annonce vérifiée · prix de décembre"],
-      cap: "14–16", capNote: "Titre : 14 personnes ; fiche : 16 couchages, 12 lits. À faire confirmer pour 13 + frais éventuels.",
+      total: 3100, ppnLabel: "≈ 34 €",
+      price: { basis: "Vrbo, formulaire rempli (13 voyageurs, 7 nuits) : 3 617 $ « tous frais compris » du samedi 17 au samedi 24 juillet 2027, soit ≈ 3 100 € (conversion approximative). Remise « réservation anticipée » de 378 $ incluse. L'arrivée le vendredi 16 est refusée par le calendrier : il faudrait décaler le voyage d'un jour.", fees: "Linge de lit et serviettes fournis. Réservation « non remboursable » à ce tarif. Demande de réservation : l'hôte accepte ou non.", minStay: "Pas d'annonce Airbnb trouvée pour cette maison. Une villa de Ponte de Lima au texte presque identique existe sur Airbnb, mais ce n'est pas la même maison (4 546 €)." },
+      trust: ["ok", "Prix vérifié Vrbo · 9,8/10 (7 avis)", "Prix et disponibilité vérifiés sur Vrbo avec 13 voyageurs (dates décalées au 17–24 juillet). Wi-Fi confirmé dans la liste des équipements."],
+      cap: "16", capNote: "Titre : « pour 14 personnes » ; fiche Vrbo : 6 chambres, 16 couchages. 13 voyageurs acceptés par le formulaire.",
       bedrooms: 6,
       rooms: ["Chambre 1 : 1 lit double", "Chambre 2 : 2 lits simples", "Chambre 3 : 1 lit double", "Chambre 4 : 2 lits simples", "Chambre 5 : 1 lit double + 2 lits simples", "Chambre 6 : 1 lit double + 2 lits simples", "+ une salle du jardin transformable en chambre"],
       beds: { double: 4, single: 8, bunk: 0, sofa: 0, total: 12 },
-      baths: "4", bathsNote: "4 salles de bain. Privatives ou partagées, douche ou baignoire : non indiqué. Linge de lit et de toilette fourni.",
+      baths: "4", bathsNote: "4 salles de bain. Privatives ou partagées, douche ou baignoire : non indiqué.",
       size: "Terrain ≈ 10 000 m²",
-      kitchens: "1 + kitchenette", kitchenNote: "Une cuisine et une kitchenette. Un avis (août 2026) parle d'un « très bon équipement ». Détail : non indiqué.",
-      living: "Salon pour 14, salle à manger séparée avec table pour 14, bibliothèque",
+      kitchens: "2", kitchenNote: "Une cuisine + une kitchenette. Un avis (août 2026) parle d'un « très bon équipement ».",
+      living: "Salon pour 14, salle à manger (2 tables de 6), bibliothèque",
       equip: [
-        ["Piscine privée", "Piscine extérieure privée, avec filets de sécurité et couverture de sécurité motorisée (ajoutée en 2024). Taille : non indiquée.", true],
+        ["Piscine privée", "Piscine extérieure privée, avec filets et bâche de sécurité pour les enfants.", true],
         ["Terrain de foot ≈ 1 ha", "Zone privée d'environ 10 000 m² réservée pour jouer au football.", true],
-        ["Salle de jeux ping-pong", "Salle de jeux avec table de ping-pong.", true],
-        ["Climatisation", "Dans chaque pièce, selon l'hôte (oct. 2024).", false],
-        ["Jardin", "Jardin privé et exclusif, terrasse couverte, balcon, espace de jeux extérieur.", false],
+        ["Salle de jeux ping-pong", "Salle de jeux avec table de ping-pong (« Arcade/game room » sur Vrbo).", true],
+        ["Wi-Fi 250+ Mbps", "Vrbo : « Free wifi », « Wireless internet », débit 250+ Mbps.", false],
+        ["Climatisation", "Listée dans les équipements principaux.", false],
+        ["Jardin", "Jardin privé et exclusif, terrasse couverte, balcon, aire de jeux extérieure.", false],
         ["Barbecue", "Barbecue listé.", false],
-        ["Parking", "Parking sur place.", false],
-        ["Wi-Fi", "Non indiqué sur l'annonce : à demander.", false]
+        ["Parking", "Parking sur place.", false]
       ],
       acts: [
-        ["Supermarché Intermarché", "2 min", "Intermarché et commerces à 2 min (annonce). Restaurants à 3–5 min."],
+        ["Supermarché Intermarché", "2 min", "Intermarché et commerces à 2 min (annonce). Restaurants de Ponte de Lima à côté."],
+        ["Sports nautiques", "3 min", "Photo de l'annonce : marina et sports nautiques à 3 minutes."],
         ["Ponte de Lima", "≈ 5–10 min", "Plus vieille ville du Portugal, pont romain, plage de rivière sur le Lima (temps estimé)."],
         ["Braga", "31 min", "Cathédrale à 31 min, Bom Jesus do Monte à 41 min (annonce)."],
-        ["Plage d'Esposende", "40 min", "51 km (annonce). Plages de Viana do Castelo : gare à 31 min."],
-        ["Golf de Feitosa", "13 min à pied", "Club de golf à 1,1 km (annonce)."]
+        ["Plages (Viana, Esposende)", "≈ 35–40 min", "Plages de l'Atlantique (temps estimé)."]
       ],
-      rules: ["Arrivée dès 16 h, départ flexible sur demande", "Enfants acceptés (0–17 ans)", "Réunions de famille et anniversaires autorisés, mais « 2 participants max » : contradictoire, à clarifier", "Chiens : 2 max · fumeurs : zones prévues", "Pas de détecteur de fumée ni de CO déclaré ; extincteur présent", "Enregistrement 111732/AL"],
-      pros: ["Noté 9,8/10 (7 avis)", "Énorme terrain de foot + ping-pong + piscine sécurisée", "Commerces à 2 min"],
-      cons: ["Wi-Fi non indiqué", "Capacité exacte à confirmer (14 ou 16)", "Plage à 40 min"],
-      url: "https://www.vrbo.com/11291299ha", maps: "Feitosa Ponte de Lima"
+      rules: ["Arrivée dès 16 h", "Enfants acceptés", "Chiens acceptés", "Pas de détecteur de fumée ni de CO déclaré ; extincteur présent", "Enregistrement 111732/AL"],
+      pros: ["Ton n°1 : 9,8/10 en avis", "Terrain de foot 1 ha + ping-pong + piscine sécurisée", "Wi-Fi confirmé (250+ Mbps)"],
+      cons: ["Arrivée le samedi 17 (pas le vendredi 16)", "Prix en dollars : ≈ 3 100 € à confirmer", "Plage à 35–40 min"],
+      url: "https://www.vrbo.com/11291299ha?startDate=2027-07-17&endDate=2027-07-24&adults=13", maps: "Feitosa Ponte de Lima"
     },
     {
-      id: "manteiga", name: "Casa Manteiga", place: "Praderrei, Campo Lameiro (Pontevedra)", country: "Espagne", tone: "#7a4a1f",
+      id: "digna", pick: "Top 2", name: "Casa Digna da Reina", place: "Valongo, Cerdedo-Cotobade (Pontevedra)", country: "Espagne", tone: "#1f4e8c",
+      photos: ["https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/63473a298c057.webp", "https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/610c09d75394c.webp", "https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/6675fcb074c72.webp", "https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/634739a02ba43.webp", "https://webp.er2.co/es/pontevedra/60f5ecf3151d9/750/610c0a2be4d80.webp"],
+      total: 4095, ppnLabel: "dès 45 €",
+      price: { basis: "Sensación Rural affiche aujourd'hui « dès 45 € par personne et par nuit » (13 × 7 × 45 € = 4 095 €). EscapadaRural indiquait ≈ 36 € (3 276 €). Le formulaire d'EscapadaRural rempli pour 13 personnes du 16 au 23 juillet 2027 n'affiche aucun prix : la propriétaire répond sur demande.", fees: "Ménage, caution, taxe de séjour : non indiqués.", minStay: "Pas d'annonce Airbnb ni Booking trouvée pour cette maison." },
+      trust: ["mid", "Annonce vérifiée · prix sur demande", "Maison vérifiée sur deux sites (EscapadaRural, Sensación Rural, 4,8/5 sur 38 avis), mais aucun site ne donne un prix ferme pour juillet 2027. Au prix plancher affiché, le voyage dépasse un peu 600 € par personne."],
+      cap: "20", capNote: "20 personnes en utilisant les canapés-lits, 14 lits. Louée entière à un seul groupe.",
+      bedrooms: 8,
+      rooms: ["Maison principale : 5 chambres avec lit double (2 avec salle de bain privée)", "1 chambre avec lits superposés", "1 chambre avec 2 lits simples + 1 canapé-lit, salle de bain privée", "2 petits salons avec canapé-lit", "Petite maison : 1 chambre double + 1 canapé-lit, 1 salle de bain, un bureau"],
+      beds: { double: 6, single: 2, bunk: "1 (couchages non précisés)", sofa: 4, total: 14 },
+      baths: "6", bathsNote: "3 privatives, 2 communes dans la maison principale, 1 dans la petite maison.",
+      size: null,
+      kitchens: "2", kitchenNote: "2 cuisines équipées : lave-vaisselle, lave-linge, micro-ondes.",
+      living: "1 salon-salle à manger + 2 petits salons",
+      equip: [
+        ["Piscine", "Piscine avec solarium.", true],
+        ["Terrain multisport", "Terrain polyvalent : futsal et pickleball.", true],
+        ["Tennis", "Tennis listé dans les équipements.", true],
+        ["Salle de jeux", "Présente dans la liste ; son contenu n'est pas décrit.", true],
+        ["Barbecue", "Barbecue avec tonnelle intégrée.", false],
+        ["Aire de jeux", "Aire de jeux pour enfants.", false],
+        ["Hórreo chill-out", "Grenier galicien aménagé, espace boisé, belvédère.", false],
+        ["Wi-Fi", "Wi-Fi listé (Sensación Rural).", false],
+        ["Parking privé", "Parking privé sur la propriété.", false]
+      ],
+      acts: [
+        ["Pontevedra", "≈ 30 min", "25 km (annonce). Vieille ville piétonne, places à terrasses, supermarchés."],
+        ["Parc O Bosque, Ponte Caldelas", "6,6 km", "Parc et rivière (Sensación Rural)."],
+        ["Sanxenxo", "≈ 50 min", "Plage de Silgar, port, soirées (temps estimé)."],
+        ["Îles Cíes", "≈ 50 min + bateau", "Bateau depuis Vigo. Autorisation de la Xunta obligatoire en été."],
+        ["Saint-Jacques-de-Compostelle", "≈ 50 min", "Cathédrale et vieille ville (temps estimé)."]
+      ],
+      rules: ["Animaux admis", "Lit bébé disponible", "Enregistrement VUT-PO-006998"],
+      pros: ["Ton n°2 : le plus d'équipements sportifs (multisport + tennis)", "20 couchages, 2 cuisines", "4,8/5 sur 38 avis"],
+      cons: ["Aucun prix ferme : à demander", "Au prix plancher : ≈ 618 € par personne", "Plage à 40–50 min"],
+      url: "https://www.escapadarural.com/casa-rural/pontevedra/casa-digna-da-reina/precios?dateIn=16-07-2027&dateOut=23-07-2027&capacity=13", maps: "Casa Digna da Reina Cotobade"
+    },
+    {
+      id: "manteiga", pick: "Top 3", name: "Casa Manteiga", place: "Praderrei, Campo Lameiro (Pontevedra)", country: "Espagne", tone: "#7a4a1f",
       photos: ["https://casamanteiga.com/wp-content/uploads/2026/03/Casa_Manteiga_003.jpg", "https://casamanteiga.com/wp-content/uploads/2026/03/Casa_Manteiga_006.jpg", "https://casamanteiga.com/wp-content/uploads/2026/03/Casa_Manteiga_082.jpg", "https://casamanteiga.com/wp-content/uploads/2026/03/Casa_Manteiga_090.jpg", "https://casamanteiga.com/wp-content/uploads/2026/03/Casa_Manteiga_043.jpg", "https://casamanteiga.com/wp-content/uploads/2026/03/Casa_Manteiga_039.jpg", "https://casamanteiga.com/wp-content/uploads/2026/03/Casa_Manteiga_054.jpg", "https://casamanteiga.com/wp-content/uploads/2026/03/Casa_Manteiga_087.jpg"],
       total: 1820, ppnLabel: "dès 20 €",
-      price: { basis: "« Dès 20 € par personne et par nuit » (Sensación Rural), mais la fiche dit aussi « tarifs selon la saison, à demander ». Juillet probablement plus cher.", fees: "Ménage, caution, taxe de séjour : non indiqués. Petits-déjeuners et dîners proposés en option.", minStay: "Ouverte du 1er mai au 15 janvier (juillet OK). Séjour minimum : non indiqué." },
-      trust: ["mid", "Annonce vérifiée · prix à confirmer"],
-      cap: "14–20", capNote: "Toute la maison est réservée pour le groupe, comme une maison privée.",
+      price: { basis: "Aucun prix en ligne pour juillet 2027 : le site officiel renvoie vers le formulaire de contact. Prix vus selon les sites : 16 €, 20 €, 21 € et même 65 € par personne et par nuit. Calcul ici avec 20 € (13 × 7 × 20 € = 1 820 €) : à confirmer.", fees: "Ménage, caution, taxe de séjour : non indiqués. Petits-déjeuners et dîners proposés en option.", minStay: "Ouverte du 1er mai au 15 janvier. Pas d'annonce Airbnb ni Booking trouvée." },
+      trust: ["low", "Prix non vérifiable · à demander", "Maison vérifiée (site officiel, Sensación Rural, Turismo de Galicia), mais les prix affichés se contredisent de 16 à 65 € par personne et par nuit."],
+      cap: "14–20", capNote: "Toute la maison est réservée pour le groupe.",
       bedrooms: 7,
-      rooms: ["7 chambres doubles, chacune avec sa salle de bain", "Type de lit par chambre (lit double ou 2 lits) : non indiqué, à demander"],
-      beds: { double: "7 chambres doubles (détail non indiqué)", single: "non indiqué", bunk: "non indiqué", sofa: "non indiqué", total: "non indiqué" },
+      rooms: ["7 chambres doubles, chacune avec sa salle de bain", "Type de lit par chambre : non indiqué (un autre site parle de 13 lits)"],
+      beds: { double: "7 chambres doubles (détail non indiqué)", single: "non indiqué", bunk: "non indiqué", sofa: "non indiqué", total: "13 (selon Tus Casas Rurales)" },
       baths: "8", bathsNote: "8 salles de bain, privatives, avec baignoire ou douche hydromassante.",
       size: null,
-      kitchens: "1", kitchenNote: "Cuisine avec lave-vaisselle, lave-linge, micro-ondes, cafetière, vaisselle, TV. Frigo, four : non indiqués.",
+      kitchens: "1", kitchenNote: "Cuisine avec lave-vaisselle, lave-linge, micro-ondes, cafetière, vaisselle, TV.",
       living: "Non détaillé (cheminée intérieure)",
       equip: [
-        ["Piscine", "Piscine dans le jardin. Taille, saison : non indiquées.", true],
+        ["Piscine", "Piscine dans le jardin.", true],
         ["Billard", "Billard et jeux de société (site officiel).", true],
-        ["Manoir en pierre", "Maison de village galicienne typique restaurée en pierre (pazo du XVIIIe).", true],
+        ["Manoir en pierre", "Pazo galicien du XVIIIe restauré.", true],
         ["Barbecue", "Barbecue / grill.", false],
-        ["Jardin", "Jardin et espace aménagé.", false],
         ["Vélos", "Location de vélos sur place.", false],
         ["Wi-Fi", "Wi-Fi / accès internet.", false],
         ["Parking privé", "Parking privé.", false]
       ],
       acts: [
-        ["Pontevedra", "14,5 km", "Centre historique, places et musée (distances de l'annonce)."],
-        ["Gravures rupestres", "sur place", "Campo Lameiro abrite un grand parc d'art rupestre (pétroglyphes)."],
+        ["Pontevedra", "14,5 km", "Centre historique, places et musée (annonce)."],
+        ["Gravures rupestres", "sur place", "Parc d'art rupestre de Campo Lameiro, sentiers au départ de la maison."],
         ["Activités proposées", "à proximité", "Équitation, parapente, quads, pêche, VTT, plongée (annonce)."],
         ["Thermes de Caldas de Reis", "10,6 km", "Balnéaires Acuña et Dávila (annonce)."],
         ["Plages de Sanxenxo et Marín", "≈ 45 min", "Temps estimé."]
       ],
-      rules: ["Animaux admis sur demande", "Lit bébé disponible", "Mineurs, fêtes, horaires : non indiqués", "Enregistrement TR.PO.187"],
-      pros: ["8 salles de bain, une par chambre", "Billard + piscine + 20 places", "La moins chère si le prix se confirme"],
-      cons: ["Type de lits non précisé", "Prix contradictoire", "Pas de plage proche"],
-      url: "https://casamanteiga.com", maps: "Casa Manteiga Campo Lameiro"
+      rules: ["Animaux admis sur demande", "Lit bébé disponible", "Réponses parfois lentes (plus de 72 h selon un site)", "Enregistrement TR.PO.187"],
+      pros: ["Ton n°3 : 8 salles de bain, une par chambre", "Billard + piscine", "Potentiellement la moins chère"],
+      cons: ["Prix introuvable en ligne (16 à 65 €/pers./nuit)", "Type de lits non précisé", "Pas de plage proche"],
+      url: "https://casamanteiga.com/contacto/", maps: "Casa Manteiga Campo Lameiro"
     },
     {
-      id: "aqualecer", name: "Aqualecer – La Refrada", place: "Aios 47, Sanxenxo (Pontevedra)", country: "Espagne", tone: "#0f6b78",
-      photos: ["https://imagenes.sensacionrural.es/storage/346/69217/conversions/aqualecer-la-refrada-sanxenxo-69217-hdplus.webp", "https://imagenes.sensacionrural.es/storage/345/69197/conversions/aqualecer-la-refrada-sanxenxo-69197-hdplus.webp", "https://imagenes.sensacionrural.es/storage/893/178759/conversions/aqualecer-la-refrada-sanxenxo-178759-hdplus.webp", "https://imagenes.sensacionrural.es/storage/345/69190/conversions/aqualecer-la-refrada-sanxenxo-69190-hdplus.webp", "https://imagenes.sensacionrural.es/storage/345/69194/conversions/aqualecer-la-refrada-sanxenxo-69194-hdplus.webp", "https://imagenes.sensacionrural.es/storage/346/69215/conversions/aqualecer-la-refrada-sanxenxo-69215-hdplus.webp", "https://imagenes.sensacionrural.es/storage/177/35508/conversions/aqualecer-la-refrada-sanxenxo-35508-hdplus.webp", "https://imagenes.sensacionrural.es/storage/345/69188/conversions/aqualecer-la-refrada-sanxenxo-69188-hdplus.webp"],
-      total: null, ppnLabel: "?",
-      price: { basis: "Prix non affiché (« consulter les tarifs »). À demander : prix des 7 appartements pour 13 personnes du 16 au 23 juillet.", fees: "Linge de lit et de bain fourni. Petit-déjeuner possible. Ménage, caution, taxe : non indiqués.", minStay: "Séjour minimum : non indiqué." },
-      trust: ["mid", "Annonce vérifiée · prix inconnu"],
-      cap: "2–24", capNote: "7 appartements indépendants loués ensemble (entrée, terrasse et accès jardin pour chacun). Pas de grand salon commun.",
-      bedrooms: null,
-      rooms: ["7 appartements indépendants", "Chambres et lits par appartement : non indiqués", "D'après des avis clients : un grand lit, une douche, une cuisine équipée et une place de parking par appartement"],
-      beds: { double: "non indiqué", single: "non indiqué", bunk: "non indiqué", sofa: "non indiqué", total: "non indiqué" },
-      baths: "≈ 7", bathsNote: "Une salle de bain par appartement d'après les avis (non confirmé par l'annonce).",
-      size: null,
-      kitchens: "≈ 7", kitchenNote: "Une cuisine par appartement : cafetière, lave-linge, micro-ondes, vaisselle. Lave-vaisselle : non listé.",
-      living: "Pas de salon commun indiqué ; jardin et solarium partagés",
+      id: "paxarinas", pick: "Nouveau", name: "Casa Paxariñas", place: "Portonovo, Sanxenxo (Pontevedra)", country: "Espagne", tone: "#0f6b78",
+      photos: [AB("hosting/Hosting-34041397/original/36a8e5ca-26ae-4b8b-8395-66bcea6382e3.jpeg"), AB("miso/Hosting-34041397/original/c7e4d310-5374-4c7a-9277-1fc3da27cde8.jpeg"), AB("2fb4b487-1e29-4164-af48-cfb8be1dff4f.jpg"), AB("miso/Hosting-34041397/original/3dd4977b-6da0-4d22-b78b-fed42c220452.jpeg"), AB("hosting/Hosting-34041397/original/7f11d864-0cf2-47fe-aae2-a766b411a0f4.jpeg"), AB("hosting/Hosting-34041397/original/176394a1-cd05-4091-83da-b85183b16b1f.jpeg"), AB("hosting/Hosting-34041397/original/7005ae15-0e87-4102-b013-a142700d4423.jpeg"), AB("hosting/Hosting-34041397/original/96aa09f6-e219-423a-9cbc-f0782fe21e6d.jpeg"), AB("hosting/Hosting-34041397/original/219c7971-d2de-42f6-a586-59d8c6d47c52.jpeg")],
+      total: 3710, ppnLabel: "≈ 41 €",
+      price: { basis: VERIF + " Total : 3 710 €.", fees: AB_FEES + " Chiens : 50 € par animal.", minStay: "Pas trouvée sur Booking sous ce nom." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,9 ★ (29 avis)", "Prix vérifié sur Airbnb pour 13 voyageurs et nos dates exactes."],
+      cap: "15", capNote: "Airbnb : 15 voyageurs. Description : 3 chambres doubles, 2 triples, 1 double et un lit d'appoint pour 14–15 personnes.",
+      bedrooms: 6,
+      rooms: ["Chambre 1 : 1 lit queen size", "Chambre 2 : 1 lit double", "Chambre 3 : 2 lits simples", "Chambre 4 : 1 lit double", "Chambre 5 : 2 lits simples", "Chambre 6 : 2 lits simples", "+ lit d'appoint et chambres « triples » selon la description"],
+      beds: { double: 3, single: 6, bunk: 0, sofa: 0, total: "9 lits listés (12 couchages) + lits d'appoint pour aller jusqu'à 15" },
+      baths: "3", bathsNote: "3 salles de bain (Airbnb).",
+      size: "Terrain clos de 1 000 m²",
+      kitchens: "1", kitchenNote: "Cuisine complète : lave-vaisselle, congélateur, four, micro-ondes, blender, cafetière, ustensiles de barbecue.",
+      living: "Salon, espace repas, salle de jeux",
       equip: [
-        ["Piscines d'eau salée", "Plusieurs piscines d'eau salée. Taille, saison : non indiquées.", true],
-        ["Jacuzzi extérieur", "Jacuzzi extérieur chauffé.", true],
-        ["Plage à 900 m", "Plage de Bascuas à 0,8 km ; 15 plages à moins de 5 km.", true],
-        ["Solarium vue mer", "Vue sur les îles Ons, Sálvora et Cíes.", false],
-        ["Barbecues", "Barbecues dans le jardin.", false],
-        ["Aire de jeux", "Jeux et aire de jeux pour enfants.", false],
-        ["Wi-Fi", "Wi-Fi listé.", false],
-        ["Parking", "Parking (une place par appartement d'après les avis).", false]
+        ["Plage à 5 min à pied", "Plages de Montalvo et Paxariñas à 5 minutes à pied (annonce).", true],
+        ["Billard", "Billard listé.", true],
+        ["Ping-pong", "Table de ping-pong listée.", true],
+        ["Jeux d'arcade", "Jeux d'arcade et salle de jeux (photos).", true],
+        ["Piscine privée", "Piscine privée dans le jardin.", true],
+        ["Wi-Fi", "Wi-Fi + connexion Ethernet.", false],
+        ["Barbecue", "Barbecue, repas en plein air, chaises longues.", false],
+        ["Parking", "Stationnement gratuit sur place.", false]
       ],
       acts: [
-        ["Plage de Bascuas", "0,8 km", "À pied. Aussi : Pragueira et Montalvo 1,1 km, Portonovo 2,8 km, Silgar 3,3 km (annonce)."],
-        ["Sanxenxo centre et port", "≈ 10 min", "Promenade, bars, soirées d'été (temps estimé)."],
-        ["Activités autour", "à proximité", "Karting, paintball, kayak, voile, plongée, rafting (annonce)."],
-        ["A Lanzada et O Grove", "≈ 15 min", "Grande plage de A Lanzada, île de A Toxa (temps estimé)."],
-        ["Pontevedra", "≈ 25 min", "Temps estimé."]
+        ["Plages Montalvo et Paxariñas", "5 min à pied", "Selon l'annonce, parmi les plus belles plages du coin."],
+        ["Portonovo", "10 min à pied", "Port, bars et restaurants (annonce)."],
+        ["Sanxenxo", "5 min en voiture", "La station balnéaire la plus animée de Galice (annonce)."],
+        ["Plage de A Lanzada", "≈ 15 min", "Grande plage de sable, surf (temps estimé)."],
+        ["Pontevedra", "≈ 25 min", "Vieille ville (temps estimé)."]
       ],
-      rules: ["Animaux admis", "Mineurs, fêtes, horaires : non indiqués", "Enregistrement APO-70", "Note Google 4,6/5 (698 avis)"],
-      pros: ["Plage à pied et Sanxenxo à côté", "Jacuzzi + piscines d'eau salée", "698 avis à 4,6/5"],
-      cons: ["7 appartements séparés : groupe dispersé", "Prix inconnu"],
-      url: "https://www.sensacionrural.es/casas-rurales-en-pontevedra/aqualecer-la-refrada_55515", maps: "Aqualecer La Refrada Sanxenxo"
+      rules: ["Jusqu'à 15 voyageurs", "Non fumeur", "Pas de fête, calme après 23 h", "Chiens acceptés (50 € chacun)", "Enregistrement 001267"],
+      pros: ["La seule avec la plage à pied", "Billard + ping-pong + arcade + piscine", "≈ 588 € par personne, voyage complet"],
+      cons: ["Lits listés : 12 couchages, le 13e est un lit d'appoint", "Maison en bois, pas de climatisation", "Secteur très touristique en juillet"],
+      url: "https://www.airbnb.fr/rooms/34041397?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "42.3954,-8.83633"
     },
     {
-      id: "villa16", name: "Villa 16 personnes", place: "Nord du Portugal (lieu exact incertain)", country: "Portugal", tone: "#8a2d4d",
-      photos: [],
-      total: 1960, ppnLabel: "≈ 21,5 €",
-      price: { basis: "« Dès 1 960 € la semaine » vu uniquement dans un résultat de recherche. La page de l'annonce bloque toute lecture automatique.", fees: "Frais : inconnus.", minStay: "Séjour minimum : inconnu." },
-      trust: ["low", "Non vérifiée · à confirmer avant de voter"],
-      cap: "16", capNote: "Capacité vue dans le résultat de recherche, non vérifiée.",
-      bedrooms: 6, rooms: ["6 chambres (détail inconnu)"], beds: { double: "inconnu", single: "inconnu", bunk: "inconnu", sofa: "inconnu", total: "inconnu" },
-      baths: "6", bathsNote: "Vu dans le résultat de recherche, non vérifié.", size: null,
-      kitchens: "?", kitchenNote: "Inconnu.", living: "Inconnu",
-      equip: [["Piscine privée + plongeoir", "Selon le titre de l'annonce, non vérifié.", true], ["Salle de jeux", "Selon le titre de l'annonce, non vérifié.", true], ["Barbecue", "Selon le titre de l'annonce.", false], ["Internet", "Selon le titre de l'annonce.", false]],
-      acts: [["Porto", "≈ 30 min", "D'après le titre de l'annonce."], ["Plages de la côte nord", "à confirmer", "Le lieu exact (Vila do Conde ou Caminha) est incertain."]],
-      rules: ["Inconnues"],
-      pros: ["Le prix le plus bas s'il se confirme"],
-      cons: ["Rien n'a pu être vérifié", "Lieu exact inconnu", "Pas de photos"],
-      url: "https://www.simplyowners.net/portugal/northern-portugal/pools/", maps: "Vila do Conde"
+      id: "venda", pick: "Nouveau", name: "Casa da Venda", place: "Seidões, Fafe (Braga)", country: "Portugal", tone: "#8a2d4d", road: 138,
+      photos: [AB("hosting/Hosting-35251950/original/83f4e588-eb2f-4a85-9d67-d2bf2e18bc4b.jpeg"), AB("7d5f0d8a-75b4-4ca0-9dc1-1c7332c776c9.jpg"), AB("e2c87f4e-28d2-4cdb-9217-986f960962aa.jpg"), AB("0579b7a4-ac21-4849-8777-7372bdd0ea48.jpg"), AB("b85ede83-12e8-44ba-b62c-1f7879e72806.jpg"), AB("e84f441b-7d9a-452b-a31f-4170e99c6957.jpg"), AB("hosting/Hosting-35251950/original/53585383-e274-46f5-98cd-664a515a665d.jpeg"), AB("e25ad120-361f-4884-ae90-9ac3c429577b.jpg")],
+      total: 3676, ppnLabel: "≈ 40 €",
+      price: { basis: VERIF + " Total : 3 676 € (prix barré : 4 428 €).", fees: AB_FEES, minStay: "Pas trouvée sur Booking sous ce nom." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,99 ★ (76 avis)", "Prix vérifié sur Airbnb pour 13 voyageurs et nos dates exactes. « Coup de cœur voyageurs » et « Perle rare » sur Airbnb."],
+      cap: "16", capNote: "16 voyageurs (Airbnb). 16 couchages dans de vrais lits.",
+      bedrooms: 8,
+      rooms: ["Chambre 1 : 1 lit double + lit bébé", "Chambre 2 : 1 lit double", "Chambre 3 : 1 lit double", "Chambre 4 : 1 lit double + lit bébé", "Chambre 5 : 1 lit double", "Chambre 6 : 2 lits simples", "Chambre 7 : 1 lit double", "Chambre 8 : 2 lits simples"],
+      beds: { double: 6, single: 4, bunk: 0, sofa: 0, total: 10 },
+      baths: "6,5", bathsNote: "6 salles de bain complètes + 1 WC (certaines chambres ont leur salle de bain).",
+      size: null,
+      kitchens: "2", kitchenNote: "Grande cuisine équipée (lave-vaisselle, four, plaques, congélateur) + cuisine d'appoint à l'extérieur près de la piscine.",
+      living: "Salon avec cheminée, espace repas, bureau",
+      equip: [
+        ["Billard", "Billard listé.", true],
+        ["Piscine privée", "Piscine privée avec pelouse autour.", true],
+        ["Vélos", "Vélos fournis : balades dans les chemins autour.", true],
+        ["Climatisation", "Climatisation + chauffage + cheminée.", false],
+        ["Wi-Fi", "Wi-Fi + routeur portable.", false],
+        ["Jeux de société", "Jeux de société, livres.", false],
+        ["Barbecue", "Barbecue et repas en plein air.", false],
+        ["Lave-linge + sèche-linge", "Les deux sont listés.", false]
+      ],
+      acts: [
+        ["Fafe", "≈ 10 min", "La ville qui a donné son nom au voyage (temps estimé)."],
+        ["Guimarães", "≈ 25 min", "Berceau du Portugal : château, vieille ville classée (temps estimé)."],
+        ["Braga", "≈ 40 min", "Bom Jesus do Monte, centre historique (temps estimé)."],
+        ["Parc national du Gerês", "≈ 1 h", "Cascades, baignade en rivière, randonnées (temps estimé)."],
+        ["Plages / Porto", "≈ 1 h", "Póvoa de Varzim, Vila do Conde ou Porto (temps estimé)."]
+      ],
+      rules: ["16 voyageurs max", "Pas d'animaux", "Non fumeur", "Calme à respecter", "Enregistrement 96846/AL"],
+      pros: ["À Fafe même", "Meilleure note du top : 4,99 ★ sur 76 avis", "Billard + vélos + clim + 8 chambres"],
+      cons: ["Pas de détecteur de fumée ni de CO déclaré", "Plage à 1 h", "≈ 592 € par personne : juste sous 600"],
+      url: "https://www.airbnb.fr/rooms/35251950?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "41.40637,-8.1192"
+    },
+    {
+      id: "roja", pick: "Nouveau", name: "La Casa Roja", place: "Ribadumia, Rías Baixas (Pontevedra)", country: "Espagne", tone: "#a3341f",
+      photos: [AB("hosting/Hosting-942037027528173694/original/d5010055-d8a5-4bd4-b31e-ea60e1c5b5dc.jpeg"), AB("hosting/Hosting-942037027528173694/original/3731a36e-e9bf-4e27-920c-5ecf9d702ea2.jpeg"), AB("eb8fccc8-5bb1-4010-aef3-e1553cbba492.jpg"), AB("hosting/Hosting-942037027528173694/original/fdc8363a-8467-4090-9b82-d99099fba0ee.jpeg"), AB("hosting/Hosting-942037027528173694/original/bc33b406-f0e7-4b87-9589-4eba198f6f09.jpeg"), AB("9c491033-dad6-4e18-add0-925cef1da597.jpg"), AB("fec3c603-3809-41b5-843a-23a73dc64c9f.jpg"), AB("hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6OTQyMDM3MDI3NTI4MTczNjk0/original/25df2cdf-a330-4b88-b3f9-40a630d80bba.jpeg"), AB("hosting/Hosting-942037027528173694/original/e5aa87e9-76f3-4828-a487-6cdb6ba6e312.jpeg")],
+      total: 2880, ppnLabel: "≈ 32 €",
+      price: { basis: VERIF + " Total : 2 880 €.", fees: AB_FEES, minStay: "Pas trouvée sur Booking sous ce nom." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,97 ★ (34 avis)", "Prix vérifié sur Airbnb pour 13 voyageurs et nos dates exactes."],
+      cap: "13", capNote: "13 voyageurs max : pile notre groupe.",
+      bedrooms: 6,
+      rooms: ["Chambre 1 : 3 lits simples", "Chambres 2 à 6 : 1 lit queen size chacune"],
+      beds: { double: 5, single: 3, bunk: 0, sofa: 0, total: 8 },
+      baths: "2,5", bathsNote: "2 salles de bain + 1 WC avec lavabo : un peu juste pour 13.",
+      size: null,
+      kitchens: "2", kitchenNote: "Cuisine complète (lave-vaisselle, congélateur, four) + cuisine extérieure avec évier et barbecue couvert.",
+      living: "Salon, espace repas, salle de jeux, bureau",
+      equip: [
+        ["Piscine privée", "Piscine extérieure privée, ouverte 24 h/24.", true],
+        ["Salle de jeux", "Salle de jeux et jeux de société (pensée pour les enfants).", true],
+        ["Barbecue couvert", "Barbecue couvert dans la cuisine extérieure + brasero.", true],
+        ["Vue sur les vignes", "Grande terrasse face aux vignobles d'albariño.", false],
+        ["Wi-Fi", "Wi-Fi + espace de travail.", false],
+        ["Climatiseur portable", "Climatiseur portable, ventilateurs, chauffage dans les chambres.", false],
+        ["Enceinte Bluetooth", "Système audio Bluetooth.", false],
+        ["Parking 8 voitures", "Parking privé (annonce).", false]
+      ],
+      acts: [
+        ["Cambados", "7 min", "Capitale de l'albariño, port et vieille ville (annonce)."],
+        ["Magasin", "en face", "Un magasin juste en face (annonce)."],
+        ["Plages de O Grove et A Lanzada", "≈ 20 min", "Grandes plages de sable (temps estimé)."],
+        ["Sanxenxo", "≈ 20 min", "Plages, port et soirées (temps estimé)."],
+        ["Pontevedra", "≈ 25 min", "Vieille ville (temps estimé)."]
+      ],
+      rules: ["13 voyageurs max", "Animaux acceptés", "Calme à respecter", "Enregistrement VUT-PO-019051"],
+      pros: ["Très bon rapport qualité-prix : ≈ 525 € par personne", "4,97 ★ sur 34 avis", "Plages et Cambados à 7–20 min"],
+      cons: ["Seulement 2,5 salles de bain", "Pas de billard ni de ping-pong", "Pile 13 places, aucune marge"],
+      url: "https://www.airbnb.fr/rooms/942037027528173694?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "42.4943,-8.7925"
+    },
+    {
+      id: "cruces", pick: "Nouveau", name: "Maison rurale de Vila de Cruces", place: "Vila de Cruces (Pontevedra)", country: "Espagne", tone: "#4d5b1f",
+      photos: [AB("miso/Hosting-51757842/original/10a92761-9bdf-4e6a-86bc-262aa241ffb4.jpeg"), AB("miso/Hosting-51757842/original/afa3a47d-61d8-4d23-8857-9b29c7dafd00.jpeg"), AB("miso/Hosting-51757842/original/9ed0f28d-5376-4f5e-92c8-959cf2339608.jpeg"), AB("miso/Hosting-51757842/original/72d98ce6-90d8-4f75-9675-d9eece387c80.jpeg"), AB("miso/Hosting-51757842/original/2874f71a-398d-4c01-b8dd-cb425b0e9d88.jpeg"), AB("miso/Hosting-51757842/original/00181bdb-5471-4e3b-b7af-fc9a9201cde2.jpeg"), AB("miso/Hosting-51757842/original/0ddf2aaa-10be-441e-8f0b-374f40f29d11.jpeg"), AB("miso/Hosting-51757842/original/2fd8afb6-385b-4e4f-bc1d-fcf6e10a41b2.jpeg"), AB("miso/Hosting-51757842/original/7f35263b-87c2-42f9-9a62-ac97175acdea.jpeg")],
+      total: 2931, ppnLabel: "≈ 32 €",
+      price: { basis: VERIF + " Total : 2 931 € (prix barré : 4 186 €).", fees: AB_FEES, minStay: "Pas trouvée sur Booking sous ce nom." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,97 ★ (64 avis)", "Prix vérifié sur Airbnb pour 13 voyageurs et nos dates exactes. Le Wi-Fi n'est pas dans la liste des équipements : à demander."],
+      cap: "16", capNote: "16 voyageurs (Airbnb), 10 chambres : une chambre chacun ou presque.",
+      bedrooms: 10,
+      rooms: ["10 chambres (Airbnb)", "Répartition des lits par chambre : non indiquée"],
+      beds: { double: "non indiqué", single: "non indiqué", bunk: "non indiqué", sofa: "non indiqué", total: 11 },
+      baths: "6", bathsNote: "6 salles de bain (Airbnb).",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine avec réfrigérateur, ustensiles, vaisselle, cafetière. Lave-vaisselle : non listé.",
+      living: "Salon avec cheminée, espace repas",
+      equip: [
+        ["Billard", "Billard listé.", true],
+        ["Ping-pong", "Table de ping-pong listée.", true],
+        ["Console de jeu", "Console de jeu listée.", true],
+        ["Jacuzzi", "Jacuzzi listé dans les installations.", true],
+        ["Piscine privée", "Piscine privée, jardin clos.", true],
+        ["Barbecue + brasero", "Barbecue, brasero, hamac, chaises longues.", false],
+        ["Wi-Fi", "Non listé sur l'annonce : à demander.", false],
+        ["Parking", "Stationnement gratuit sur place.", false]
+      ],
+      acts: [
+        ["Lalín", "≈ 20 min", "Ville la plus proche : supermarchés (temps estimé)."],
+        ["Cascade de A Toxa (Silleda)", "≈ 20 min", "Une des plus hautes cascades de Galice (temps estimé)."],
+        ["Saint-Jacques-de-Compostelle", "≈ 40 min", "Cathédrale et vieille ville (temps estimé)."],
+        ["Plages de la ría d'Arousa", "≈ 1 h", "Vilagarcía, A Illa de Arousa (temps estimé)."],
+        ["Thermes d'Ourense", "≈ 1 h", "Bains d'eau chaude gratuits en plein air (temps estimé)."]
+      ],
+      rules: ["16 voyageurs max", "Animaux acceptés", "Fermer à clé au départ", "Enregistrement VUT-PO-007038"],
+      pros: ["Le plus de jeux : billard + ping-pong + console + jacuzzi", "10 chambres pour 13", "≈ 528 € par personne"],
+      cons: ["Wi-Fi non indiqué", "Dans les terres : plage à 1 h", "Lits par chambre non précisés"],
+      url: "https://www.airbnb.fr/rooms/51757842?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "42.8322,-8.3336"
+    },
+    {
+      id: "gondar", pick: "Nouveau", name: "Maison de campagne de Gondar", place: "Gondar, Caminha (Viana do Castelo)", country: "Portugal", tone: "#2d4f8a", road: 138,
+      photos: [AB("miso/Hosting-883910092436327007/original/b16caff4-2e37-4907-a0bf-551b96d9be89.jpeg"), AB("miso/Hosting-883910092436327007/original/b991c399-8c21-4df7-9d1c-87ea78ff29bc.jpeg"), AB("miso/Hosting-883910092436327007/original/c12b760e-e70f-4d25-a305-556471271bc2.jpeg"), AB("miso/Hosting-883910092436327007/original/010a3204-3638-479c-8dd5-cf47cb170eb5.jpeg"), AB("miso/Hosting-883910092436327007/original/103e97b7-0d0e-499c-b185-f3b65d4af2d0.jpeg"), AB("miso/Hosting-883910092436327007/original/7c1a6f53-1d41-44a6-947f-0d8a723d1ba9.jpeg")],
+      total: 3325, ppnLabel: "≈ 37 €",
+      price: { basis: VERIF + " Total : 3 325 €.", fees: AB_FEES + " Serviettes de bain non fournies.", minStay: "Pas trouvée sur Booking sous ce nom." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,89 ★ (19 avis)", "Prix vérifié sur Airbnb pour 13 voyageurs et nos dates exactes."],
+      cap: "16", capNote: "Airbnb : 16 voyageurs, mais 13 couchages dans les lits listés (pile notre groupe).",
+      bedrooms: 5,
+      rooms: ["Chambre 1 : 1 lit double + 1 lit simple", "Chambre 2 : 1 lit double", "Chambre 3 : 1 lit double + 1 lit simple", "Chambre 4 : 1 lit double + 1 lit simple", "Chambre 5 : 1 lit double", "Toutes les chambres ont un balcon"],
+      beds: { double: 5, single: 3, bunk: 0, sofa: 0, total: 8 },
+      baths: "3", bathsNote: "3 salles de bain : 1 avec jacuzzi, 2 avec douche.",
+      size: null,
+      kitchens: "2", kitchenNote: "Cuisine équipée + cuisine extérieure entièrement équipée. Machine à café Dolce Gusto.",
+      living: "Salon avec TV et cheminée, salle de jeux",
+      equip: [
+        ["Salle de jeux avec billard", "Billard listé, salle de jeux dans le titre de l'annonce.", true],
+        ["Piscine privée", "Piscine privée avec vue sur la vallée et la montagne.", true],
+        ["Baignoire jacuzzi", "Une des salles de bain a un jacuzzi.", false],
+        ["Wi-Fi", "Wi-Fi listé.", false],
+        ["Barbecue", "Barbecue, repas en plein air, chaises longues.", false],
+        ["Parking", "Parking dans la propriété pour plusieurs voitures.", false]
+      ],
+      acts: [
+        ["Plage et centre", "10 km", "À 10 km du centre et de la plage (annonce)."],
+        ["Caminha", "≈ 10 min", "Petite ville au bord du Minho, bac vers l'Espagne (temps estimé)."],
+        ["Plages de Moledo et Vila Praia de Âncora", "≈ 15 min", "Plages de l'Atlantique (temps estimé)."],
+        ["Viana do Castelo", "≈ 25 min", "Basilique de Santa Luzia, centre historique (temps estimé)."],
+        ["A Guarda (Espagne)", "≈ 20 min", "Mont Santa Trega, vue sur l'embouchure du Minho (temps estimé)."]
+      ],
+      rules: ["16 voyageurs max", "Pas d'animaux", "Non fumeur à l'intérieur", "Chambres en trop fermées si moins de monde", "Enregistrement 111546/AL"],
+      pros: ["Billard + piscine + 2 cuisines", "Plages à ≈ 15 min", "≈ 565 € par personne"],
+      cons: ["3 salles de bain pour 13", "Serviettes non fournies", "Seulement 19 avis"],
+      url: "https://www.airbnb.fr/rooms/883910092436327007?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "41.83208,-8.77258"
+    },
+    {
+      id: "antonio", pick: "Nouveau", name: "Casa António", place: "Padornelo, Paredes de Coura (Viana do Castelo)", country: "Portugal", tone: "#5a3d8a", road: 138,
+      photos: [AB("prohost-api/Hosting-43468245/original/48de4c56-b4d2-4bcd-a3df-82907ef97f4f.jpeg"), AB("miso/Hosting-43468245/original/dc91241d-4c97-4f85-bcc6-414995942a92.jpeg"), AB("miso/Hosting-43468245/original/9d7bf823-9135-4187-9826-907958ddfb39.jpeg"), AB("miso/Hosting-43468245/original/17b19270-1ece-4c74-9401-4ea1012a2e8d.jpeg"), AB("miso/Hosting-43468245/original/5a5c1501-7f9f-457e-a54d-5c6a63196d90.jpeg"), AB("miso/Hosting-43468245/original/026ca030-8aaa-445d-9d33-3664a3e8fcf2.jpeg"), AB("prohost-api/Hosting-43468245/original/1d5f0abd-cc88-451b-9795-ad4baf6dfaf6.jpeg"), AB("miso/Hosting-43468245/original/3c0a5817-8b00-4891-a875-7d1dd4824c26.jpeg")],
+      total: 3691, ppnLabel: "≈ 41 €",
+      price: { basis: VERIF + " Total : 3 691 €.", fees: AB_FEES, minStay: "Aussi sur Booking (8,7/10), mais Booking n'affiche aucun prix pour ces dates et 13 personnes." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,83 ★ (42 avis)", "Prix vérifié sur Airbnb pour 13 voyageurs et nos dates exactes."],
+      cap: "15", capNote: "15 voyageurs max (Airbnb).",
+      bedrooms: 5,
+      rooms: ["Suite : 1 lit double + salle de bain", "Chambre : 1 lit double", "Grande chambre : 4 lits simples + 1 lit superposé", "Étage : 2 chambres avec 1 lit double chacune"],
+      beds: { double: 4, single: 4, bunk: 1, sofa: 0, total: 10 },
+      baths: "3 + 1", bathsNote: "3 salles de bain + 1 salle de bain de service dans le jardin, douches extérieures.",
+      size: "Terrain de plus d'1 ha",
+      kitchens: "1", kitchenNote: "Cuisine avec lave-vaisselle, four inox, micro-ondes, machine à expresso. Barbecue et brasero dehors.",
+      living: "Grand hall avec salon autour du poêle, salle à manger ouverte",
+      equip: [
+        ["Ping-pong", "Table de ping-pong listée.", true],
+        ["Piscine privée", "Piscine extérieure privée, ouverte d'avril à octobre.", true],
+        ["Vélos + jeux de jardin", "Vélos pour explorer les environs, jeux de jardin (annonce).", true],
+        ["Climatisation", "Climatisation centrale aux deux étages.", false],
+        ["Wi-Fi", "Wi-Fi listé.", false],
+        ["Barbecue + brasero", "Patio repas, brasero, ancien bassin transformé en bain.", false],
+        ["Parking", "Stationnement gratuit sur place.", false]
+      ],
+      acts: [
+        ["Plage fluviale du Taboão", "3 km", "Baignade en rivière (annonce)."],
+        ["Paredes de Coura", "2 km", "Hypermarché, commerces, restaurants, bars (annonce)."],
+        ["Paysage protégé de Corno de Bico", "sur place", "Sentiers de randonnée au départ de la maison (annonce)."],
+        ["Vila Nova de Cerveira", "20 km", "Marché animé le samedi (annonce)."],
+        ["Plages de l'Atlantique", "≈ 40 min", "Caminha, Moledo (temps estimé)."]
+      ],
+      rules: ["15 voyageurs max", "Animaux acceptés", "Non fumeur", "Pas de fête, calme à respecter", "Enregistrement 74288/AL"],
+      pros: ["Clim + ping-pong + vélos + 1 ha de terrain", "Plage de rivière à 3 km", "4,83 ★ sur 42 avis"],
+      cons: ["Pas de fête autorisée", "Océan à 40 min", "≈ 593 € par personne : juste sous 600"],
+      url: "https://www.airbnb.fr/rooms/43468245?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "41.92197,-8.5409"
+    },
+    {
+      id: "rosa", pick: "Nouveau", name: "Villa Rosa", place: "Melgaço (Viana do Castelo)", country: "Portugal", tone: "#a14a6b", road: 138,
+      photos: [AB("miso/Hosting-1464662474767681036/original/5947139a-ced3-4ee1-b9bf-aa6c3bf2d20a.jpeg"), AB("miso/Hosting-1464662474767681036/original/896c503d-0c9d-4897-b3e9-17982daed233.jpeg"), AB("miso/Hosting-1464662474767681036/original/d68ca923-7477-4dcd-b5b5-20f70bd908c5.jpeg"), AB("miso/Hosting-1464662474767681036/original/53dd3572-cb45-4a1f-97d2-b6c96d5d447c.jpeg"), AB("hosting/Hosting-1464662474767681036/original/268af41c-6d10-4665-84f9-76f8c1d8f819.jpeg"), AB("hosting/Hosting-1464662474767681036/original/3b181f24-e32d-4db2-b530-1d07ef32f0ac.jpeg"), AB("miso/Hosting-1464662474767681036/original/ac6e3a4b-f225-48ef-b390-7cf71cd35c59.jpeg"), AB("hosting/Hosting-1464662474767681036/original/50049943-9cdd-406e-9e4d-7e2028eda232.jpeg")],
+      total: 3321, ppnLabel: "≈ 36 €",
+      price: { basis: VERIF + " Total : 3 321 € (prix barré : 3 445 €).", fees: AB_FEES, minStay: "Pas trouvée sur Booking sous ce nom." },
+      trust: ["ok", "Prix vérifié Airbnb · 5,0 ★ (11 avis)", "Prix vérifié sur Airbnb pour 13 voyageurs et nos dates exactes."],
+      cap: "13", capNote: "13 voyageurs max : pile notre groupe.",
+      bedrooms: 6,
+      rooms: ["Chambre 1 : 1 lit double + lit bébé", "Chambre 2 : 1 lit double", "Chambre 3 : 1 lit double", "Chambre 4 : 1 lit double", "Chambre 5 : 1 lit double + 1 lit simple + lit bébé", "Chambre 6 : 1 lit double + lit bébé"],
+      beds: { double: 6, single: 1, bunk: 0, sofa: 0, total: 7 },
+      baths: "6,5", bathsNote: "6 salles de bain + 1 WC : presque une par chambre.",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine (détail des équipements non listé).",
+      living: "Salon, espace repas, salle de cinéma, salle de jeux",
+      equip: [
+        ["Billard", "Billard dans la salle de jeux.", true],
+        ["Salle de cinéma", "Pièce « salle de cinéma » dans les photos de l'annonce.", true],
+        ["Piscine", "Piscine dans le jardin.", true],
+        ["Climatisation", "Climatisation + chauffage.", false],
+        ["Wi-Fi", "Wi-Fi listé.", false],
+        ["Barbecue", "Barbecue listé.", false],
+        ["Parking", "Stationnement gratuit sur place.", false]
+      ],
+      acts: [
+        ["Rafting et canyoning", "à proximité", "Rivières Minho et Laboreiro : « la destination nature la plus sportive du Portugal » (annonce)."],
+        ["Parc national Peneda-Gerês", "à proximité", "Sentiers de montagne (annonce)."],
+        ["Melgaço", "≈ 5–10 min", "Petite ville, vin albariño, supermarchés (temps estimé)."],
+        ["Monção", "≈ 20 min", "Vieille ville fortifiée au bord du Minho (temps estimé)."],
+        ["Plages de l'Atlantique", "≈ 1 h 15", "Caminha, Moledo (temps estimé)."]
+      ],
+      rules: ["13 voyageurs max", "Animaux acceptés", "Non fumeur", "Pas de fête, calme à respecter", "Enregistrement 167429/AL"],
+      pros: ["Billard + cinéma + clim", "6,5 salles de bain", "Rafting et canyoning à côté"],
+      cons: ["Pile 13 places", "Seulement 11 avis", "Océan à plus d'1 h"],
+      url: "https://www.airbnb.fr/rooms/1464662474767681036?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "42.0956,-8.2728"
     }
   ];
 
@@ -373,7 +570,8 @@
   const v = x => (x === null || x === undefined || x === "") ? NA : esc(x);
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
   const pp = h => h.total == null ? null : h.total / PEOPLE;
-  const trip = h => h.total == null ? null : h.total / PEOPLE + OTHER;
+  const road = h => h.road || ROAD;
+  const trip = h => h.total == null ? null : h.total / PEOPLE + road(h) + LIFE;
 
   /* ---------- Salle, identité, état local ---------- */
   const params = new URLSearchParams(location.search);
@@ -394,7 +592,7 @@
     return `<article class="slide"><div class="card">
       <button class="cover ${hasPhoto ? "" : "nophoto"}" style="--tone:${h.tone}" ${hasPhoto ? `data-g="${i}"` : d("trust")} aria-label="Photos de ${esc(h.name)}">
         ${hasPhoto ? `<img src="${h.photos[0]}" alt="" loading="${i ? "lazy" : "eager"}" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-        <span class="num">${i + 1} / ${HOUSES.length}</span><span class="country">${h.country}</span>
+        <span class="num">${i + 1} / ${HOUSES.length}${h.pick ? " · " + esc(h.pick) : ""}</span><span class="country">${h.country}</span>
         <span class="photos">${hasPhoto ? h.photos.length + " photos" : "Pas de photo"}</span>
         <span class="title"><h2>${esc(h.name)}</h2><p>${esc(h.place)}</p></span>
       </button>
@@ -441,18 +639,18 @@
         <tr><td>Par personne (÷ 13)</td><td>${eur(pp(h))}</td></tr>
         <tr><td>Par personne et par nuit</td><td>${h.total == null ? "?" : (h.total / PEOPLE / NIGHTS).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " €"}</td></tr>
         <tr><td>Par nuit pour la maison</td><td>${h.total == null ? "?" : eur(h.total / NIGHTS)}</td></tr></table>
-        <p>${esc(h.price.basis)}</p><p class="muted">${esc(h.price.fees)}</p><p class="muted">${esc(h.price.minStay)}</p>`;
+        <p>${esc(h.price.basis)}</p><p class="muted">${esc(h.price.fees)}</p><p class="muted">${esc(h.price.minStay)}</p><p class="muted">${esc(COMPARE)}</p>`;
     } else if (kind === "trip") {
       title = "Voyage complet par personne";
       body = `<table>
         <tr><td>Maison (÷ 13)</td><td>${eur(pp(h))}</td></tr>
-        <tr><td>Route : carburant + péages, 3 voitures, ≈ 1 500 km aller</td><td>≈ ${ROAD} €</td></tr>
+        <tr><td>Route : carburant + péages, 3 voitures, ≈ ${h.country === "Portugal" ? "1 600" : "1 500"} km aller</td><td>≈ ${road(h)} €</td></tr>
         <tr><td>Courses, cafés, sorties, activités (7 jours)</td><td>≈ ${LIFE} €</td></tr>
         <tr class="total"><td>Total</td><td>${trip(h) == null ? "?" : "≈ " + eur(trip(h))}</td></tr></table>
         <p class="muted">Estimations de l'application Fafe Trip (scénario équilibré). Objectif : moins de 600 € par personne.</p>`;
     } else if (kind === "trust") {
       title = "Fiabilité des infos";
-      body = `<p><b>${esc(h.trust[1])}</b></p><p class="muted">Infos relevées sur l'annonce le 4 décembre 2026. Aucun prix n'est encore confirmé pour juillet 2027 et la disponibilité n'est pas vérifiée : à demander au propriétaire (prix total du 16 au 23 juillet, location entière, âge minimum de la personne qui réserve).</p>${h.id === "villa16" ? '<p class="warnbox">Cette annonce n\'a pas pu être ouverte : tout est à vérifier.</p>' : ""}`;
+      body = `<p><b>${esc(h.trust[1])}</b></p><p>${esc(h.trust[2])}</p><p class="muted">Infos relevées le 4 décembre 2026. Un prix affiché n'est garanti qu'au moment de réserver. À confirmer avec l'hôte : location entière pour 13, âge minimum de la personne qui réserve.</p>${h.trust[0] === "low" ? '<p class="warnbox">Prix introuvable en ligne : à demander avant de voter pour de bon.</p>' : ""}`;
     } else if (kind === "cap") {
       title = "Capacité"; body = `<p><b>${esc(h.cap)} personnes</b></p><p>${esc(h.capNote)}</p>`;
     } else if (kind === "rooms") {
