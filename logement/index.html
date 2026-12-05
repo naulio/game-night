@@ -160,15 +160,89 @@
   .namebox input:focus { box-shadow: inset 0 0 0 2px var(--accent); background: #fff; }
   .toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0; z-index: 50; pointer-events: none; padding: 10px 16px; border-radius: 99px; background: rgba(29,29,31,.92); color: #fff; font-size: 14px; font-weight: 500; transition: all .25s; white-space: nowrap; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  /* Prix 1 et 2 semaines */
+  .pgroup { display: grid; gap: 8px; }
+  .pricebox { background: var(--fill); border-radius: 16px; padding: 2px 4px; display: grid; }
+  .ph, .prow { display: grid; grid-template-columns: .95fr 1fr .8fr 1fr; gap: 4px; align-items: center; width: 100%; }
+  .ph { font-size: 10.5px; color: var(--muted); font-weight: 600; padding: 8px 22px 3px 6px; line-height: 1.2; }
+  .ph span:not(:first-child), .prow b { text-align: right; }
+  .prow { padding: 9px 22px 9px 6px; border-top: 1px solid var(--line); }
+  .pl { font-size: 13.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+  .pl small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+  .prow b { font-size: 14.5px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .prow b.acc { color: var(--accent); }
+  .prow .no2 { grid-column: 2 / 5; text-align: right; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .trust.toll i { background: var(--accent); }
+  .trust b { font-weight: 700; color: var(--accent); }
+  .opts { display: grid; gap: 6px; }
+  .opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 12px; background: var(--fill); font-size: 14.5px; font-weight: 600; }
+  .opt i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--fill-3); flex: none; }
+  .opt.on { background: var(--accent-soft); color: var(--accent); }
+  .opt.on i { box-shadow: inset 0 0 0 5px var(--accent); }
+  .opt.check i { border-radius: 5px; }
+  .opt.check.on i { box-shadow: inset 0 0 0 9px var(--accent); }
+  .d .good { color: var(--green); } .d .bad { color: var(--red); }
+  .side, .thumbs, .gnav { display: none; }
+
   @media (min-width: 640px) { .deck, footer, header, .dots { width: 100%; max-width: 560px; margin: 0 auto; } }
+
+  /* Interface PC */
+  @media (min-width: 1000px) {
+    body.desk { display: grid; grid-template-columns: 300px minmax(0, 1fr) 360px; grid-template-rows: auto minmax(0, 1fr) auto; }
+    body.desk > header { grid-column: 1 / 3; grid-row: 1; max-width: none; margin: 0; padding: 18px 24px 10px; }
+    body.desk > header h1 { font-size: 26px; }
+    body.desk > header h1 small { font-size: 13px; }
+    body.desk .dots { display: none; }
+    body.desk .side { display: flex; flex-direction: column; gap: 6px; grid-column: 1; grid-row: 2 / 4; overflow-y: auto; padding: 4px 10px 18px 16px; }
+    .side h3 { margin: 4px 6px 4px; }
+    .sitem { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px; border-radius: 14px; transition: background .15s; }
+    .sitem:hover { background: var(--fill-2); }
+    .sitem.on { background: var(--surface); box-shadow: var(--shadow); }
+    .sitem img, .sitem .ph0 { width: 58px; height: 46px; border-radius: 10px; object-fit: cover; flex: none; background: var(--fill-2); }
+    .sitem span { flex: 1; min-width: 0; display: grid; }
+    .sitem b { font-size: 14px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sitem small { font-size: 11.5px; color: var(--muted); }
+    .sitem em { font-style: normal; font-size: 11px; color: #b07800; white-space: nowrap; }
+    body.desk .deck { grid-column: 2; grid-row: 2; max-width: none; margin: 0; }
+    body.desk .slide { padding: 0 20px 16px; }
+    body.desk .card { max-width: 900px; margin: 0 auto; }
+    body.desk .cover { height: 380px; }
+    body.desk .cover h2 { font-size: 34px; }
+    body.desk .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px 4px 0; }
+    .thumbs button { height: 92px; border-radius: 10px; overflow: hidden; background: var(--fill-2); }
+    .thumbs img { width: 100%; height: 100%; object-fit: cover; transition: transform .2s; }
+    .thumbs button:hover img { transform: scale(1.05); }
+    body.desk .body { grid-template-columns: 1fr 1fr; gap: 20px 24px; padding: 20px 22px 24px; align-items: start; }
+    body.desk .body > .full { grid-column: 1 / -1; }
+    body.desk .pgroup { grid-template-columns: 1.6fr 1fr; align-items: start; }
+    body.desk .pgroup .pricebox { grid-row: 1 / 3; }
+    body.desk .ph, body.desk .prow { grid-template-columns: 1.1fr 1fr .9fr 1fr; }
+    body.desk .prow b { font-size: 17px; }
+    body.desk footer { grid-column: 2; grid-row: 3; max-width: none; margin: 0; }
+    body.desk footer .vote, body.desk footer .bar { width: 100%; max-width: 900px; margin: 0 auto; }
+    body.desk #openResults { display: none; }
+    body.desk #results { position: static; grid-column: 3; grid-row: 1 / 4; animation: none; border-left: 1px solid var(--line); min-height: 0; }
+    body.desk #results header { max-width: none; margin: 0; padding: 18px 16px 12px; }
+    body.desk #closeResults { display: none; }
+    body.desk .modal { place-items: center; }
+    body.desk .sheetbox { border-radius: 24px; max-height: 84vh; padding-bottom: 22px; }
+    body.desk .namebox { border-radius: 24px; }
+    body.desk .gnav { display: grid; place-items: center; position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 30px; z-index: 3; }
+    body.desk .gnav:hover { background: rgba(255,255,255,.3); }
+    .gnav.prev { left: 18px; } .gnav.next { right: 18px; }
+    body.desk .tap:hover:not(.tile):not(.prow) { background-color: var(--fill-2); }
+    body.desk .tile:hover, body.desk .prow:hover { background-color: var(--fill-2); }
+    body.desk .stars button:hover svg { fill: #ffd666; }
+  }
 </style>
 </head>
 <body>
   <header>
-    <h1>Top 10 des maisons<small>7 nuits · 13 voyageurs · 16–23 juillet 2027 · touche pour les détails</small></h1>
+    <h1>Top 10 des maisons<small>13 voyageurs · 1 semaine (16–23 juil.) ou 2 semaines (16–30 juil.) · <span id="hint">touche</span> pour les détails</small></h1>
     <span class="live" id="live"><i></i><span>Connexion…</span></span>
   </header>
   <nav class="dots" id="dots" aria-label="Maisons"></nav>
+  <aside class="side" id="side" aria-label="Liste des maisons"></aside>
   <main class="deck" id="deck"></main>
   <footer>
     <div class="vote"><span>Ma note</span><div class="stars" id="stars"></div></div>
@@ -180,7 +254,7 @@
     <div class="scroll" id="resList"></div>
   </section>
   <div class="modal" id="detail" hidden><div class="sheetbox" role="dialog" aria-modal="true"><div class="grab"></div><div class="sheethead"><h2 id="dTitle"></h2><button class="x" data-close aria-label="Fermer">✕</button></div><div class="d" id="dBody"></div></div></div>
-  <div class="gallery" id="gallery" hidden><div class="gbar"><span id="gCount"></span><button class="x" data-gclose aria-label="Fermer">✕</button></div><div class="gtrack" id="gTrack"></div><div class="gcap" id="gCap"></div></div>
+  <div class="gallery" id="gallery" hidden><button class="gnav prev" data-gstep="-1" aria-label="Photo précédente">‹</button><button class="gnav next" data-gstep="1" aria-label="Photo suivante">›</button><div class="gbar"><span id="gCount"></span><button class="x" data-gclose aria-label="Fermer">✕</button></div><div class="gtrack" id="gTrack"></div><div class="gcap" id="gCap"></div></div>
   <div class="modal" id="nameModal" hidden>
     <form class="namebox" id="nameForm">
       <h2>Ton prénom</h2>
@@ -199,7 +273,32 @@
      Prix vérifiés en remplissant les formulaires (13 voyageurs, 16 → 23 juillet 2027).
      Voyage complet = maison ÷ 13 + route (≈ 132 € Galice, ≈ 138 € nord du Portugal) + ≈ 171 € sur place.
      ===================================================================== */
-  const NIGHTS = 7, PEOPLE = 13, ROAD = 132, LIFE = 171;
+  const NIGHTS = 7, PEOPLE = 13, CARS = 3, LIFE = 171;
+  /* Route, par personne : carburant aller-retour (app Fafe Trip, 3 voitures) + péages ci-dessous */
+  const FUEL = { Espagne: 100, Portugal: 101 };
+  /* Péage par voiture, aller simple, en € : France et Espagne = app Fafe Trip ; Portugal = estimation (A3 Valença → Braga) */
+  const TOLL = { Espagne: { fr: 65, es: 5, pt: 0 }, Portugal: { fr: 65, es: 5, pt: 8 } };
+  /* Badges : frais pour 1 mois d'utilisation (tout le voyage est en juillet) et frais d'entrée pour un nouveau badge */
+  const BADGES = [
+    { id: "cb", name: "Carte bancaire ou espèces", month: 0, start: 0, note: "Aucun frais. On s'arrête à chaque barrière ; en juillet, files d'attente possibles aux grandes barrières (Saint-Arnoult, Biriatou)." },
+    { id: "ulys", name: "Ulys Classic + option Espagne-Portugal", month: 4.2, start: 4.9, note: "2,20 € par mois utilisé + option Espagne-Portugal « à partir de 2 € » par mois utilisé dans ces pays, sans engagement ni frais de mise en service. Envoi du badge : 4,90 €. Tarifs Ulys en vigueur au 02/01/2026." },
+    { id: "bipgo", name: "Bip&Go + extension Espagne-Portugal", month: 4.15, start: 13, note: "1,65 € par mois (formule au forfait) + 2,50 € par mois circulé en Espagne et au Portugal. Mise en service ≈ 13 € (les pages Bip&Go annoncent 10 à 14 €). Tarifs au 01/06/2026." },
+    { id: "cv", name: "Ulys Vacances, payé en Chèques-Vacances", month: 4.2, start: 4.9, cheques: true, note: "Les péages français et l'abonnement se paient avec le solde de Chèques-Vacances. L'abonnement est offert les mois où le péage est payé uniquement en Chèques-Vacances : sans doute pas le cas avec l'Espagne et le Portugal, donc compté ici au tarif normal." }
+  ];
+  const TOLL_INFO = "Aucun badge ne baisse le prix des péages pour un trajet ponctuel : en France et en Espagne, le tarif est le même qu'en carte bancaire. Les remises qui existent visent les trajets répétés (Ulys Special 30 : −30 % sur un trajet préférentiel fait plusieurs fois par mois, 3,50 €/mois) : pas applicable à un aller-retour Paris – Galice. Le badge sert surtout à passer sans s'arrêter (voies réservées) et, au Portugal, à payer tout seul les portiques électroniques (sinon il faut enregistrer sa plaque ou payer après coup). Beaucoup d'anciennes autoroutes à portiques du Portugal sont gratuites depuis le 1er janvier 2025 (l'A28 en partie). L'offre Ulys « 6 mois offerts » (souscription avant le 31/12/2026) ne couvrirait pas juillet 2027.";
+  /* Prix 2 semaines, relevés le 5 déc. 2026 avec 13 voyageurs (dates voulues : 16 → 30 juillet, sinon 11 → 25) */
+  const TWO = {
+    mourinho: { total: null, note: "Vrbo n'accepte que les arrivées le samedi : ni le 16 → 30 ni le 11 → 25 juillet ne passent. Le 17 → 31 juillet serait possible (7 192 $ tous frais compris, ≈ 6 160 €), mais sort de vos dates : on garde 1 semaine." },
+    digna: { total: 8190, dates: "16–30 juil.", est: true, note: "Prix plancher : 45 € × 13 personnes × 14 nuits. Aucun prix en ligne : tarif et disponibilité à demander à la propriétaire." },
+    manteiga: { total: 3640, dates: "16–30 juil.", est: true, note: "20 € × 13 personnes × 14 nuits, non confirmé (16 à 65 € par personne et par nuit selon les sites) : à demander." },
+    paxarinas: { total: null, note: "Airbnb refuse 14 nuits : 16 → 30 et 11 → 25 juillet testés, « dates non disponibles ». On garde 1 semaine." },
+    venda: { total: 7351, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 7 351 € (prix barré : 8 856 €)." },
+    roja: { total: 5759, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 5 759 €." },
+    cruces: { total: 5141, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 5 141 € (prix barré : 7 343 €)." },
+    gondar: { total: 6650, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 6 650 €." },
+    antonio: { total: 7212, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 7 212 €. Annulation gratuite affichée jusqu'au 16 juin 2027." },
+    rosa: { total: 6615, dates: "11–25 juil.", note: "Le 16 → 30 juillet est refusé par Airbnb. Prix pour le 11 → 25 juillet 2027 (14 nuits, 13 voyageurs) : 6 615 € (prix barré : 6 860 €)." }
+  };
   const COMPARE = "Comparaison faite le 4 déc. 2026 avec les mêmes dates et 13 adultes : Booking est parfois moins cher qu'Airbnb pour la même maison (Casa dos Músicos 3 670 € contre 4 697 € ; Casa Vilar 3 755 € contre 4 050 € ; Casa do Americano 2 761 € contre 2 863 €), parfois plus cher (chalet de Vilagarcía 4 027 € contre 3 929 €). Avant de réserver, vérifier les deux sites.";
   const NA = '<span class="na">non indiqué</span>';
   const AB = p => "https://a0.muscache.com/im/pictures/" + p + "?im_w=1200";
@@ -569,9 +668,15 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const v = x => (x === null || x === undefined || x === "") ? NA : esc(x);
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
-  const pp = h => h.total == null ? null : h.total / PEOPLE;
-  const road = h => h.road || ROAD;
-  const trip = h => h.total == null ? null : h.total / PEOPLE + road(h) + LIFE;
+  HOUSES.forEach(h => { h.two = TWO[h.id] || { total: null, note: "Prix 2 semaines non relevé." }; h.dates1 = h.id === "mourinho" ? "17–24 juil." : "16–23 juil."; });
+  const houseTotal = (h, w) => w === 2 ? h.two.total : h.total;
+  const has2 = h => h.two.total != null;
+  const pp = (h, w = 1) => houseTotal(h, w) == null ? null : houseTotal(h, w) / PEOPLE;
+  const tollCar = h => { const t = TOLL[h.country] || TOLL.Espagne; return t.fr + t.es + t.pt; };
+  const tollsAll = h => CARS * 2 * tollCar(h);
+  const fuel = h => FUEL[h.country] || 100;
+  const trip = (h, w = 1) => houseTotal(h, w) == null ? null : houseTotal(h, w) / PEOPLE + fuel(h) + (tollsAll(h) + badgeFees()) / PEOPLE + LIFE * w;
+  const ppn = (h, w) => w === 1 ? h.ppnLabel : !has2(h) ? "—" : (h.two.est ? "dès " : "≈ ") + Math.round(h.two.total / PEOPLE / 14) + " €";
 
   /* ---------- Salle, identité, état local ---------- */
   const params = new URLSearchParams(location.search);
@@ -583,6 +688,14 @@
   const me = store.me || (store.me = { id: "v" + randomId(10), name: "", scores: {}, t: 0 });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* stockage bloqué */ } };
   const voters = new Map();
+  /* Copie locale des votes des autres : si le serveur public oublie une partie, on la republie */
+  store.others = store.others || {};
+  for (const [id, rec] of Object.entries(store.others)) if (rec && rec.name) voters.set(id, rec);
+  const seen = new Set();
+  store.toll = store.toll || { m: "cb", own: false };
+  const badge = () => BADGES.find(b => b.id === store.toll.m) || BADGES[0];
+  const badgeFees = () => { const b = badge(); return CARS * (b.month + (store.toll.own ? 0 : b.start)); };
+  const fmtE = n => n == null ? "?" : n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
   let current = 0;
 
   /* ---------- Cartes ---------- */
@@ -596,13 +709,19 @@
         <span class="photos">${hasPhoto ? h.photos.length + " photos" : "Pas de photo"}</span>
         <span class="title"><h2>${esc(h.name)}</h2><p>${esc(h.place)}</p></span>
       </button>
+      ${h.photos.length > 1 ? `<div class="thumbs">${h.photos.slice(1, 5).map((u, k) => `<button data-g="${i}" data-p="${k + 1}" aria-label="Photo ${k + 2}"><img src="${u}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></button>`).join("")}</div>` : ""}
       <div class="body">
-        <div class="grid3">
-          <button class="tile tap" ${d("price")}><span>Maison, 7 nuits</span><b>${eur(h.total)}</b></button>
-          <button class="tile tap" ${d("price")}><span>Par pers. / nuit</span><b>${esc(h.ppnLabel)}</b></button>
-          <button class="tile main tap" ${d("trip")}><span>Voyage complet</span><b>${trip(h) == null ? "?" : "≈ " + eur(trip(h))}</b></button>
+        <div class="full pgroup">
+          <div class="pricebox">
+            <div class="ph"><span></span><span>Maison</span><span>Pers. / nuit</span><span>Voyage ≈ / pers.</span></div>
+            <button class="prow tap" ${d("w1")}><span class="pl">1 semaine<small>${h.dates1}</small></span><b>${eur(h.total)}</b><b>${esc(h.ppnLabel)}</b><b class="acc">${eur(trip(h, 1))}</b></button>
+            ${has2(h)
+              ? `<button class="prow tap" ${d("w2")}><span class="pl">2 semaines<small>${esc(h.two.dates)}</small></span><b>${eur(h.two.total)}</b><b>${esc(ppn(h, 2))}</b><b class="acc">${eur(trip(h, 2))}</b></button>`
+              : `<button class="prow tap" ${d("w2")}><span class="pl">2 semaines</span><span class="no2">Pas possible : 1 semaine seulement</span></button>`}
+          </div>
+          <button class="trust tap ${h.trust[0]}" ${d("trust")}><i></i>${esc(h.trust[1])}</button>
+          <button class="trust toll tap" ${d("toll")}><i></i>Péages : <b>${esc(badge().name.split(",")[0].split(" + ")[0])}</b></button>
         </div>
-        <button class="trust tap ${h.trust[0]}" ${d("trust")}><i></i>${esc(h.trust[1])}</button>
         <div>
           <h3>Logement</h3>
           <div class="grid3">
@@ -617,14 +736,19 @@
         <div><h3>Sur place</h3><div class="chips">${h.equip.map((e, k) => `<button class="chip tap ${e[2] ? "star" : ""}" ${d("equip", ` data-k="${k}"`)}>${esc(e[0])}</button>`).join("")}</div></div>
         <div><h3>À proximité</h3><div class="rows">${h.acts.map((a, k) => `<button class="row tap" ${d("act", ` data-k="${k}"`)}><span>${esc(a[0])}</span><b>${esc(a[1])}</b></button>`).join("")}</div></div>
         <div><h3>En bref</h3><div class="proscons">${h.pros.map(p => `<p>${esc(p)}</p>`).join("")}${h.cons.map(p => `<p class="con">${esc(p)}</p>`).join("")}</div></div>
-        <div class="rows">
+        <div class="rows full">
           <button class="row tap" ${d("rules")}><span>Règles de la maison</span><b>${h.rules.length}</b></button>
           <a class="row tap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.maps)}" target="_blank" rel="noopener"><span>Voir sur la carte</span><b>Maps</b></a>
           <a class="row tap" href="${h.url}" target="_blank" rel="noopener"><span>Annonce d'origine</span><b>source</b></a>
         </div>
       </div></div></article>`;
   }
-  $("#deck").innerHTML = HOUSES.map(slideHTML).join("");
+  function renderDeck() {
+    const deckEl = $("#deck"), x = deckEl.scrollLeft;
+    deckEl.innerHTML = HOUSES.map(slideHTML).join("");
+    deckEl.scrollLeft = x;
+  }
+  renderDeck();
   $("#dots").innerHTML = HOUSES.map((h, i) => `<button aria-label="${esc(h.name)}" data-go="${i}"></button>`).join("");
   $("#stars").innerHTML = [1, 2, 3, 4, 5].map(n => `<button data-n="${n}" aria-label="${n} étoile${n > 1 ? "s" : ""}">${STAR}</button>`).join("");
 
@@ -632,22 +756,48 @@
   function detail(kind, i, k) {
     const h = HOUSES[i];
     let title = h.name, body = "";
-    if (kind === "price") {
-      title = "Prix · " + h.name;
-      body = `<table>
-        <tr><td>Maison, 7 nuits</td><td>${eur(h.total)}</td></tr>
-        <tr><td>Par personne (÷ 13)</td><td>${eur(pp(h))}</td></tr>
-        <tr><td>Par personne et par nuit</td><td>${h.total == null ? "?" : (h.total / PEOPLE / NIGHTS).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " €"}</td></tr>
-        <tr><td>Par nuit pour la maison</td><td>${h.total == null ? "?" : eur(h.total / NIGHTS)}</td></tr></table>
-        <p>${esc(h.price.basis)}</p><p class="muted">${esc(h.price.fees)}</p><p class="muted">${esc(h.price.minStay)}</p><p class="muted">${esc(COMPARE)}</p>`;
-    } else if (kind === "trip") {
-      title = "Voyage complet par personne";
-      body = `<table>
-        <tr><td>Maison (÷ 13)</td><td>${eur(pp(h))}</td></tr>
-        <tr><td>Route : carburant + péages, 3 voitures, ≈ ${h.country === "Portugal" ? "1 600" : "1 500"} km aller</td><td>≈ ${road(h)} €</td></tr>
-        <tr><td>Courses, cafés, sorties, activités (7 jours)</td><td>≈ ${LIFE} €</td></tr>
-        <tr class="total"><td>Total</td><td>${trip(h) == null ? "?" : "≈ " + eur(trip(h))}</td></tr></table>
-        <p class="muted">Estimations de l'application Fafe Trip (scénario équilibré). Objectif : moins de 600 € par personne.</p>`;
+    if (kind === "price" || kind === "trip") kind = "w1";
+    if (kind === "w1" || kind === "w2") {
+      const w = kind === "w1" ? 1 : 2, nights = 7 * w, tot = houseTotal(h, w);
+      title = (w === 1 ? "1 semaine · " : "2 semaines · ") + h.name;
+      if (tot == null) {
+        body = `<p class="warnbox">${esc(h.two.note)}</p><p class="muted">Pour cette maison, seul le prix 1 semaine (${h.dates1}) est affiché : ${eur(h.total)}, soit ≈ ${eur(trip(h, 1))} par personne, voyage complet.</p>`;
+      } else {
+        const fees = badgeFees();
+        body = `<table>
+          <tr><td>Maison, ${nights} nuits (${esc(w === 1 ? h.dates1 : h.two.dates)})</td><td>${eur(tot)}</td></tr>
+          <tr><td>Par nuit pour la maison</td><td>${eur(tot / nights)}</td></tr>
+          <tr><td>Par personne et par nuit</td><td>${(tot / PEOPLE / nights).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} €</td></tr></table>
+          <h3>Voyage complet par personne</h3>
+          <table>
+          <tr><td>Maison (÷ 13)</td><td>${eur(tot / PEOPLE)}</td></tr>
+          <tr><td>Carburant, 3 voitures, ≈ ${h.country === "Portugal" ? "1 600" : "1 500"} km aller</td><td>≈ ${eur(fuel(h))}</td></tr>
+          <tr><td>Péages (${eur(tollsAll(h))} pour 3 voitures, aller-retour)</td><td>≈ ${fmtE(Math.round(tollsAll(h) / PEOPLE * 100) / 100)}</td></tr>
+          ${fees ? `<tr><td>Frais de badge (${esc(badge().name)})</td><td>${fmtE(Math.round(fees / PEOPLE * 100) / 100)}</td></tr>` : ""}
+          <tr><td>Courses, cafés, sorties, activités (${nights} jours)</td><td>≈ ${eur(LIFE * w)}</td></tr>
+          <tr class="total"><td>Total</td><td>≈ ${eur(trip(h, w))}</td></tr></table>
+          <p>${esc(w === 1 ? h.price.basis : h.two.note)}</p>
+          ${w === 1 ? `<p class="muted">${esc(h.price.fees)}</p><p class="muted">${esc(h.price.minStay)}</p>` : ""}
+          <p class="muted">Route et dépenses sur place : estimations de l'application Fafe Trip (scénario équilibré). Objectif : moins de 600 € par personne pour 1 semaine.</p>
+          <p class="muted">${esc(COMPARE)}</p>
+          <button class="trust toll tap" data-d="toll" data-h="${i}"><i></i>Péages : comparer les badges</button>`;
+      }
+    } else if (kind === "toll") {
+      title = "Péages : carte ou badge ?";
+      const t = TOLL[h.country] || TOLL.Espagne, all = tollsAll(h);
+      const line = b => { const f = CARS * (b.month + (store.toll.own ? 0 : b.start)); return { b, f, tot: all + f }; };
+      const rows = BADGES.map(line), base = rows[0].tot;
+      body = `<p class="muted">Pour ${esc(h.name)} (${h.country}). Péage par voiture, aller simple : France ${t.fr} €, Espagne ${t.es} €${t.pt ? ", Portugal " + t.pt + " € (estimation)" : ""}. Soit ${eur(all)} pour 3 voitures aller-retour.</p>
+        <div class="opts">${BADGES.map(b => `<button class="opt tap noarrow ${b.id === store.toll.m ? "on" : ""}" data-badge="${b.id}" data-h="${i}"><i></i>${esc(b.name)}</button>`).join("")}
+          <button class="opt check tap noarrow ${store.toll.own ? "on" : ""}" data-own="1" data-h="${i}"><i></i>Les conducteurs ont déjà un badge (pas de frais d'entrée)</button></div>
+        <table>
+          <tr><td><b>Moyen de paiement</b></td><td>Total 3 voitures</td></tr>
+          ${rows.map(r => `<tr><td>${esc(r.b.name)}<br><span class="muted">péages ${eur(all)} + frais ${fmtE(Math.round(r.f * 100) / 100)}</span></td><td>${fmtE(Math.round(r.tot * 100) / 100)}<br><span class="${r.tot > base ? "bad" : "good"}">${r.tot > base ? "+ " + fmtE(Math.round((r.tot - base) * 100) / 100) : "référence"}</span></td></tr>`).join("")}
+        </table>
+        <p><b>Réduction sur les péages : 0 €.</b> ${esc(TOLL_INFO)}</p>
+        <p class="muted">${esc(badge().note)}</p>
+        ${badge().cheques ? `<p class="warnbox">Payables en Chèques-Vacances : les péages français, ${eur(CARS * 2 * t.fr)} pour 3 voitures (≈ ${eur(CARS * 2 * t.fr / PEOPLE)} par personne). Ce n'est pas une baisse de prix, mais autant d'argent liquide en moins si quelqu'un a des Chèques-Vacances.</p>` : ""}
+        <p class="muted">Le choix est mémorisé sur cet appareil et ajouté aux prix « voyage » de toutes les maisons.</p>`;
     } else if (kind === "trust") {
       title = "Fiabilité des infos";
       body = `<p><b>${esc(h.trust[1])}</b></p><p>${esc(h.trust[2])}</p><p class="muted">Infos relevées le 4 décembre 2026. Un prix affiché n'est garanti qu'au moment de réserver. À confirmer avec l'hôte : location entière pour 13, âge minimum de la personne qui réserve.</p>${h.trust[0] === "low" ? '<p class="warnbox">Prix introuvable en ligne : à demander avant de voter pour de bon.</p>' : ""}`;
@@ -678,24 +828,43 @@
   }
   $("#deck").addEventListener("click", e => {
     const g = e.target.closest("[data-g]");
-    if (g) { openGallery(+g.dataset.g); return; }
+    if (g) { openGallery(+g.dataset.g, +(g.dataset.p || 0)); return; }
     const b = e.target.closest("[data-d]");
     if (b) detail(b.dataset.d, +b.dataset.h, b.dataset.k == null ? null : +b.dataset.k);
   });
-  $("#detail").addEventListener("click", e => { if (e.target === e.currentTarget || e.target.closest("[data-close]")) $("#detail").hidden = true; });
+  $("#detail").addEventListener("click", e => {
+    if (e.target === e.currentTarget || e.target.closest("[data-close]")) { $("#detail").hidden = true; return; }
+    const bd = e.target.closest("[data-badge]"), ow = e.target.closest("[data-own]"), dd = e.target.closest("[data-d]");
+    if (bd || ow) {
+      if (bd) store.toll.m = bd.dataset.badge; else store.toll.own = !store.toll.own;
+      save(); renderDeck(); renderSide(); renderResults();
+      detail("toll", +(bd || ow).dataset.h);
+    } else if (dd) detail(dd.dataset.d, +dd.dataset.h);
+  });
 
   /* ---------- Galerie photos ---------- */
-  function openGallery(i) {
+  function openGallery(i, start = 0) {
     const h = HOUSES[i];
     $("#gTrack").innerHTML = h.photos.map(u => `<figure><img src="${u}" alt="" referrerpolicy="no-referrer" loading="lazy"></figure>`).join("");
     $("#gCap").textContent = h.name + " · photos de l'annonce";
     $("#gallery").hidden = false;
-    $("#gTrack").scrollLeft = 0;
+    $("#gTrack").scrollLeft = start * $("#gTrack").clientWidth;
     const upd = () => { $("#gCount").textContent = (Math.round($("#gTrack").scrollLeft / $("#gTrack").clientWidth) + 1) + " / " + h.photos.length; };
     $("#gTrack").onscroll = upd; upd();
   }
-  $("#gallery").addEventListener("click", e => { if (e.target.closest("[data-gclose]")) $("#gallery").hidden = true; });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#gallery").hidden = true; $("#detail").hidden = true; } });
+  const gStep = n => { const g = $("#gTrack"); g.scrollTo({ left: (Math.round(g.scrollLeft / g.clientWidth) + n) * g.clientWidth, behavior: "smooth" }); };
+  $("#gallery").addEventListener("click", e => {
+    if (e.target.closest("[data-gclose]")) $("#gallery").hidden = true;
+    const s = e.target.closest("[data-gstep]"); if (s) gStep(+s.dataset.gstep);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { $("#gallery").hidden = true; $("#detail").hidden = true; return; }
+    if (/^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName)) return;
+    if (!$("#gallery").hidden) { if (e.key === "ArrowLeft") gStep(-1); if (e.key === "ArrowRight") gStep(1); return; }
+    if (!$("#detail").hidden || !$("#nameModal").hidden) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); goTo(current + (e.key === "ArrowRight" ? 1 : -1)); }
+    else if (/^[1-5]$/.test(e.key)) { const b = document.querySelector(`#stars [data-n="${e.key}"]`); if (b) b.click(); }
+  });
 
   /* ---------- Navigation et vote ---------- */
   const deck = $("#deck");
@@ -703,7 +872,16 @@
     const i = Math.round(deck.scrollLeft / deck.clientWidth);
     if (i !== current) { current = Math.max(0, Math.min(HOUSES.length - 1, i)); renderVote(); }
   }, { passive: true });
-  $("#dots").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) deck.scrollTo({ left: +b.dataset.go * deck.clientWidth, behavior: "smooth" }); });
+  const goTo = i => deck.scrollTo({ left: Math.max(0, Math.min(HOUSES.length - 1, i)) * deck.clientWidth, behavior: "smooth" });
+  const onGo = e => { const b = e.target.closest("[data-go]"); if (b) goTo(+b.dataset.go); };
+  $("#dots").addEventListener("click", onGo);
+  $("#side").addEventListener("click", onGo);
+  function renderSide() {
+    $("#side").innerHTML = `<h3>Les 10 maisons · voyage / pers.</h3>` + HOUSES.map((h, i) => `<button class="sitem ${i === current ? "on" : ""}" data-go="${i}">
+      ${h.photos[0] ? `<img src="${h.photos[0]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="ph0"></i>`}
+      <span><b>${i + 1}. ${esc(h.name)}</b><small>${h.country} · 1 sem. ≈ ${eur(trip(h, 1))}${has2(h) ? " · 2 sem. ≈ " + eur(trip(h, 2)) : " · 1 sem. seulement"}</small></span>
+      <em>${me.scores[h.id] ? "★".repeat(me.scores[h.id]) : ""}</em></button>`).join("");
+  }
   $("#stars").addEventListener("click", e => {
     const b = e.target.closest("[data-n]");
     if (!b) return;
@@ -721,6 +899,7 @@
     const s = me.scores[HOUSES[current].id] || 0;
     document.querySelectorAll("#stars button").forEach(b => b.classList.toggle("on", +b.dataset.n <= s));
     document.querySelectorAll("#dots button").forEach((b, i) => { b.classList.toggle("on", i === current); b.classList.toggle("voted", !!me.scores[HOUSES[i].id]); });
+    renderSide();
   }
 
   /* ---------- Résultats ---------- */
@@ -737,7 +916,7 @@
     const done = vs.filter(x => HOUSES.every(h => x.scores && x.scores[h.id])).length;
     $("#resSub").textContent = `${vs.length} votant${vs.length > 1 ? "s" : ""} · ${done} ${done > 1 ? "ont" : "a"} tout noté`;
     $("#resList").innerHTML = rows.map((r, i) => `<div class="rank ${i === 0 && r.avg > 0 ? "first" : ""}">
-        <div class="rank-top"><span class="pos">${i + 1}</span><div><b>${esc(r.h.name)}</b><small>${r.h.country} · ${trip(r.h) == null ? "prix ?" : "≈ " + eur(trip(r.h)) + " / pers."}</small></div>
+        <div class="rank-top"><span class="pos">${i + 1}</span><div><b>${esc(r.h.name)}</b><small>${r.h.country} · 1 sem. ≈ ${eur(trip(r.h, 1))}${has2(r.h) ? " · 2 sem. ≈ " + eur(trip(r.h, 2)) : ""} / pers.</small></div>
           <span class="avg">${r.notes.length ? r.avg.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) : "–"}<small>/5</small></span></div>
         <div class="meter"><i style="width:${r.avg / 5 * 100}%"></i></div>
         <div class="who">${r.notes.length ? r.notes.map(x => `<span>${esc(x.name)} <b>${"★".repeat(x.n)}</b></span>`).join("") : "<span>Pas encore de note</span>"}</div>
@@ -745,6 +924,17 @@
   }
   $("#openResults").onclick = () => { $("#results").hidden = false; renderResults(); };
   $("#closeResults").onclick = () => { $("#results").hidden = true; };
+  const mq = matchMedia("(min-width: 1000px)");
+  function layout() {
+    const desk = mq.matches;
+    document.body.classList.toggle("desk", desk);
+    $("#hint").textContent = desk ? "clique (ou flèches ← →, touches 1 à 5 pour noter)" : "touche";
+    $("#results").hidden = !desk;
+    deck.scrollLeft = current * deck.clientWidth;
+    renderResults();
+  }
+  mq.addEventListener("change", layout);
+  window.addEventListener("resize", () => { deck.scrollLeft = current * deck.clientWidth; });
 
   /* ---------- Prénom, invitation, toasts ---------- */
   function askName() { $("#nameModal").hidden = false; $("#nameInput").value = me.name || ""; setTimeout(() => $("#nameInput").focus(), 60); }
@@ -811,6 +1001,8 @@
         this.ping = setInterval(() => { if (Date.now() - this.lastRx > 45000) { try { this.ws.close(); } catch (e) { /* */ } return; } this.send(new Uint8Array([0xC0, 0])); }, 15000);
         setLive(true);
         setTimeout(publishMe, 400);
+        /* Si un vote connu ici n'est plus sur le serveur, on le republie tel quel (même date) */
+        setTimeout(() => { for (const [id, rec] of voters) if (!seen.has(id) && rec && rec.name) live.publish("v/" + id, { name: rec.name, scores: rec.scores, t: rec.t }); }, 6000);
       } else if (type === 3) {
         const qos = (head >> 1) & 3, tl = (body[0] << 8) | body[1];
         const topic = td.decode(body.subarray(2, 2 + tl));
@@ -831,13 +1023,17 @@
     for (const h of HOUSES) { const n = +x.scores[h.id]; if (n >= 1 && n <= 5) scores[h.id] = Math.round(n); }
     const rec = { name: x.name.slice(0, 20), scores, t: +x.t || 0 };
     if (id === me.id) { if (rec.t > me.t) { Object.assign(me, rec); save(); renderVote(); } }
-    else voters.set(id, rec);
+    else {
+      seen.add(id);
+      const old = voters.get(id);
+      if (!old || rec.t >= (old.t || 0)) { voters.set(id, rec); store.others[id] = rec; save(); }
+    }
     renderResults();
   }
   function setLive(on) { const el = $("#live"); el.className = "live " + (on ? "on" : "off"); el.querySelector("span").textContent = on ? "En direct · " + ROOM : "Hors ligne"; }
   window.addEventListener("online", () => { if (!live.ws) live.connect(); });
 
-  renderVote(); renderResults();
+  layout(); renderVote(); renderResults();
   live.connect();
   if (!me.name) askName();
 })();
