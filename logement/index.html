@@ -153,6 +153,11 @@
   .who span b { color: #b07800; }
   .people { font-size: 13.5px; color: var(--muted); padding: 2px 4px; }
 
+  .mine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: var(--fill); font-size: 13.5px; }
+  .mine span { flex: 1 1 100%; color: var(--muted); }
+  .mine span b { color: var(--text); }
+  .mine button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--surface, #fff); }
+  .mine button.del { color: var(--red); }
   .namebox { width: 100%; max-width: 520px; background: var(--surface); border-radius: 24px 24px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 12px; animation: up .28s cubic-bezier(.25,.1,.25,1); }
   .namebox h2 { font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
   .namebox p { font-size: 14.5px; color: var(--muted); }
@@ -915,13 +920,24 @@
     }).sort((a, b) => b.avg - a.avg || b.notes.length - a.notes.length || b.fives - a.fives);
     const done = vs.filter(x => HOUSES.every(h => x.scores && x.scores[h.id])).length;
     $("#resSub").textContent = `${vs.length} votant${vs.length > 1 ? "s" : ""} · ${done} ${done > 1 ? "ont" : "a"} tout noté`;
-    $("#resList").innerHTML = rows.map((r, i) => `<div class="rank ${i === 0 && r.avg > 0 ? "first" : ""}">
+    const n = Object.keys(me.scores).length;
+    const mine = me.name ? `<div class="mine"><span>Tu votes en tant que <b>${esc(me.name)}</b> · ${n} note${n > 1 ? "s" : ""}</span><button type="button" data-rename>Changer de nom</button><button type="button" class="del" data-delvote>Supprimer mon vote</button></div>` : "";
+    $("#resList").innerHTML = mine + rows.map((r, i) => `<div class="rank ${i === 0 && r.avg > 0 ? "first" : ""}">
         <div class="rank-top"><span class="pos">${i + 1}</span><div><b>${esc(r.h.name)}</b><small>${r.h.country} · 1 sem. ≈ ${eur(trip(r.h, 1))}${has2(r.h) ? " · 2 sem. ≈ " + eur(trip(r.h, 2)) : ""} / pers.</small></div>
           <span class="avg">${r.notes.length ? r.avg.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) : "–"}<small>/5</small></span></div>
         <div class="meter"><i style="width:${r.avg / 5 * 100}%"></i></div>
         <div class="who">${r.notes.length ? r.notes.map(x => `<span>${esc(x.name)} <b>${"★".repeat(x.n)}</b></span>`).join("") : "<span>Pas encore de note</span>"}</div>
       </div>`).join("") + `<p class="people">Classement par note moyenne, puis nombre de votes, puis nombre de 5 étoiles.</p>`;
   }
+  $("#resList").addEventListener("click", e => {
+    if (e.target.closest("[data-rename]")) { askName(); return; }
+    if (!e.target.closest("[data-delvote]")) return;
+    const n = Object.keys(me.scores).length;
+    if (!confirm(`Supprimer ton vote (${me.name}, ${n} note${n > 1 ? "s" : ""}) ? Les autres ne le verront plus. Tu pourras revoter ensuite.`)) return;
+    me.name = ""; me.scores = {}; me.t = Date.now();
+    save(); publishMe(); renderVote(); renderResults();
+    toast("Vote supprimé");
+  });
   $("#openResults").onclick = () => { $("#results").hidden = false; renderResults(); };
   $("#closeResults").onclick = () => { $("#results").hidden = true; };
   const mq = matchMedia("(min-width: 1000px)");
@@ -1013,7 +1029,7 @@
     send(bytes) { if (this.ws && this.ws.readyState === 1) this.ws.send(bytes); },
     publish(sub, data) { if (!this.ready) return; this.send(mpacket(0x31, mstr(TOPIC + sub).concat(Array.from(te.encode(JSON.stringify(data)))))); }
   };
-  function publishMe() { if (me.name) live.publish("v/" + me.id, { name: me.name, scores: me.scores, t: me.t }); }
+  function publishMe() { if (me.name || me.t) live.publish("v/" + me.id, { name: me.name, scores: me.scores, t: me.t }); }
   function onMessage(sub, text) {
     if (!sub.startsWith("v/") || !text) return;
     const id = sub.slice(2);
@@ -1022,7 +1038,7 @@
     const scores = {};
     for (const h of HOUSES) { const n = +x.scores[h.id]; if (n >= 1 && n <= 5) scores[h.id] = Math.round(n); }
     const rec = { name: x.name.slice(0, 20), scores, t: +x.t || 0 };
-    if (id === me.id) { if (rec.t > me.t) { Object.assign(me, rec); save(); renderVote(); } }
+    if (id === me.id) { if (rec.t > me.t) { Object.assign(me, rec); save(); renderVote(); } else if (rec.t < me.t) publishMe(); }
     else {
       seen.add(id);
       const old = voters.get(id);
