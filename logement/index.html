@@ -130,6 +130,10 @@
   .d .gone p { font-size: 13.5px; margin: 6px 0 4px; }
   .d .gone .gn { font-size: 12.5px; font-weight: 600; color: var(--muted); }
   .d .gone a { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-left: 8px; }
+  .d .newh { grid-template-columns: 110px 1fr; }
+  .d .newh img { width: 110px; height: 110px; filter: none; }
+  .d .newh .inl { display: inline; font-size: inherit; }
+  .d .newh .seeh { display: flex; width: fit-content; margin-top: 8px; height: 38px; padding: 0 16px; font-size: 14px; }
   .d .rip { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; background: var(--text); color: #fff; border-radius: 6px; padding: 2px 6px; margin-right: 6px; vertical-align: 2px; }
   .d .warnbox { font-size: 13.5px; background: rgba(255,159,10,.12); color: #7a3d00; border-radius: 12px; padding: 9px 11px; }
   @keyframes up { from { transform: translateY(24px); opacity: 0; } }
@@ -256,8 +260,8 @@
 </head>
 <body>
   <header>
-    <h1>Top 10 des maisons<small>13 voyageurs · 1 semaine (16–23 juil.) ou 2 semaines (16–30 juil.) · <span id="hint">touche</span> pour les détails</small></h1>
-    <div class="hb"><span class="live" id="live"><i></i><span>Connexion…</span></span><button class="gonebtn" id="openGone">Retirées · 4</button></div>
+    <h1>Top 10 des maisons<small>13 voyageurs · 2 semaines (16–30 ou 17–31 juil.) · <span id="hint">touche</span> pour les détails</small></h1>
+    <div class="hb"><span class="live" id="live"><i></i><span>Connexion…</span></span><button class="gonebtn" id="openGone">Retirées</button></div>
   </header>
   <nav class="dots" id="dots" aria-label="Maisons"></nav>
   <aside class="side" id="side" aria-label="Liste des maisons"></aside>
@@ -319,6 +323,9 @@
     segade: { total: 6840, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli le 6 déc. 2026 : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 6 840 € (prix barré : 7 600 €). Annulation gratuite jusqu'au 16 juin 2027." },
     monteirinho: { total: 4704, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli le 6 déc. 2026 : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 4 704 € (prix barré : 5 880 €)." },
     eira: { total: 7777, dates: "17–31 juil.", note: "Prix Airbnb, formulaire rempli le 6 déc. 2026 : 13 voyageurs, du samedi 17 au samedi 31 juillet 2027 (14 nuits) : 7 777 €. Arrivée le vendredi 16 refusée par le calendrier. Annulation gratuite jusqu'au 17 juin 2027." },
+    boavista: { total: 4895, dates: "17–31 juil.", note: "Prix Airbnb, formulaire rempli le 7 déc. 2026 : 13 voyageurs, du samedi 17 au samedi 31 juillet 2027 (14 nuits) : 4 895 €. Arrivée le vendredi 16 refusée par le calendrier. Annulation gratuite avant le 17 juin 2027." },
+    raiz: { total: 6392, dates: "17–31 juil.", note: "Prix Vrbo en euros, formulaire rempli le 7 déc. 2026 : 13 voyageurs, du samedi 17 au samedi 31 juillet 2027 (14 nuits) : 6 392 € taxes et frais compris (7 064 € sans la remise « séjour à la semaine » de 672 €). Réservation sur demande." },
+    portaria: { total: 5280, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli le 7 déc. 2026 : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 5 280 € (5 318 € pour le 17 → 31). Annulation gratuite avant le 16 juin 2027." },
     rosa: { total: 6615, dates: "11–25 juil.", note: "Le 16 → 30 juillet est refusé par Airbnb. Prix pour le 11 → 25 juillet 2027 (14 nuits, 13 voyageurs) : 6 615 € (prix barré : 6 860 €)." }
   };
   const COMPARE = "Comparaison faite le 4 déc. 2026 avec les mêmes dates et 13 adultes : Booking est parfois moins cher qu'Airbnb pour la même maison (Casa dos Músicos 3 670 € contre 4 697 € ; Casa Vilar 3 755 € contre 4 050 € ; Casa do Americano 2 761 € contre 2 863 €), parfois plus cher (chalet de Vilagarcía 4 027 € contre 3 929 €). Avant de réserver, vérifier les deux sites.";
@@ -822,6 +829,110 @@
       pros: ["Billard + baby-foot + arcade + clim", "Une salle de bain par chambre", "Annulation gratuite avant le 17 juin"],
       cons: ["Arrivée le samedi : 17 → 24 ou 17 → 31", "Couchages justes : 6 lits doubles + 1 canapé-lit", "La plus chère des nouvelles"],
       url: "https://www.airbnb.fr/rooms/27625320?adults=13&check_in=2027-07-17&check_out=2027-07-24", maps: "42.53,-8.4366"
+    },
+    {
+      id: "boavista", pick: "Nouveau · clim", name: "Casa da Boavista", place: "Gémeos, Celorico de Basto (Braga)", country: "Portugal", tone: "#2f5f6b", road: 138,
+      photos: [AB("hosting/Hosting-3130705/original/b4395238-29c7-4559-a9bd-fd935810264a.jpeg"), AB("hosting/Hosting-3130705/original/34c87683-1230-4a84-b67d-b1f8a03326cc.jpeg"), AB("hosting/Hosting-3130705/original/133d8f1e-996b-47d7-a55b-95a66c154aca.jpeg"), AB("hosting/Hosting-3130705/original/117d7335-9498-44d6-bbd1-223d34ac8244.jpeg"), AB("hosting/Hosting-3130705/original/8a670dc3-3c6d-4121-ae54-dc81a9a00575.jpeg"), AB("hosting/Hosting-3130705/original/cc27a82d-6c33-4333-a15c-04eb413abb24.jpeg"), AB("hosting/Hosting-3130705/original/a665423f-b208-47ce-8771-075469105254.jpeg"), AB("hosting/Hosting-3130705/original/f3637e12-bbab-45fe-9100-dbc6b17e37c8.jpeg"), AB("hosting/Hosting-3130705/original/4f42eed6-fe01-471b-900e-6b388b0e55a8.jpeg")],
+      total: 2448, ppnLabel: "≈ 27 €",
+      price: { basis: "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, du samedi 17 au samedi 24 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 2 448 €. Frais de service Airbnb compris. Arrivée le vendredi 16 refusée par le calendrier (« Veuillez indiquer une autre date d'arrivée »).", fees: AB_FEES, minStay: "Annulation gratuite avant le 17 juin 2027." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,88 ★ (34 avis)", "Prix et disponibilité vérifiés sur Airbnb le 7 décembre 2026 avec 13 voyageurs, pour 2 semaines (17 → 31 juillet) et 1 semaine (17 → 24). « Coup de cœur voyageurs »."],
+      cap: "16+", capNote: "Airbnb : 16 voyageurs et plus. Maison entière, gérée par Camélias de Basto (tourisme rural).",
+      bedrooms: 6,
+      rooms: ["4 chambres doubles : 1 lit double chacune", "2 chambres « quadruples » : 2 lits doubles chacune", "Chaque chambre a sa salle de bain privée", "En plus : 2 lits d'appoint simples et 2 lits bébé (description)"],
+      beds: { double: 8, single: "2 lits d'appoint", bunk: 0, sofa: 0, total: 8 },
+      baths: "6 + 2 WC", bathsNote: "6 salles de bain privées (une par chambre) + 2 toilettes d'appoint. Airbnb affiche « 9 salles de bain ».",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine climatisée : plaque vitrocéramique, four, micro-ondes, lave-vaisselle, Dolce Gusto, grille-pain.",
+      living: "Salon, salle à manger, sono, Wi-Fi",
+      equip: [
+        ["Piscine privée", "Piscine privée dans un grand jardin (photos).", true],
+        ["Climatisation", "Climatisation + chauffage central.", true],
+        ["Une salle de bain par chambre", "6 chambres, toutes avec salle de bain privée.", true],
+        ["Barbecue", "Barbecue couvert + tables en pierre dans le jardin.", false],
+        ["Wi-Fi", "Wi-Fi + connexion Ethernet.", false],
+        ["Lave-linge", "Lave-linge, fer à repasser.", false],
+        ["Services en option", "Pain frais livré le matin, plats faits maison, courses, ménage en plus (payants, selon l'annonce).", false]
+      ],
+      acts: [
+        ["Celorico de Basto", "≈ 5 min", "1,3 km selon l'annonce."],
+        ["Fafe", "≈ 35 min", "Temps estimé."],
+        ["Guimarães", "≈ 45 min", "38,9 km selon l'annonce."],
+        ["Porto", "≈ 1 h", "80 km par l'A4 selon l'annonce."],
+        ["Plage (Vila do Conde)", "≈ 1 h 15", "Temps estimé."]
+      ],
+      rules: ["16 voyageurs et plus", "Pas d'animaux", "Non fumeur", "Pas de fête", "Enregistrement 3285"],
+      pros: ["Le moins cher pour 2 semaines : 4 895 €", "Une salle de bain par chambre + clim", "À ≈ 35 min de Fafe"],
+      cons: ["Arrivée le samedi 17 (pas le vendredi 16)", "Pas de billard", "Plage à ≈ 1 h 15"],
+      url: "https://www.airbnb.fr/rooms/3130705?adults=13&check_in=2027-07-17&check_out=2027-07-31", maps: "41.39423,-7.99724"
+    },
+    {
+      id: "raiz", pick: "Nouveau · billard", name: "Quinta da Raíz", place: "Canedo de Basto, Celorico de Basto (Braga)", country: "Portugal", tone: "#6b5a2f", road: 138,
+      photos: ["https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/3fb78d11.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/70b2c7dc.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/d36069b5.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/eea0023b.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/91ddb56f.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/7bdce328.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/bd45b274.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/cd89a818.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/34000000/33610000/33601200/33601198/be4fbac4.jpg?impolicy=resizecrop&rw=1200&ra=fit"],
+      total: 3210, ppnLabel: "≈ 35 €",
+      price: { basis: "Vrbo en euros, formulaire rempli : 13 voyageurs, du samedi 17 au samedi 24 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 3 210 € taxes et frais compris (3 546 € sans la remise « séjour à la semaine » de 336 €).", fees: "Réservation sur demande : le propriétaire doit accepter. Le prix peut bouger d'ici là : il est vrai à la date du relevé.", minStay: "Remise automatique pour 7 nuits et plus." },
+      trust: ["ok", "Prix vérifié Vrbo · 10/10 (48 avis)", "Prix et disponibilité vérifiés sur Vrbo le 7 décembre 2026 avec 13 voyageurs, pour 2 semaines (17 → 31 juillet) et 1 semaine (17 → 24)."],
+      cap: "13", capNote: "Vrbo : 6 chambres, capacité 13 personnes.",
+      bedrooms: 6,
+      rooms: ["Chambre 1 : 1 lit double + 2 lits simples", "Chambre 2 : 1 lit double", "Chambre 3 : 1 lit double", "Chambre 4 : 1 lit double + 1 lit simple", "Chambre 5 : 1 lit double", "Chambre 6 : 1 canapé-lit double"],
+      beds: { double: 5, single: 3, bunk: 0, sofa: 1, total: 9 },
+      baths: "3", bathsNote: "3 salles de bain avec douche pour 6 chambres, + douche extérieure.",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine équipée (lave-vaisselle, four, micro-ondes) + four à bois, salle à manger.",
+      living: "Salon avec cheminée, salle à manger, salle de jeux",
+      equip: [
+        ["Billard + baby-foot", "Table de billard, baby-foot, fléchettes (liste Vrbo et photos).", true],
+        ["Piscine privée", "Piscine privée avec vue sur les montagnes du Marão.", true],
+        ["Climatisation", "Climatisation + chauffage central + cheminée.", true],
+        ["Barbecue + four à bois", "Barbecue, four à bois, douche extérieure.", false],
+        ["Wi-Fi", "Wi-Fi gratuit, Smart TV.", false],
+        ["Lave-linge", "Lave-linge, lave-vaisselle.", false],
+        ["Aire de jeux", "Aire de jeux extérieure, chaises longues.", false]
+      ],
+      acts: [
+        ["Voie verte du Tâmega", "50 m", "Piste cyclable selon l'annonce."],
+        ["Parc d'Alvão, cascade de Fisgas de Ermelo", "≈ 15 min", "Selon l'annonce."],
+        ["Fafe", "≈ 40 min", "Temps estimé."],
+        ["Porto", "≈ 1 h", "Temps estimé (l'annonce dit 40 min)."],
+        ["Plage (Vila do Conde)", "≈ 1 h 15", "Temps estimé."]
+      ],
+      rules: ["13 voyageurs maximum", "Pas d'animaux", "Réservation sur demande", "Annonce Vrbo d'un particulier"],
+      pros: ["Billard + baby-foot + clim + piscine", "10/10 sur 48 avis", "2 semaines : 6 392 €, moins cher que Segade"],
+      cons: ["Seulement 3 salles de bain", "Deux chambres à 3 ou 4 (lits simples en plus)", "Arrivée le samedi 17 · plage à ≈ 1 h 15"],
+      url: "https://www.vrbo.com/es-es/p1405182?startDate=2027-07-17&endDate=2027-07-31&adults=13", maps: "41.44395,-7.97229"
+    },
+    {
+      id: "portaria", pick: "Nouveau · clim", name: "Maison da Portaria", place: "São João de Tarouca, près de Lamego (Viseu)", country: "Portugal", tone: "#6b2f45", road: 138,
+      photos: [AB("prohost-api/Hosting-3181422/original/3ef56d4c-71d8-4e18-8529-ad7e58053dc5.jpeg"), AB("prohost-api/Hosting-3181422/original/7f48a7f7-0768-4827-9dd4-26dbe69cff22.jpeg"), AB("prohost-api/Hosting-3181422/original/ab50a9aa-d8a3-4e09-a445-9a14f1ebf681.jpeg"), AB("prohost-api/Hosting-3181422/original/7eaec404-ad06-4d82-9048-64836116859e.jpeg"), AB("prohost-api/Hosting-3181422/original/fad557a0-194c-44e8-9cdb-e75d5bf3e063.jpeg"), AB("prohost-api/Hosting-3181422/original/d0f145ce-ec4c-41c3-8e45-e8b141b9416a.jpeg"), AB("prohost-api/Hosting-3181422/original/3235a10b-ddf9-4403-80af-a358d245490e.jpeg"), AB("prohost-api/Hosting-3181422/original/8da18629-94b0-4a88-b46a-26a8e2725dd4.jpeg"), AB("prohost-api/Hosting-3181422/original/27698389-d02c-44a8-83cc-d3c5a443cce4.jpeg")],
+      total: 2625, ppnLabel: "≈ 29 €",
+      price: { basis: "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, arrivée le 16 juillet 2027, départ le 23 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 2 625 €. Frais de service Airbnb compris.", fees: AB_FEES, minStay: "Annulation gratuite avant le 16 juin 2027." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,88 ★ (16 avis)", "Prix et disponibilité vérifiés sur Airbnb le 7 décembre 2026 avec 13 voyageurs, pour 2 semaines (16 → 30 juillet) et 1 semaine (16 → 23). Gérée par MyStay (agence)."],
+      cap: "14", capNote: "Airbnb : 14 voyageurs maximum.",
+      bedrooms: 6,
+      rooms: ["6 chambres, dont 3 avec salle de bain privée", "Détail des lits par chambre non publié (Airbnb : 7 lits pour 14) : à demander"],
+      beds: { double: "non indiqué", single: "non indiqué", bunk: "non indiqué", sofa: "non indiqué", total: 7 },
+      baths: "4", bathsNote: "Description : 4 salles de bain, dont 3 attenantes à une chambre. Airbnb affiche « 5,5 salles de bain ».",
+      size: null,
+      kitchens: "2", kitchenNote: "Deux cuisines entièrement équipées (four, plaques au gaz, micro-ondes, cafetière).",
+      living: "Séjour avec cheminée, coin repas extérieur",
+      equip: [
+        ["Piscine privée", "Piscine privée avec vue sur la montagne.", true],
+        ["Climatisation", "Climatisation listée (unités murales visibles dans les chambres) + cheminée.", true],
+        ["2 cuisines", "Deux cuisines entièrement équipées.", true],
+        ["Barbecue", "Coin repas meublé dehors + barbecue.", false],
+        ["Wi-Fi", "Wi-Fi + Ethernet, TV câble.", false],
+        ["Lave-linge", "Lave-linge listé.", false]
+      ],
+      acts: [
+        ["Masque ibérique (centre d'interprétation)", "15 km", "Selon l'annonce."],
+        ["Lamego, sanctuaire des Remédios", "19 km", "Selon l'annonce."],
+        ["Vallée du Douro (Peso da Régua)", "≈ 35 min", "Vignobles, bateaux sur le Douro (temps estimé)."],
+        ["Fafe", "≈ 1 h 30", "Temps estimé."],
+        ["Plage", "≈ 1 h 45", "Temps estimé."]
+      ],
+      rules: ["14 voyageurs maximum", "Animaux acceptés", "Non fumeur", "Pas de fête"],
+      pros: ["2 semaines : 5 280 € (arrivée le vendredi 16)", "Clim + piscine + 2 cuisines", "Annulation gratuite avant le 16 juin"],
+      cons: ["Pas de billard", "Détail des lits à demander (7 lits)", "Loin de Fafe et de la mer (≈ 1 h 30 et plus)"],
+      url: "https://www.airbnb.fr/rooms/3181422?adults=13&check_in=2027-07-16&check_out=2027-07-30", maps: "40.99514,-7.74879"
     }
   ];
   /* Maisons retirées du top le 6 déc. 2026 (notes du groupe au moment du retrait) */
@@ -829,7 +940,11 @@
     manteiga: { g: "rip", why: "Malheureusement, la maison n'était pas disponible sur nos dates. Contactée directement : elle n'est pas libre du tout en juillet 2027. C'était la moins chère de toutes (≈ 3 640 € les 2 semaines) et l'une des mieux notées.", note: "4,3/5 · 4 votes" },
     digna: { g: "nope", why: "Magnifique, mais trop chère : l'annonce d'origine affiche un peu plus de 8 000 € pour 2 semaines.", note: "2,5/5 · 4 votes" },
     roja: { g: "nope", why: "Dernière du classement : que des 2 et des 3.", note: "2,5/5 · 4 votes" },
-    gondar: { g: "nope", why: "Belles prestations (piscine, salle de jeux), mais logement pas assez grand pour 13 et peu motivant : 3/5 pour tout le monde.", note: "3/5 · 4 votes" }
+    gondar: { g: "nope", why: "Belles prestations (piscine, salle de jeux), mais logement pas assez grand pour 13 et peu motivant : 3/5 pour tout le monde.", note: "3/5 · 4 votes" },
+    /* Retirées le 7 déc. 2026 : la note du groupe est calculée en direct à partir des votes */
+    outeiro: { g: "dq", why: "Elle avait tout : piscine, tennis, billard, baby-foot, clim, une salle de bain par chambre. Elle aurait eu 5 étoiles. Mais l'hôte habite sur le domaine, dans une 3e maison : pas assez d'intimité pour nous." },
+    monteirinho: { g: "dq", why: "Pas de climatisation (ventilateurs seulement). En plein mois de juillet, impossible." },
+    eira: { g: "dq", why: "Trop chère : 7 777 € la maison pour 2 semaines, soit ≈ 1 073 € par personne voyage complet, alors que Mourinho, Paxariñas ou Casa António coûtent moins cher." }
   };
   const HOUSES = ALL_HOUSES.filter(h => !GONE[h.id]);
   const REMOVED = ALL_HOUSES.filter(h => GONE[h.id]);
@@ -839,7 +954,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const v = x => (x === null || x === undefined || x === "") ? NA : esc(x);
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
-  ALL_HOUSES.forEach(h => { h.two = TWO[h.id] || { total: null, note: "Prix 2 semaines non relevé." }; h.dates1 = h.id === "mourinho" || h.id === "eira" ? "17–24 juil." : "16–23 juil."; });
+  ALL_HOUSES.forEach(h => { h.two = TWO[h.id] || { total: null, note: "Prix 2 semaines non relevé." }; h.dates1 = ["mourinho", "eira", "boavista", "raiz"].includes(h.id) ? "17–24 juil." : "16–23 juil."; });
   const houseTotal = (h, w) => w === 2 ? h.two.total : h.total;
   const has2 = h => h.two.total != null;
   const pp = (h, w = 1) => houseTotal(h, w) == null ? null : houseTotal(h, w) / PEOPLE;
@@ -885,10 +1000,10 @@
         <div class="full pgroup">
           <div class="pricebox">
             <div class="ph"><span></span><span>Maison</span><span>Pers. / nuit</span><span>Voyage ≈ / pers.</span></div>
-            <button class="prow tap" ${d("w1")}><span class="pl">1 semaine<small>${h.dates1}</small></span><b>${eur(h.total)}</b><b>${esc(h.ppnLabel)}</b><b class="acc">${eur(trip(h, 1))}</b></button>
             ${has2(h)
               ? `<button class="prow tap" ${d("w2")}><span class="pl">2 semaines<small>${esc(h.two.dates)}</small></span><b>${eur(h.two.total)}</b><b>${esc(ppn(h, 2))}</b><b class="acc">${eur(trip(h, 2))}</b></button>`
               : `<button class="prow tap" ${d("w2")}><span class="pl">2 semaines</span><span class="no2">Pas possible : 1 semaine seulement</span></button>`}
+            <button class="prow tap" ${d("w1")}><span class="pl">1 semaine<small>${h.dates1}</small></span><b>${eur(h.total)}</b><b>${esc(h.ppnLabel)}</b><b class="acc">${eur(trip(h, 1))}</b></button>
           </div>
           <button class="trust tap ${h.trust[0]}" ${d("trust")}><i></i>${esc(h.trust[1])}</button>
           <button class="trust toll tap" ${d("toll")}><i></i>Péages : <b>${esc(badge().name.split(",")[0].split(" + ")[0])}</b></button>
@@ -927,7 +1042,7 @@
   function detail(kind, i, k) {
     const h = HOUSES[i];
     let title = h.name, body = "";
-    if (kind === "price" || kind === "trip") kind = "w1";
+    if (kind === "price" || kind === "trip") kind = has2(h) ? "w2" : "w1";
     if (kind === "w1" || kind === "w2") {
       const w = kind === "w1" ? 1 : 2, nights = 7 * w, tot = houseTotal(h, w);
       title = (w === 1 ? "1 semaine · " : "2 semaines · ") + h.name;
@@ -1001,17 +1116,25 @@
     const x = GONE[h.id];
     return `<div class="gone">${h.photos[0] ? `<img src="${h.photos[0]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="noimg"></i>`}
       <div><b>${x.g === "rip" ? '<span class="rip">RIP</span>' : ""}${esc(h.name)}</b><small>${esc(h.place)} · ${h.country}</small>
-      <p>${esc(x.why)}</p><span class="gn">Note du groupe : ${esc(x.note)}</span><a href="${h.url}" target="_blank" rel="noopener">Annonce</a></div></div>`;
+      <p>${esc(x.why)}</p><span class="gn">Note du groupe : ${esc(x.note || liveNote(h.id))}</span><a href="${h.url}" target="_blank" rel="noopener">Annonce</a></div></div>`;
+  }
+  function liveNote(id) {
+    const list = new Map(voters); if (me.name) list.set(me.id, me);
+    const ns = Array.from(list.values()).map(x => x && x.scores && +x.scores[id]).filter(n => n >= 1 && n <= 5);
+    if (!ns.length) return "pas de note";
+    return (ns.reduce((a, n) => a + n, 0) / ns.length).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + "/5 · " + ns.length + " vote" + (ns.length > 1 ? "s" : "");
   }
   function showGone() {
-    const rip = REMOVED.filter(h => GONE[h.id].g === "rip"), nope = REMOVED.filter(h => GONE[h.id].g !== "rip");
+    const by = g => REMOVED.filter(h => GONE[h.id].g === g);
     $("#dTitle").textContent = "Maisons retirées";
-    $("#dBody").innerHTML = `<p class="muted">Sorties du top le 6 décembre 2026 et remplacées par 4 nouvelles maisons, toutes avec billard. Notes du groupe au moment du retrait.</p>
-      <h3>Pas disponible</h3>${rip.map(goneCard).join("")}
-      <h3>Ne nous ont pas plu</h3>${nope.map(goneCard).join("")}`;
+    $("#dBody").innerHTML = `<p class="muted">Le 6 décembre 2026, 4 maisons sont sorties du top. Le 7 décembre, 3 des nouvelles ont été disqualifiées et remplacées par Casa da Boavista, Quinta da Raíz et Maison da Portaria (clim et piscine obligatoires).</p>
+      <h3>Disqualifiées</h3>${by("dq").map(goneCard).join("")}
+      <h3>Pas disponible</h3>${by("rip").map(goneCard).join("")}
+      <h3>Ne nous ont pas plu</h3>${by("nope").map(goneCard).join("")}`;
     $("#detail").hidden = false;
   }
   $("#openGone").onclick = showGone;
+  $("#openGone").textContent = "Retirées · " + REMOVED.length;
   $("#deck").addEventListener("click", e => {
     const g = e.target.closest("[data-g]");
     if (g) { openGallery(+g.dataset.g, +(g.dataset.p || 0)); return; }
@@ -1066,7 +1189,7 @@
   function renderSide() {
     $("#side").innerHTML = `<h3>Les 10 maisons · voyage / pers.</h3>` + HOUSES.map((h, i) => `<button class="sitem ${i === current ? "on" : ""}" data-go="${i}">
       ${h.photos[0] ? `<img src="${h.photos[0]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="ph0"></i>`}
-      <span><b>${i + 1}. ${esc(h.name)}</b><small>${h.country} · 1 sem. ≈ ${eur(trip(h, 1))}${has2(h) ? " · 2 sem. ≈ " + eur(trip(h, 2)) : " · 1 sem. seulement"}</small></span>
+      <span><b>${i + 1}. ${esc(h.name)}</b><small>${h.country} · ${has2(h) ? "2 sem. ≈ " + eur(trip(h, 2)) : "1 sem. seulement : " + eur(trip(h, 1))}</small></span>
       <em>${me.scores[h.id] ? "★".repeat(me.scores[h.id]) : ""}</em></button>`).join("");
   }
   $("#stars").addEventListener("click", e => {
@@ -1116,7 +1239,7 @@
     const n = HOUSES.filter(h => me.scores[h.id]).length;
     const mine = me.name ? `<div class="mine"><span>Tu votes en tant que <b>${esc(me.name)}</b> · ${n} note${n > 1 ? "s" : ""}</span><button type="button" data-rename>Changer de nom</button>${n ? '<button type="button" class="del" data-delvote>Supprimer mon vote</button>' : ""}</div>` : "";
     $("#resList").innerHTML = mine + rows.map((r, i) => `<div class="rank ${i === 0 && r.avg > 0 ? "first" : ""}">
-        <div class="rank-top"><span class="pos">${i + 1}</span><div><b>${esc(r.h.name)}</b><small>${r.h.country} · 1 sem. ≈ ${eur(trip(r.h, 1))}${has2(r.h) ? " · 2 sem. ≈ " + eur(trip(r.h, 2)) : ""} / pers.</small></div>
+        <div class="rank-top"><span class="pos">${i + 1}</span><div><b>${esc(r.h.name)}</b><small>${r.h.country} · ${has2(r.h) ? "2 sem. ≈ " + eur(trip(r.h, 2)) : "1 sem. seulement ≈ " + eur(trip(r.h, 1))} / pers.</small></div>
           <span class="avg">${r.notes.length ? r.avg.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) : "–"}<small>/5</small></span></div>
         <div class="meter"><i style="width:${r.avg / 5 * 100}%"></i></div>
         <div class="who">${r.notes.length ? r.notes.map(x => `<span>${esc(x.name)} <b>${"★".repeat(x.n)}</b></span>`).join("") : "<span>Pas encore de note</span>"}</div>
@@ -1125,7 +1248,7 @@
   $("#resList").addEventListener("click", e => {
     if (e.target.closest("[data-rename]")) { askName(); return; }
     if (!e.target.closest("[data-delvote]")) return;
-    const n = Object.keys(me.scores).length;
+    const n = HOUSES.filter(h => me.scores[h.id]).length;
     if (!confirm(`Supprimer ton vote (${me.name}, ${n} note${n > 1 ? "s" : ""}) ? Tu disparais des votants jusqu'à ta prochaine note.`)) return;
     me.scores = {}; me.t = Date.now();
     save(); publishMe(); renderVote(); renderResults();
@@ -1230,7 +1353,7 @@
     let x; try { x = JSON.parse(text); } catch (e) { return; }
     if (!x || typeof x.name !== "string" || typeof x.scores !== "object") return;
     const scores = {};
-    for (const h of HOUSES) { const n = +x.scores[h.id]; if (n >= 1 && n <= 5) scores[h.id] = Math.round(n); }
+    for (const h of ALL_HOUSES) { const n = +x.scores[h.id]; if (n >= 1 && n <= 5) scores[h.id] = Math.round(n); }
     const rec = { name: x.name.slice(0, 20), scores, t: +x.t || 0 };
     if (id === me.id) { if (rec.t > me.t) { Object.assign(me, rec); save(); renderVote(); } else if (rec.t < me.t) publishMe(); }
     else {
@@ -1243,9 +1366,35 @@
   function setLive(on) { const el = $("#live"); el.className = "live " + (on ? "on" : "off"); el.querySelector("span").textContent = on ? "En direct · " + ROOM : "Hors ligne"; }
   window.addEventListener("online", () => { if (!live.ws) live.connect(); });
 
+  /* Nouvelles maisons depuis le 6 déc. : montrées une fois à ceux qui étaient déjà venus voter */
+  const NEW_VER = "2026-12-07", NEW_IDS = ["boavista", "raiz", "portaria", "segade"];
+  function showNew(list) {
+    $("#dTitle").textContent = list.length > 1 ? list.length + " nouvelles maisons" : "Nouvelle maison";
+    $("#dBody").innerHTML = `<p class="muted">Depuis ta dernière visite, la sélection a changé : 3 maisons ont été disqualifiées (bouton « Retirées » en haut). Les nouvelles ont toutes la clim et une piscine privée.</p>
+      ${list.map(h => `<div class="gone newh">${h.photos[0] ? `<img src="${h.photos[0]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="noimg"></i>`}
+        <div><b>${esc(h.name)}</b><small>${esc(h.place)} · ${h.country}</small>
+        <p>${has2(h) ? `2 semaines (${esc(h.two.dates)}) : <b class="inl">${eur(h.two.total)}</b> · ≈ ${eur(trip(h, 2))} / pers. voyage complet` : `1 semaine : ${eur(h.total)}`}</p>
+        <span class="gn">${h.pros.map(esc).join(" · ")}</span>
+        <button type="button" class="btn primary seeh" data-goto="${HOUSES.indexOf(h)}">Voir et noter</button></div></div>`).join("")}`;
+    $("#detail").hidden = false;
+  }
+  $("#dBody").addEventListener("click", e => {
+    const b = e.target.closest("[data-goto]"); if (!b) return;
+    $("#detail").hidden = true; goTo(+b.dataset.goto);
+  });
+  function maybeShowNew() {
+    if (store.seenNew === NEW_VER) return;
+    const returning = !!(me.name || me.t);
+    store.seenNew = NEW_VER; save();
+    if (!returning) return;
+    const list = HOUSES.filter(h => NEW_IDS.includes(h.id) && !me.scores[h.id]);
+    if (list.length) showNew(list);
+  }
+
   layout(); renderVote(); renderResults();
   live.connect();
   if (!me.name) askName();
+  maybeShowNew();
 })();
 </script>
 </body>
