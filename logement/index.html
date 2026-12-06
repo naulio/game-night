@@ -34,6 +34,8 @@
   header h1 { font-size: 20px; font-weight: 800; letter-spacing: -.04em; flex: 1; }
   header h1 small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
   .live { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow); font-size: 12px; font-weight: 600; color: var(--muted); }
+  header .hb { display: grid; gap: 6px; justify-items: end; flex: none; }
+  .gonebtn { height: 26px; padding: 0 10px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow); font-size: 12px; font-weight: 600; color: var(--muted); }
   .live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
   .live.on { color: var(--green); } .live.off { color: #b25000; }
 
@@ -91,6 +93,8 @@
   footer { flex: none; background: rgba(245,245,247,.9); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: grid; gap: 10px; }
   .vote { display: flex; align-items: center; gap: 10px; }
   .vote span { font-size: 13px; font-weight: 600; color: var(--muted); width: 64px; }
+  .vote .clr { width: 64px; height: 40px; flex: none; border-radius: 12px; font-size: 12px; font-weight: 700; line-height: 1.1; color: var(--red); background: var(--surface); box-shadow: var(--shadow); }
+  .vote .clr:active { transform: scale(.94); }
   .stars { flex: 1; display: flex; justify-content: space-between; }
   .stars button { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--surface); box-shadow: var(--shadow); transition: transform .15s; }
   .stars button:active { transform: scale(.92); }
@@ -118,6 +122,15 @@
   .d tr.total td { font-weight: 800; border-top: 2px solid var(--text); }
   .d ul { padding-left: 18px; display: grid; gap: 5px; }
   .d .na { color: var(--muted-2); font-style: italic; }
+  .d .gone { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 10px; border-radius: 14px; background: var(--fill); }
+  .d .gone + .gone { margin-top: 10px; }
+  .d .gone img, .d .gone .noimg { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; filter: grayscale(.55); background: var(--fill-2); }
+  .d .gone b { display: block; font-size: 15px; }
+  .d .gone small { display: block; font-size: 12.5px; color: var(--muted); }
+  .d .gone p { font-size: 13.5px; margin: 6px 0 4px; }
+  .d .gone .gn { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .d .gone a { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-left: 8px; }
+  .d .rip { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; background: var(--text); color: #fff; border-radius: 6px; padding: 2px 6px; margin-right: 6px; vertical-align: 2px; }
   .d .warnbox { font-size: 13.5px; background: rgba(255,159,10,.12); color: #7a3d00; border-radius: 12px; padding: 9px 11px; }
   @keyframes up { from { transform: translateY(24px); opacity: 0; } }
 
@@ -244,13 +257,13 @@
 <body>
   <header>
     <h1>Top 10 des maisons<small>13 voyageurs · 1 semaine (16–23 juil.) ou 2 semaines (16–30 juil.) · <span id="hint">touche</span> pour les détails</small></h1>
-    <span class="live" id="live"><i></i><span>Connexion…</span></span>
+    <div class="hb"><span class="live" id="live"><i></i><span>Connexion…</span></span><button class="gonebtn" id="openGone">Retirées · 4</button></div>
   </header>
   <nav class="dots" id="dots" aria-label="Maisons"></nav>
   <aside class="side" id="side" aria-label="Liste des maisons"></aside>
   <main class="deck" id="deck"></main>
   <footer>
-    <div class="vote"><span>Ma note</span><div class="stars" id="stars"></div></div>
+    <div class="vote"><span id="noteLbl">Ma note</span><button class="clr" id="clearNote" hidden>✕ Retirer</button><div class="stars" id="stars"></div></div>
     <div class="bar"><button class="btn" id="invite">Inviter</button><button class="btn primary" id="openResults">Résultats</button></div>
   </footer>
 
@@ -293,7 +306,7 @@
   const TOLL_INFO = "Aucun badge ne baisse le prix des péages pour un trajet ponctuel : en France et en Espagne, le tarif est le même qu'en carte bancaire. Les remises qui existent visent les trajets répétés (Ulys Special 30 : −30 % sur un trajet préférentiel fait plusieurs fois par mois, 3,50 €/mois) : pas applicable à un aller-retour Paris – Galice. Le badge sert surtout à passer sans s'arrêter (voies réservées) et, au Portugal, à payer tout seul les portiques électroniques (sinon il faut enregistrer sa plaque ou payer après coup). Beaucoup d'anciennes autoroutes à portiques du Portugal sont gratuites depuis le 1er janvier 2025 (l'A28 en partie). L'offre Ulys « 6 mois offerts » (souscription avant le 31/12/2026) ne couvrirait pas juillet 2027.";
   /* Prix 2 semaines, relevés le 5 déc. 2026 avec 13 voyageurs (dates voulues : 16 → 30 juillet, sinon 11 → 25) */
   const TWO = {
-    mourinho: { total: 6160, dates: "17–31 juil.", note: "Vrbo, formulaire rempli le 5 déc. 2026 : 13 voyageurs, du samedi 17 au samedi 31 juillet 2027 (14 nuits) : « Your dates are available », 7 192 $ « tous frais compris », soit ≈ 6 160 € (conversion approximative). Remise « réservation anticipée » de 758 $ incluse (514 $/nuit au lieu de 568 $). Attention : réservation non remboursable, et c'est une demande de réservation que l'hôte doit accepter. Vrbo n'accepte que les arrivées le samedi : d'où le décalage d'un jour (17 → 31 au lieu de 16 → 30)." },
+    mourinho: { total: 6732, dates: "17–31 juil.", note: "Vrbo en euros, formulaire rempli jusqu'à la page de paiement le 6 déc. 2026 (rien n'a été réservé) : 13 voyageurs, du samedi 17 au samedi 31 juillet 2027 (14 nuits). Détail : location 7 000 € − remise « réservation anticipée » 700 € + frais du propriétaire 45 € + voyageurs supplémentaires 5 € + ménage 40 € + frais de service Vrbo 387,20 € (TVA comprise) = 6 732,20 €. Sans la remise anticipée : 7 432 €. Le prix peut varier selon le pays du site Vrbo et la remise : vérifier au moment de réserver. Réservation non remboursable, premier paiement de 1 973,45 €. Vrbo n'accepte que les arrivées le samedi." },
     digna: { total: 8190, dates: "16–30 juil.", est: true, note: "Prix plancher : 45 € × 13 personnes × 14 nuits. Aucun prix en ligne : tarif et disponibilité à demander à la propriétaire." },
     manteiga: { total: 3640, dates: "16–30 juil.", est: true, note: "20 € × 13 personnes × 14 nuits, non confirmé (16 à 65 € par personne et par nuit selon les sites) : à demander." },
     paxarinas: { total: null, note: "Airbnb refuse 14 nuits : 16 → 30 et 11 → 25 juillet testés, « dates non disponibles ». On garde 1 semaine." },
@@ -302,20 +315,25 @@
     cruces: { total: 5141, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 5 141 € (prix barré : 7 343 €)." },
     gondar: { total: 6650, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 6 650 €." },
     antonio: { total: 7212, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 7 212 €. Annulation gratuite affichée jusqu'au 16 juin 2027." },
+    outeiro: { total: 5334, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli le 6 déc. 2026 : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 5 334 €." },
+    segade: { total: 6840, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli le 6 déc. 2026 : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 6 840 € (prix barré : 7 600 €). Annulation gratuite jusqu'au 16 juin 2027." },
+    monteirinho: { total: 4704, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli le 6 déc. 2026 : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 4 704 € (prix barré : 5 880 €)." },
+    eira: { total: 7777, dates: "17–31 juil.", note: "Prix Airbnb, formulaire rempli le 6 déc. 2026 : 13 voyageurs, du samedi 17 au samedi 31 juillet 2027 (14 nuits) : 7 777 €. Arrivée le vendredi 16 refusée par le calendrier. Annulation gratuite jusqu'au 17 juin 2027." },
     rosa: { total: 6615, dates: "11–25 juil.", note: "Le 16 → 30 juillet est refusé par Airbnb. Prix pour le 11 → 25 juillet 2027 (14 nuits, 13 voyageurs) : 6 615 € (prix barré : 6 860 €)." }
   };
   const COMPARE = "Comparaison faite le 4 déc. 2026 avec les mêmes dates et 13 adultes : Booking est parfois moins cher qu'Airbnb pour la même maison (Casa dos Músicos 3 670 € contre 4 697 € ; Casa Vilar 3 755 € contre 4 050 € ; Casa do Americano 2 761 € contre 2 863 €), parfois plus cher (chalet de Vilagarcía 4 027 € contre 3 929 €). Avant de réserver, vérifier les deux sites.";
   const NA = '<span class="na">non indiqué</span>';
   const AB = p => "https://a0.muscache.com/im/pictures/" + p + "?im_w=1200";
   const VERIF = "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, arrivée le 16 juillet 2027, départ le 23 juillet 2027 (7 nuits), relevé le 4 décembre 2026. Frais de service Airbnb compris.";
+  const VERIF6 = "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, arrivée le 16 juillet 2027, départ le 23 juillet 2027 (7 nuits), relevé le 6 décembre 2026. Frais de service Airbnb compris.";
   const AB_FEES = "Taxe de séjour et caution éventuelles : affichées au moment de réserver. Le prix peut bouger d'ici là : il est vrai à la date du relevé.";
-  const HOUSES = [
+  const ALL_HOUSES = [
     {
       id: "mourinho", pick: "Top 1", name: "Quinta de Mourinho", place: "Feitosa, Ponte de Lima (Viana do Castelo)", country: "Portugal", tone: "#2f6b3a", road: 138,
       photos: ["https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/3c9afcbb.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/43056d27.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/6ebc3120.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/0615ac84.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/9df43eaf.jpg?impolicy=resizecrop&rw=1200&ra=fit"],
-      total: 3100, ppnLabel: "≈ 34 €",
-      price: { basis: "Vrbo, formulaire rempli (13 voyageurs, 7 nuits) : 3 617 $ « tous frais compris » du samedi 17 au samedi 24 juillet 2027, soit ≈ 3 100 € (conversion approximative). Remise « réservation anticipée » de 378 $ incluse. L'arrivée le vendredi 16 est refusée par le calendrier : il faudrait décaler le voyage d'un jour.", fees: "Linge de lit et serviettes fournis. Réservation « non remboursable » à ce tarif. Demande de réservation : l'hôte accepte ou non.", minStay: "Pas d'annonce Airbnb trouvée pour cette maison. Une villa de Ponte de Lima au texte presque identique existe sur Airbnb, mais ce n'est pas la même maison (4 546 €)." },
-      trust: ["ok", "Prix vérifié Vrbo · 9,8/10 (7 avis)", "Prix et disponibilité vérifiés sur Vrbo avec 13 voyageurs (dates décalées au 17–24 juillet). Wi-Fi confirmé dans la liste des équipements."],
+      total: 3414, ppnLabel: "≈ 38 €",
+      price: { basis: "Vrbo en euros, formulaire rempli : 13 voyageurs, du samedi 17 au samedi 24 juillet 2027 (7 nuits) : 3 414 € taxes et frais compris (3 764 € sans la remise « réservation anticipée » de 350 €), relevé le 6 décembre 2026. L'arrivée le vendredi 16 est refusée : arrivée le samedi. L'ancien chiffre (≈ 3 100 €) venait d'une conversion depuis les dollars et était trop bas.", fees: "Linge de lit et serviettes fournis. Réservation « non remboursable » à ce tarif. Demande de réservation : l'hôte accepte ou non.", minStay: "Pas d'annonce Airbnb trouvée pour cette maison. Une villa de Ponte de Lima au texte presque identique existe sur Airbnb, mais ce n'est pas la même maison (4 546 €)." },
+      trust: ["ok", "Prix vérifié Vrbo · 9,8/10 (7 avis)", "Prix vérifié en euros sur Vrbo le 6 décembre 2026 avec 13 voyageurs, jusqu'à la page de paiement pour 2 semaines (rien n'a été réservé). Dates décalées au samedi 17 juillet. Wi-Fi confirmé dans la liste des équipements."],
       cap: "16", capNote: "Titre : « pour 14 personnes » ; fiche Vrbo : 6 chambres, 16 couchages. 13 voyageurs acceptés par le formulaire.",
       bedrooms: 6,
       rooms: ["Chambre 1 : 1 lit double", "Chambre 2 : 2 lits simples", "Chambre 3 : 1 lit double", "Chambre 4 : 2 lits simples", "Chambre 5 : 1 lit double + 2 lits simples", "Chambre 6 : 1 lit double + 2 lits simples", "+ une salle du jardin transformable en chambre"],
@@ -343,7 +361,7 @@
       ],
       rules: ["Arrivée dès 16 h", "Enfants acceptés", "Chiens acceptés", "Pas de détecteur de fumée ni de CO déclaré ; extincteur présent", "Enregistrement 111732/AL"],
       pros: ["Ton n°1 : 9,8/10 en avis", "Terrain de foot 1 ha + ping-pong + piscine sécurisée", "Wi-Fi confirmé (250+ Mbps)"],
-      cons: ["Arrivée le samedi 17 (pas le vendredi 16)", "Prix en dollars : ≈ 3 100 € à confirmer", "Plage à 35–40 min"],
+      cons: ["Arrivée le samedi 17 (pas le vendredi 16)", "Réservation non remboursable", "Pas de billard (ping-pong seulement)"],
       url: "https://www.vrbo.com/11291299ha?startDate=2027-07-17&endDate=2027-07-24&adults=13", maps: "Feitosa Ponte de Lima"
     },
     {
@@ -665,15 +683,163 @@
       pros: ["Billard + cinéma + clim", "6,5 salles de bain", "Rafting et canyoning à côté"],
       cons: ["Pile 13 places", "Seulement 11 avis", "Océan à plus d'1 h"],
       url: "https://www.airbnb.fr/rooms/1464662474767681036?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "42.0956,-8.2728"
+    },
+    {
+      id: "outeiro", pick: "Nouveau · billard", name: "Casa Paz do Outeiro", place: "Paredes de Coura (Viana do Castelo)", country: "Portugal", tone: "#3d6b2f", road: 138,
+      photos: [AB("04813215-9f92-414a-8e2c-f4a087ae0c98.jpg"), AB("miso/Hosting-6114428/original/efbf44ac-d69a-4019-851d-9f47f71baecc.jpeg"), AB("miso/Hosting-6114428/original/8ca7e3c3-156f-420a-b1f3-e10fc0109a81.jpeg"), AB("76191303/b02f33e3_original.jpg"), AB("76193495/1129328b_original.jpg"), AB("76194288/7883d690_original.jpg"), AB("c3454c2a-3b70-450e-a105-e52b90108a15.jpg"), AB("00937a4c-96ce-4f6e-b7e4-440b1ce8056f.jpg")],
+      total: 2667, ppnLabel: "≈ 29 €",
+      price: { basis: VERIF6 + " Total : 2 667 €.", fees: AB_FEES, minStay: "Annonce « Espace exclusif » : tout le domaine (2 maisons, piscine, salle de jeux) rien que pour nous." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,91 ★ (23 avis)", "Prix et disponibilité vérifiés sur Airbnb le 6 décembre 2026 avec 13 voyageurs, pour 1 semaine (16 → 23) et 2 semaines (16 → 30 juillet)."],
+      cap: "16+", capNote: "Airbnb : 16 voyageurs et plus. Deux maisons louées ensemble : la Casa do Caseiro (13 personnes) et la Casa da Piscina (6 personnes).",
+      bedrooms: 5,
+      rooms: ["5 chambres, chacune avec sa salle de bain (description)", "Casa do Caseiro : jusqu'à 13 personnes", "Casa da Piscina (pool house) : jusqu'à 6 personnes", "Détail des lits par chambre non publié (Airbnb cite 1 lit double et 6 lits superposés) : à demander"],
+      beds: { double: "non indiqué", single: "non indiqué", bunk: 6, sofa: "non indiqué", total: 13 },
+      baths: "6", bathsNote: "6 salles de bain : toutes les chambres ont leur salle de bain privée.",
+      size: null,
+      kitchens: "2", kitchenNote: "Une cuisine complète dans chacune des deux maisons (lave-vaisselle, four, plaques, cafetière).",
+      living: "Salon avec cheminée à bois, salle de jeux, porche avec hamacs",
+      equip: [
+        ["Billard + baby-foot", "Salle de jeux avec billard et baby-foot (description).", true],
+        ["Piscine privée", "Piscine extérieure privée, à l'eau salée.", true],
+        ["Climatisation", "Climatisation centrale + chauffage + cheminée à bois.", true],
+        ["Hamacs", "Hamacs sous le porche, chaises longues.", false],
+        ["Barbecue", "Barbecue au charbon + repas en plein air.", false],
+        ["Wi-Fi", "Wi-Fi listé.", false],
+        ["Visites de la ferme", "Visites de la ferme et guide de randonnée offerts (description).", false],
+        ["Borne de recharge", "Borne pour voiture électrique sur place.", false]
+      ],
+      acts: [
+        ["Paredes de Coura", "≈ 10 min", "Centre-ville (selon l'annonce)."],
+        ["Ponte de Lima", "≈ 30 min", "Plus vieux bourg du Portugal, pont romain (temps estimé)."],
+        ["Valença / Tui", "≈ 30 min", "Forteresse et frontière espagnole (temps estimé)."],
+        ["Plages de Viana do Castelo", "≈ 45 min", "Praia do Cabedelo, Afife (temps estimé)."],
+        ["Fafe", "≈ 1 h 15", "Temps estimé."]
+      ],
+      rules: ["16 voyageurs et plus", "Pas d'animaux", "Fumeurs acceptés", "Calme à respecter", "L'hôte vit dans une 3e maison du domaine", "Enregistrement 1263RNET"],
+      pros: ["Le moins cher pour 1 semaine : 2 667 €", "Billard + baby-foot + piscine + clim", "Chaque chambre a sa salle de bain"],
+      cons: ["L'hôte habite sur le domaine (maison séparée)", "Détail des lits à demander", "Plage à ≈ 45 min"],
+      url: "https://www.airbnb.fr/rooms/6114428?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "41.94555,-8.56469"
+    },
+    {
+      id: "segade", pick: "Nouveau · billard", name: "Finca Segade", place: "A Estrada (Pontevedra)", country: "Espagne", tone: "#6b4a1f",
+      photos: [AB("hosting/Hosting-43554247/original/4452ffbc-cbb8-4e11-8aa2-226e6b2d95c2.png"), AB("b1c3106a-2423-402e-a6a0-e334d89b3b5e.jpg"), AB("miso/Hosting-43554247/original/0cf5648d-bcf3-4e3c-9f49-852b3c57bbce.jpeg"), AB("hosting/Hosting-43554247/original/f64d1cfa-ec6f-4b11-8851-c206f0ec2d7f.jpeg"), AB("hosting/Hosting-43554247/original/66ecf4f5-3688-4ee8-bd3b-9cf6c6459cd9.jpeg"), AB("miso/Hosting-43554247/original/5517e848-4786-4e6f-8093-5a1218c68f33.jpeg"), AB("miso/Hosting-43554247/original/c6f71d1f-b051-40bf-824e-2224255791d6.jpeg")],
+      total: 3420, ppnLabel: "≈ 38 €",
+      price: { basis: VERIF6 + " Total : 3 420 € (prix barré : 3 800 €).", fees: AB_FEES, minStay: "Annulation gratuite affichée jusqu'au 16 juin 2027." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,61 ★ (28 avis)", "Prix et disponibilité vérifiés sur Airbnb le 6 décembre 2026 avec 13 voyageurs, pour 1 semaine (16 → 23) et 2 semaines (16 → 30 juillet)."],
+      cap: "16+", capNote: "Airbnb : 16 voyageurs et plus. Titre de l'annonce : « pour 18 personnes ».",
+      bedrooms: 7,
+      rooms: ["7 chambres (rénovées en 2022)", "Détail des lits par chambre non publié : 12 lits au total"],
+      beds: { double: "non indiqué", single: "non indiqué", bunk: "non indiqué", sofa: "non indiqué", total: 12 },
+      baths: "3", bathsNote: "3 salles de bain complètes pour 7 chambres.",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine ouverte avec grande table et cheminée (lave-vaisselle, four, congélateur, Nespresso).",
+      living: "Cuisine-séjour avec cheminée, salon, espace de travail",
+      equip: [
+        ["Billard + arcade", "Table de billard, jeux d'arcade, fléchettes, jeux de société.", true],
+        ["Piscine privée", "Piscine privée dans un grand jardin.", true],
+        ["Terrain de jeux", "Pickleball, cage de foot, panier de basket, tir à l'arc, badminton (description).", true],
+        ["Climatisation", "Climatisation + ventilateurs + cheminée.", false],
+        ["Wi-Fi", "Wi-Fi + espace de travail.", false],
+        ["Barbecue", "Barbecue, repas en plein air, hamac, chaises longues.", false],
+        ["Lave-linge", "Lave-linge listé.", false]
+      ],
+      acts: [
+        ["Saint-Jacques-de-Compostelle", "≈ 30 min", "25 km selon l'annonce : cathédrale, vieille ville."],
+        ["Plage la plus proche", "≈ 40 min", "35 km selon l'annonce (Rías Baixas)."],
+        ["Pontevedra", "≈ 40 min", "Vieille ville piétonne (temps estimé)."],
+        ["Fafe", "≈ 2 h", "Temps estimé."]
+      ],
+      rules: ["16 voyageurs et plus", "Animaux acceptés", "Non fumeur", "Calme à respecter", "Caméras de surveillance à l'extérieur", "Enregistrement 2020-004169"],
+      pros: ["La plus « salle de jeux » : billard, arcade, fléchettes", "Terrain : foot, basket, pickleball, tir à l'arc", "Annulation gratuite avant le 16 juin"],
+      cons: ["Seulement 3 salles de bain pour 13", "4,61 ★ : la note la plus basse des nouvelles", "≈ 2 h de Fafe"],
+      url: "https://www.airbnb.fr/rooms/43554247?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "42.6982,-8.5077"
+    },
+    {
+      id: "monteirinho", pick: "Nouveau · billard", name: "O Monteiriño", place: "Cequeliños, Arbo (Pontevedra)", country: "Espagne", tone: "#2f5b6b",
+      photos: [AB("hosting/Hosting-1118562405655412581/original/9c0fc437-d4e9-4eff-82b4-d1a2a8ef0486.jpeg"), AB("hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTExODU2MjQwNTY1NTQxMjU4MQ%3D%3D/original/71cd6455-8dd1-49f9-a4ac-88b9cd74210a.png"), AB("hosting/Hosting-1118562405655412581/original/1359f570-98c1-49e5-960b-9e9afb640ca1.jpeg"), AB("hosting/Hosting-1118562405655412581/original/04488e89-f191-4458-b871-6d1b38ad8ff3.jpeg"), AB("hosting/Hosting-1118562405655412581/original/7e93597d-2441-431c-b2d7-7464c4f33df2.jpeg"), AB("hosting/Hosting-1118562405655412581/original/805c3a36-c8c0-4833-adb3-cd338b1c01e6.jpeg"), AB("hosting/Hosting-1118562405655412581/original/a250a047-674f-419e-b9af-83779d2a04a9.jpeg")],
+      total: 2352, ppnLabel: "≈ 26 €",
+      price: { basis: VERIF6 + " Total : 2 352 € (prix barré : 2 940 €).", fees: AB_FEES, minStay: "Logement récent sur Airbnb : seulement 4 avis." },
+      trust: ["ok", "Prix vérifié Airbnb · 5,0 ★ (4 avis)", "Prix et disponibilité vérifiés sur Airbnb le 6 décembre 2026 avec 13 voyageurs, pour 1 semaine (16 → 23) et 2 semaines (16 → 30 juillet). Peu d'avis : à surveiller."],
+      cap: "15", capNote: "Airbnb : 15 voyageurs maximum. 18 couchages en comptant le canapé convertible.",
+      bedrooms: 7,
+      rooms: ["Chambre 1 : 3 lits simples", "Chambre 2 : 1 lit double + 1 canapé convertible", "Chambre 3 : 1 lit double", "Chambre 4 : 1 lit double", "Chambre 5 : 1 lit double", "Chambre 6 : 1 lit double", "Chambre 7 : 1 lit simple"],
+      beds: { double: 5, single: 4, bunk: 0, sofa: 1, total: 10 },
+      baths: "3", bathsNote: "3 salles de bain complètes.",
+      size: null,
+      kitchens: "2", kitchenNote: "2 cuisines + une cuisine extérieure à côté du barbecue (description).",
+      living: "Salon, espace repas, terrasse, jardin clos",
+      equip: [
+        ["Billard", "Billard listé dans les équipements.", true],
+        ["Piscine privée", "Piscine privée « en toit-terrasse, disponible à certaines périodes » : à confirmer pour juillet.", true],
+        ["Cuisine d'été", "Cuisine extérieure + barbecue + repas en plein air.", false],
+        ["Vue sur la vallée", "Vue sur la vallée et la montagne.", false],
+        ["Wi-Fi", "Wi-Fi + espace de travail.", false],
+        ["Jardin clos", "Terrain avec jardin clos, hamac.", false]
+      ],
+      acts: [
+        ["Arbo", "≈ 10 min", "Bord du Minho, lamproie et vin (temps estimé)."],
+        ["Melgaço (Portugal)", "≈ 20 min", "De l'autre côté du fleuve : rafting, canyoning (temps estimé)."],
+        ["Ribadavia", "≈ 30 min", "Quartier juif médiéval, vins du Ribeiro (temps estimé)."],
+        ["Plages de Vigo", "≈ 1 h", "Samil, îles Cíes en bateau (temps estimé)."],
+        ["Fafe", "≈ 1 h 30", "Temps estimé."]
+      ],
+      rules: ["15 voyageurs max", "Animaux acceptés", "Non fumeur", "Pas de fête ni de soirée", "Calme à respecter", "Enregistrement VUT-PO-012240"],
+      pros: ["Le moins cher pour 2 semaines : 4 704 €", "Billard + 2 cuisines + cuisine d'été", "7 chambres"],
+      cons: ["Seulement 4 avis", "Piscine « disponible à certaines périodes » : à confirmer", "Pas de clim (ventilateurs) · pas de fête"],
+      url: "https://www.airbnb.fr/rooms/1118562405655412581?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "42.1313,-8.2699"
+    },
+    {
+      id: "eira", pick: "Nouveau · billard", name: "Eira Grande", place: "Pedre, Cotobade (Pontevedra)", country: "Espagne", tone: "#5b2f6b",
+      photos: [AB("miso/Hosting-27625320/original/f36ccff9-0455-4f0f-ac3f-1d3d0fac3b63.jpeg"), AB("miso/Hosting-27625320/original/24d8459f-e81b-4609-b8e9-850dfbfe5d42.jpeg"), AB("miso/Hosting-27625320/original/fc608531-99c4-4650-af9f-98b091edd41e.jpeg"), AB("miso/Hosting-27625320/original/cba6146d-c14e-497b-a1b4-1b9a6191e8f3.jpeg"), AB("miso/Hosting-27625320/original/a5bb3e6b-0a56-4ad9-ab05-d80ca4cf1ec6.jpeg"), AB("miso/Hosting-27625320/original/28037b17-49df-4b97-a358-a600cbd01a3c.jpeg"), AB("miso/Hosting-27625320/original/518bf88b-f3ca-4c7d-b314-0b74ab10e80c.jpeg"), AB("miso/Hosting-27625320/original/fa96a1c3-8c6e-4c21-bc1e-9e9e9fad9b50.jpeg")],
+      total: 3612, ppnLabel: "≈ 40 €",
+      price: { basis: "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, du samedi 17 au samedi 24 juillet 2027 (7 nuits), relevé le 6 décembre 2026. Total : 3 612 €. L'arrivée le vendredi 16 est refusée (« Veuillez indiquer une autre date d'arrivée ») : arrivée le samedi.", fees: AB_FEES, minStay: "Annulation gratuite affichée jusqu'au 17 juin 2027." },
+      trust: ["ok", "Prix vérifié Airbnb · 4,93 ★ (15 avis)", "Prix et disponibilité vérifiés sur Airbnb le 6 décembre 2026 avec 13 voyageurs, du samedi 17 au 24 et du 17 au 31 juillet (arrivée le samedi seulement)."],
+      cap: "16", capNote: "Annonce : 16 personnes maximum. 13 voyageurs acceptés par le formulaire.",
+      bedrooms: 6,
+      rooms: ["Chambre 1 : 1 lit double", "Chambre 2 : 1 lit double + 1 canapé convertible", "Chambre 3 : 1 lit double", "Chambre 4 : 1 lit double", "Chambre 5 : 1 lit double", "Chambre 6 : 1 lit double", "Chaque chambre a sa salle de bain (description)"],
+      beds: { double: 6, single: 0, bunk: 0, sofa: 1, total: 7 },
+      baths: "6,5", bathsNote: "6 salles de bain (une par chambre) + 1 WC.",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine équipée (lave-vaisselle, four, congélateur) + 2 salles à manger, dont une avec barbecue couvert.",
+      living: "Salon avec cheminée, 2 salles à manger, salle de jeux pour adultes",
+      equip: [
+        ["Billard + baby-foot", "Salle de jeux pour adultes : billard, baby-foot, jeux d'arcade.", true],
+        ["Piscine privée", "Piscine privée avec vue sur la vallée du Lérez.", true],
+        ["Climatisation", "Climatisation (split) + chauffage + cheminée.", true],
+        ["Barbecue couvert", "Barbecue couvert à côté d'une des salles à manger.", false],
+        ["Enceinte Bluetooth", "Système audio Bluetooth + TV.", false],
+        ["Wi-Fi", "Wi-Fi + Ethernet + espace de travail.", false],
+        ["Lave-linge + sèche-linge", "Les deux sont listés.", false]
+      ],
+      acts: [
+        ["Pontevedra", "≈ 18 min", "Selon l'annonce : vieille ville piétonne."],
+        ["Plages des Rías Baixas", "≈ 45 min", "Sanxenxo, A Lanzada (temps estimé)."],
+        ["Saint-Jacques-de-Compostelle", "≈ 45 min", "Temps estimé."],
+        ["Randonnées", "sur place", "Plusieurs sentiers partent de la maison (description)."],
+        ["Fafe", "≈ 2 h", "Temps estimé."]
+      ],
+      rules: ["16 voyageurs et plus", "Animaux acceptés", "Non fumeur", "Calme à respecter", "Arrivée le samedi", "Enregistrement TR-PO-000350"],
+      pros: ["Billard + baby-foot + arcade + clim", "Une salle de bain par chambre", "Annulation gratuite avant le 17 juin"],
+      cons: ["Arrivée le samedi : 17 → 24 ou 17 → 31", "Couchages justes : 6 lits doubles + 1 canapé-lit", "La plus chère des nouvelles"],
+      url: "https://www.airbnb.fr/rooms/27625320?adults=13&check_in=2027-07-17&check_out=2027-07-24", maps: "42.53,-8.4366"
     }
   ];
+  /* Maisons retirées du top le 6 déc. 2026 (notes du groupe au moment du retrait) */
+  const GONE = {
+    manteiga: { g: "rip", why: "Malheureusement, la maison n'était pas disponible sur nos dates. Contactée directement : elle n'est pas libre du tout en juillet 2027. C'était la moins chère de toutes (≈ 3 640 € les 2 semaines) et l'une des mieux notées.", note: "4,3/5 · 4 votes" },
+    digna: { g: "nope", why: "Magnifique, mais trop chère : l'annonce d'origine affiche un peu plus de 8 000 € pour 2 semaines.", note: "2,5/5 · 4 votes" },
+    roja: { g: "nope", why: "Dernière du classement : que des 2 et des 3.", note: "2,5/5 · 4 votes" },
+    gondar: { g: "nope", why: "Belles prestations (piscine, salle de jeux), mais logement pas assez grand pour 13 et peu motivant : 3/5 pour tout le monde.", note: "3/5 · 4 votes" }
+  };
+  const HOUSES = ALL_HOUSES.filter(h => !GONE[h.id]);
+  const REMOVED = ALL_HOUSES.filter(h => GONE[h.id]);
 
   const $ = s => document.querySelector(s);
   const eur = n => n == null ? "?" : Math.round(n).toLocaleString("fr-FR") + " €";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const v = x => (x === null || x === undefined || x === "") ? NA : esc(x);
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2 6.2 20.4l1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
-  HOUSES.forEach(h => { h.two = TWO[h.id] || { total: null, note: "Prix 2 semaines non relevé." }; h.dates1 = h.id === "mourinho" ? "17–24 juil." : "16–23 juil."; });
+  ALL_HOUSES.forEach(h => { h.two = TWO[h.id] || { total: null, note: "Prix 2 semaines non relevé." }; h.dates1 = h.id === "mourinho" || h.id === "eira" ? "17–24 juil." : "16–23 juil."; });
   const houseTotal = (h, w) => w === 2 ? h.two.total : h.total;
   const has2 = h => h.two.total != null;
   const pp = (h, w = 1) => houseTotal(h, w) == null ? null : houseTotal(h, w) / PEOPLE;
@@ -831,6 +997,21 @@
     $("#dBody").innerHTML = body;
     $("#detail").hidden = false;
   }
+  function goneCard(h) {
+    const x = GONE[h.id];
+    return `<div class="gone">${h.photos[0] ? `<img src="${h.photos[0]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="noimg"></i>`}
+      <div><b>${x.g === "rip" ? '<span class="rip">RIP</span>' : ""}${esc(h.name)}</b><small>${esc(h.place)} · ${h.country}</small>
+      <p>${esc(x.why)}</p><span class="gn">Note du groupe : ${esc(x.note)}</span><a href="${h.url}" target="_blank" rel="noopener">Annonce</a></div></div>`;
+  }
+  function showGone() {
+    const rip = REMOVED.filter(h => GONE[h.id].g === "rip"), nope = REMOVED.filter(h => GONE[h.id].g !== "rip");
+    $("#dTitle").textContent = "Maisons retirées";
+    $("#dBody").innerHTML = `<p class="muted">Sorties du top le 6 décembre 2026 et remplacées par 4 nouvelles maisons, toutes avec billard. Notes du groupe au moment du retrait.</p>
+      <h3>Pas disponible</h3>${rip.map(goneCard).join("")}
+      <h3>Ne nous ont pas plu</h3>${nope.map(goneCard).join("")}`;
+    $("#detail").hidden = false;
+  }
+  $("#openGone").onclick = showGone;
   $("#deck").addEventListener("click", e => {
     const g = e.target.closest("[data-g]");
     if (g) { openGallery(+g.dataset.g, +(g.dataset.p || 0)); return; }
@@ -869,6 +1050,7 @@
     if (!$("#detail").hidden || !$("#nameModal").hidden) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); goTo(current + (e.key === "ArrowRight" ? 1 : -1)); }
     else if (/^[1-5]$/.test(e.key)) { const b = document.querySelector(`#stars [data-n="${e.key}"]`); if (b) b.click(); }
+    else if (e.key === "0" || e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); clearNote(); }
   });
 
   /* ---------- Navigation et vote ---------- */
@@ -900,8 +1082,18 @@
     if (me.scores[id] && left === -1) toast("Tout est noté : regarde les résultats !");
     else if (me.scores[id] && current < HOUSES.length - 1) setTimeout(() => deck.scrollTo({ left: (current + 1) * deck.clientWidth, behavior: "smooth" }), 350);
   });
+  function clearNote() {
+    const h = HOUSES[current];
+    if (!me.scores[h.id]) return;
+    delete me.scores[h.id]; me.t = Date.now();
+    save(); publishMe(); renderVote(); renderResults();
+    toast("Note retirée : " + h.name);
+  }
+  $("#clearNote").onclick = clearNote;
   function renderVote() {
     const s = me.scores[HOUSES[current].id] || 0;
+    $("#clearNote").hidden = !s; $("#noteLbl").hidden = !!s;
+    $("#clearNote").setAttribute("aria-label", "Retirer ma note pour " + HOUSES[current].name);
     document.querySelectorAll("#stars button").forEach(b => b.classList.toggle("on", +b.dataset.n <= s));
     document.querySelectorAll("#dots button").forEach((b, i) => { b.classList.toggle("on", i === current); b.classList.toggle("voted", !!me.scores[HOUSES[i].id]); });
     renderSide();
@@ -944,7 +1136,7 @@
   function layout() {
     const desk = mq.matches;
     document.body.classList.toggle("desk", desk);
-    $("#hint").textContent = desk ? "clique (ou flèches ← →, touches 1 à 5 pour noter)" : "touche";
+    $("#hint").textContent = desk ? "clique (flèches ← →, 1 à 5 pour noter, 0 pour retirer)" : "touche";
     $("#results").hidden = !desk;
     deck.scrollLeft = current * deck.clientWidth;
     renderResults();
