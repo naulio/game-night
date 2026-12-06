@@ -1100,9 +1100,10 @@
   }
 
   /* ---------- Résultats ---------- */
-  function allVoters() { const list = new Map(voters); if (me.name) list.set(me.id, me); return Array.from(list.values()).filter(x => x && x.name); }
+  /* Votant = au moins une note sur une maison du top (un compte sans note n'apparaît pas) */
+  function allVoters() { const list = new Map(voters); if (me.name) list.set(me.id, me); return Array.from(list.values()).filter(x => x && x.name && x.scores && HOUSES.some(h => x.scores[h.id])); }
   function renderResults() {
-    $("#openResults").textContent = `Résultats (${allVoters().length})`;
+    $("#openResults").textContent = `Résultats (${allVoters().length}/${PEOPLE})`;
     if ($("#results").hidden) return;
     const vs = allVoters();
     const rows = HOUSES.map(h => {
@@ -1111,9 +1112,9 @@
       return { h, notes, avg, fives: notes.filter(x => x.n === 5).length };
     }).sort((a, b) => b.avg - a.avg || b.notes.length - a.notes.length || b.fives - a.fives);
     const done = vs.filter(x => HOUSES.every(h => x.scores && x.scores[h.id])).length;
-    $("#resSub").textContent = `${vs.length} votant${vs.length > 1 ? "s" : ""} · ${done} ${done > 1 ? "ont" : "a"} tout noté`;
-    const n = Object.keys(me.scores).length;
-    const mine = me.name ? `<div class="mine"><span>Tu votes en tant que <b>${esc(me.name)}</b> · ${n} note${n > 1 ? "s" : ""}</span><button type="button" data-rename>Changer de nom</button><button type="button" class="del" data-delvote>Supprimer mon vote</button></div>` : "";
+    $("#resSub").textContent = `${vs.length} votant${vs.length > 1 ? "s" : ""} sur ${PEOPLE} · ${done} ${done > 1 ? "ont" : "a"} tout noté`;
+    const n = HOUSES.filter(h => me.scores[h.id]).length;
+    const mine = me.name ? `<div class="mine"><span>Tu votes en tant que <b>${esc(me.name)}</b> · ${n} note${n > 1 ? "s" : ""}</span><button type="button" data-rename>Changer de nom</button>${n ? '<button type="button" class="del" data-delvote>Supprimer mon vote</button>' : ""}</div>` : "";
     $("#resList").innerHTML = mine + rows.map((r, i) => `<div class="rank ${i === 0 && r.avg > 0 ? "first" : ""}">
         <div class="rank-top"><span class="pos">${i + 1}</span><div><b>${esc(r.h.name)}</b><small>${r.h.country} · 1 sem. ≈ ${eur(trip(r.h, 1))}${has2(r.h) ? " · 2 sem. ≈ " + eur(trip(r.h, 2)) : ""} / pers.</small></div>
           <span class="avg">${r.notes.length ? r.avg.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) : "–"}<small>/5</small></span></div>
@@ -1125,8 +1126,8 @@
     if (e.target.closest("[data-rename]")) { askName(); return; }
     if (!e.target.closest("[data-delvote]")) return;
     const n = Object.keys(me.scores).length;
-    if (!confirm(`Supprimer ton vote (${me.name}, ${n} note${n > 1 ? "s" : ""}) ? Les autres ne le verront plus. Tu pourras revoter ensuite.`)) return;
-    me.name = ""; me.scores = {}; me.t = Date.now();
+    if (!confirm(`Supprimer ton vote (${me.name}, ${n} note${n > 1 ? "s" : ""}) ? Tu disparais des votants jusqu'à ta prochaine note.`)) return;
+    me.scores = {}; me.t = Date.now();
     save(); publishMe(); renderVote(); renderResults();
     toast("Vote supprimé");
   });
@@ -1208,7 +1209,8 @@
         clearInterval(this.ping);
         this.ping = setInterval(() => { if (Date.now() - this.lastRx > 45000) { try { this.ws.close(); } catch (e) { /* */ } return; } this.send(new Uint8Array([0xC0, 0])); }, 15000);
         setLive(true);
-        setTimeout(publishMe, 400);
+        /* On attend la version du serveur (plus récente si le vote a été modifié ailleurs) avant de republier */
+        setTimeout(publishMe, 2500);
         /* Si un vote connu ici n'est plus sur le serveur, on le republie tel quel (même date) */
         setTimeout(() => { for (const [id, rec] of voters) if (!seen.has(id) && rec && rec.name) live.publish("v/" + id, { name: rec.name, scores: rec.scores, t: rec.t }); }, 6000);
       } else if (type === 3) {
