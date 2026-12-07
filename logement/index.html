@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vote logement · Fafe Trip</title>
-<meta name="description" content="On choisit la maison du voyage ensemble : top 10 des maisons, une note chacun, résultat en direct.">
+<meta name="description" content="On choisit la maison du voyage ensemble : les maisons en lice, une note chacun, résultat en direct.">
 <meta name="theme-color" content="#f5f5f7">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -260,7 +260,7 @@
 </head>
 <body>
   <header>
-    <h1>Top 10 des maisons<small>13 voyageurs · 2 semaines (16–30 ou 17–31 juil.) · <span id="hint">touche</span> pour les détails</small></h1>
+    <h1>Top <span id="nh">11</span> des maisons<small>13 voyageurs · 2 semaines (16–30 ou 17–31 juil.) · <span id="hint">touche</span> pour les détails</small></h1>
     <div class="hb"><span class="live" id="live"><i></i><span>Connexion…</span></span><button class="gonebtn" id="openGone">Retirées</button></div>
   </header>
   <nav class="dots" id="dots" aria-label="Maisons"></nav>
@@ -326,6 +326,10 @@
     boavista: { total: 4895, dates: "17–31 juil.", note: "Prix Airbnb, formulaire rempli le 7 déc. 2026 : 13 voyageurs, du samedi 17 au samedi 31 juillet 2027 (14 nuits) : 4 895 €. Arrivée le vendredi 16 refusée par le calendrier. Annulation gratuite avant le 17 juin 2027." },
     raiz: { total: 6392, dates: "17–31 juil.", note: "Prix Vrbo en euros, formulaire rempli le 7 déc. 2026 : 13 voyageurs, du samedi 17 au samedi 31 juillet 2027 (14 nuits) : 6 392 € taxes et frais compris (7 064 € sans la remise « séjour à la semaine » de 672 €). Réservation sur demande." },
     portaria: { total: 5280, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli le 7 déc. 2026 : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 5 280 € (5 318 € pour le 17 → 31). Annulation gratuite avant le 16 juin 2027." },
+    lapagato: { total: 8426, dates: "16–30 juil.", note: "Prix Booking, formulaire rempli le 7 déc. 2026 : 13 adultes, 16 → 30 juillet 2027 (14 nuits) : 8 426 €, taxes et frais compris, annulation gratuite avant le 17 mai 2027. C'est au-dessus de notre budget : prix à négocier avec le propriétaire avant de réserver. Booking propose aussi 6 269 € non remboursable, mais seulement pour 10 personnes." },
+    ferreiro: { total: 6580, dates: "16–30 juil.", note: "Prix EscapadaRural, formulaire rempli le 7 déc. 2026 : 13 personnes, 16 → 30 juillet 2027 (14 nuits) : 6 580 €. Acompte de 50 %, annulation gratuite avant le 1er juillet 2027, pas de caution. Le propriétaire confirme la réservation (calendrier mis à jour il y a plus de 2 semaines)." },
+    pastora: { total: 5500, dates: "16–30 juil.", note: "Prix EscapadaRural, formulaire rempli le 7 déc. 2026 : 13 personnes, 16 → 30 juillet 2027 (14 nuits) : 5 500,04 €. Séjour de 14 nuits minimum. Acompte de 20 %, annulation gratuite avant le 16 juin 2027, pas de caution. Le propriétaire confirme la réservation." },
+    desassossego: { total: 5948, dates: "16–30 juil.", note: "Prix Airbnb, formulaire rempli le 7 déc. 2026 : 13 voyageurs, 16 → 30 juillet 2027 (14 nuits) : 5 948 €. Sur Vrbo : 6 720 €. Annulation gratuite avant le 16 juin 2027." },
     rosa: { total: 6615, dates: "11–25 juil.", note: "Le 16 → 30 juillet est refusé par Airbnb. Prix pour le 11 → 25 juillet 2027 (14 nuits, 13 voyageurs) : 6 615 € (prix barré : 6 860 €)." }
   };
   const COMPARE = "Comparaison faite le 4 déc. 2026 avec les mêmes dates et 13 adultes : Booking est parfois moins cher qu'Airbnb pour la même maison (Casa dos Músicos 3 670 € contre 4 697 € ; Casa Vilar 3 755 € contre 4 050 € ; Casa do Americano 2 761 € contre 2 863 €), parfois plus cher (chalet de Vilagarcía 4 027 € contre 3 929 €). Avant de réserver, vérifier les deux sites.";
@@ -933,6 +937,142 @@
       pros: ["2 semaines : 5 280 € (arrivée le vendredi 16)", "Clim + piscine + 2 cuisines", "Annulation gratuite avant le 16 juin"],
       cons: ["Pas de billard", "Détail des lits à demander (7 lits)", "Loin de Fafe et de la mer (≈ 1 h 30 et plus)"],
       url: "https://www.airbnb.fr/rooms/3181422?adults=13&check_in=2027-07-16&check_out=2027-07-30", maps: "40.99514,-7.74879"
+    },
+    {
+      id: "lapagato", pick: "Nouveau · prix à négocier", name: "Quinta da Lapa do Gato", place: "Mesquitela, Mangualde (Viseu)", country: "Portugal", tone: "#7a3b1f",
+      photos: ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/822412281.jpg?k=e5ecc352db858938acc85fea26e7fde135cc319cb0c28dd99cab29155c6e0812&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/822411595.jpg?k=a58610b65c5f61d8238df542d0e6d029b91dab4fb46871de67e9d1b4384afc4e&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/822412105.jpg?k=6b45b96d3f9b11c1f4ea9942db5471a9e36e39f3b6e8864d30e26c1c3615641b&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/822411676.jpg?k=01b3ab4e1dafd8f0e39c2c54a4249f56c5fad96cf48ff4e7a786582cbff575b1&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/822411655.jpg?k=6a9a897f4d76e3c4653254f1b87dd3da08ea25686e4161cd36d0f0d69a8fe382&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/822411742.jpg?k=b2e0140f0199889d90fa34ddd5090119c931d28068064440f4694856281d2969&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/822411617.jpg?k=a86a2e84f40d5ee76391dcc83a928920f77268041024e7940a15d7df029cfcea&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/822411256.jpg?k=2198c9d54f777015fc783ff82b722bb26e4c10234bf0e06d494d9a6a69922c1e&o="],
+      total: 4213, ppnLabel: "≈ 46 €",
+      price: { basis: "Prix total affiché par Booking après avoir rempli le formulaire : 13 adultes, du 16 au 23 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 4 213 €, taxes et frais compris. Pour 2 semaines : 8 426 €, au-dessus de notre budget : prix à négocier.", fees: "Taxes et frais compris dans le prix Booking. Pas de lit d'appoint.", minStay: "Annulation gratuite avant le 17 mai 2027, rien à payer avant le 15 mai 2027." },
+      trust: ["mid", "Prix à négocier · Booking 8 426 €", "Annonce Booking vérifiée le 7 décembre 2026 avec 13 adultes. La maison coche tout (clim, billard, ping-pong, 9 chambres, 6 salles de bain), mais le prix affiché pour 2 semaines (8 426 €) dépasse notre budget : il faudra négocier avec le propriétaire. Annonce récente : 1 seul avis (10/10)."],
+      cap: "13", capNote: "Booking : 13 personnes maximum. Maison entière de 300 m².",
+      bedrooms: 9,
+      rooms: ["7 chambres avec 2 lits simples", "1 chambre avec 1 lit double", "1 chambre avec 3 lits simples", "Presque une chambre par personne ou par binôme"],
+      beds: { double: 1, single: 17, bunk: 0, sofa: 0, total: 18 },
+      baths: "6", bathsNote: "6 salles de bain avec douche, baignoire et bidet (Booking).",
+      size: "300 m²",
+      kitchens: "1", kitchenNote: "Cuisine entièrement équipée : réfrigérateur, lave-vaisselle, machine à café, lave-linge.",
+      living: "Coin salon, balcon, terrasse, patio",
+      equip: [
+        ["Billard", "Billard listé par Booking.", true],
+        ["Ping-pong", "Table de ping-pong listée.", true],
+        ["Climatisation", "Climatisation listée dans la maison.", true],
+        ["Piscine privée", "Piscine extérieure privée, ouverte en saison, vue sur la montagne.", true],
+        ["Barbecue", "Barbecue, jardin, terrasse.", false],
+        ["Wi-Fi", "Wi-Fi gratuit, TV écran plat.", false],
+        ["Parking", "Parking privé gratuit.", false]
+      ],
+      acts: [
+        ["Plage de rivière Mangualde Live Beach", "3,9 km", "Selon Booking."],
+        ["Viseu (cathédrale, vieille ville)", "20 km", "Selon Booking."],
+        ["Serra da Estrela", "≈ 1 h", "Temps estimé."],
+        ["Fafe", "≈ 1 h 45", "Temps estimé."],
+        ["Plage (Costa Nova, Aveiro)", "≈ 1 h 30", "Temps estimé."]
+      ],
+      rules: ["13 personnes maximum", "Arrivée de 17 h à 19 h, départ avant 11 h", "Pas de lit d'appoint", "Annonce Booking"],
+      pros: ["Clim + billard + ping-pong + piscine", "9 chambres, 6 salles de bain : personne à 3", "300 m², plage de rivière à 4 km"],
+      cons: ["Prix à négocier : 8 426 € affichés pour 2 semaines", "1 seul avis", "Loin de la mer et de Fafe (≈ 1 h 45)"],
+      url: "https://www.booking.com/hotel/pt/quinta-de-mesquitela.fr.html?checkin=2027-07-16&checkout=2027-07-30&group_adults=13&no_rooms=1&group_children=0", maps: "40.58521,-7.74502"
+    },
+    {
+      id: "ferreiro", pick: "Nouveau · clim", name: "Casa do Ferreiro", place: "Vilariño, Cambados (Pontevedra)", country: "Espagne", tone: "#1f5b6b",
+      photos: ["https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e8d5eff15.webp", "https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e81976c91.webp", "https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e81ed7b3e.webp", "https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e8249a784.webp", "https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e82b4cc95.webp"],
+      total: 3290, ppnLabel: "≈ 36 €",
+      price: { basis: "Prix affiché par EscapadaRural après avoir rempli le formulaire : 13 personnes, du 16 au 23 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 3 290 €. Pour 2 semaines : 6 580 €.", fees: "Acompte de 50 %. Pas de caution. Taxe de séjour : non indiquée.", minStay: "Annulation gratuite avant le 1er juillet 2027. Le propriétaire confirme la réservation." },
+      trust: ["ok", "Prix vérifié EscapadaRural", "Prix vérifié le 7 décembre 2026 sur EscapadaRural (grand site espagnol de gîtes ruraux) avec 13 personnes. Maison louée entière et en exclusivité. Le calendrier a été mis à jour il y a plus de 2 semaines : le propriétaire doit confirmer les dates."],
+      cap: "15", capNote: "6 chambres doubles + 3 lits d'appoint : 15 places.",
+      bedrooms: 6,
+      rooms: ["6 chambres doubles", "Chaque chambre : salle de bain complète, clim, Smart TV", "3 lits d'appoint en plus (pour la 13e personne)"],
+      beds: { double: 6, single: "3 lits d'appoint", bunk: 0, sofa: 0, total: 9 },
+      baths: "6 + 1", bathsNote: "Une salle de bain complète par chambre + une salle de bain dehors avec douche, près de la piscine.",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine équipée pour les groupes : lave-vaisselle, four, micro-ondes, deux cafetières. Lave-linge, sèche-linge.",
+      living: "Grand salon avec cheminée, salle à manger pour 15 à 20",
+      equip: [
+        ["Climatisation", "Clim dans chaque chambre.", true],
+        ["Piscine privée", "Piscine entièrement clôturée.", true],
+        ["Une salle de bain par chambre", "6 chambres, 6 salles de bain + 1 dehors.", true],
+        ["Barbecue", "Barbecue, salle à manger extérieure couverte, jardin.", false],
+        ["Wi-Fi", "Wi-Fi gratuit dans toute la maison.", false],
+        ["Supermarché", "Mercadona à 500 m.", false]
+      ],
+      acts: [
+        ["Cambados (vin Albariño, marché au poisson)", "2 km", "Selon l'annonce."],
+        ["Plages de l'Illa de Arousa", "≈ 15 min", "Selon l'annonce."],
+        ["Plage de A Lanzada, Sanxenxo, Combarro", "≈ 20 min", "Selon l'annonce."],
+        ["Saint-Jacques-de-Compostelle", "≈ 50 min", "Temps estimé."],
+        ["Fafe", "≈ 2 h 10", "Temps estimé."]
+      ],
+      rules: ["15 personnes maximum", "Arrivée à partir de 18 h, départ avant 11 h", "Acompte de 50 %", "Annonce EscapadaRural"],
+      pros: ["Clim dans les 6 chambres doubles, chacune avec sa salle de bain", "Plages à 15–20 min, Cambados à 2 km", "2 semaines : 6 580 €"],
+      cons: ["Pas de jeux (billard, ping-pong)", "≈ 2 h 10 de Fafe", "Dates à faire confirmer par le propriétaire"],
+      url: "https://www.escapadarural.com/casa-rural/pontevedra/casa-do-ferreiro/precios?dateIn=16-07-2027&dateOut=30-07-2027&capacity=13", maps: "42.51598,-8.79357"
+    },
+    {
+      id: "pastora", pick: "Nouveau · énorme", name: "Casa da Pastora", place: "A Estrada (Pontevedra)", country: "Espagne", tone: "#5b6b1f",
+      photos: ["https://webp.er2.co/es/pontevedra/0000000005034/750/5b48abe9d55c4.webp", "https://webp.er2.co/es/pontevedra/0000000005034/750/5b48abef1da30.webp", "https://webp.er2.co/es/pontevedra/0000000005034/750/5b48ac01dcffd.webp", "https://webp.er2.co/es/pontevedra/0000000005034/750/5b48abf9f1a3c.webp", "https://webp.er2.co/es/pontevedra/0000000005034/750/5b48ad08b1bbd.webp"],
+      total: 2750, ppnLabel: "≈ 30 €",
+      price: { basis: "Cette maison se loue au minimum 14 nuits : pas de prix pour 1 semaine. Prix affiché par EscapadaRural après avoir rempli le formulaire : 13 personnes, du 16 au 30 juillet 2027 (14 nuits), relevé le 7 décembre 2026 : 5 500,04 €. Le prix 1 semaine indiqué ici est la moitié, pour comparer.", fees: "Acompte de 20 %. Pas de caution. Taxe de séjour : non indiquée.", minStay: "14 nuits minimum. Annulation gratuite avant le 16 juin 2027." },
+      trust: ["ok", "Prix vérifié EscapadaRural", "Prix vérifié le 7 décembre 2026 sur EscapadaRural avec 13 personnes, maison entière. Le propriétaire confirme la réservation (calendrier mis à jour il y a plus de 2 semaines)."],
+      cap: "22", capNote: "EscapadaRural : 22 personnes, maison entière.",
+      bedrooms: 8,
+      rooms: ["8 chambres doubles, chacune avec sa salle de bain", "Chaque chambre est différente et porte le nom d'un ancien métier galicien", "Détail des lits : à demander"],
+      beds: { double: "non indiqué", single: "non indiqué", bunk: "non indiqué", sofa: "non indiqué", total: "non indiqué" },
+      baths: "12", bathsNote: "12 salles de bain selon EscapadaRural, dont une par chambre et une accessible sur la terrasse.",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine avec lave-vaisselle, micro-ondes, lave-linge.",
+      living: "Salon avec cheminée, salle à manger, chaîne hi-fi, jeux de société",
+      equip: [
+        ["Piscine chauffée", "Piscine couverte et chauffée, qui s'ouvre entièrement sur le jardin.", true],
+        ["Une salle de bain par chambre", "8 chambres doubles, chacune avec sa salle de bain.", true],
+        ["Pas de clim", "La clim n'est pas listée : chauffage et cheminée seulement.", false],
+        ["Barbecue + terrasse", "Barbecue, jardin, terrasse dans l'ancienne grange, douches solaires.", false],
+        ["Wi-Fi", "Accès internet listé.", false],
+        ["Jeux de société", "Collection de jeux listée.", false]
+      ],
+      acts: [
+        ["A Estrada", "≈ 10 min", "Temps estimé."],
+        ["Saint-Jacques-de-Compostelle", "≈ 35 min", "Temps estimé."],
+        ["Kayak sur l'Ulla", "à proximité", "Activité listée par l'annonce."],
+        ["Plages de la ría d'Arousa", "≈ 45 min", "Temps estimé."],
+        ["Fafe", "≈ 2 h", "Temps estimé."]
+      ],
+      rules: ["22 personnes maximum", "14 nuits minimum", "Arrivée à partir de 16 h, départ avant 12 h", "Acompte de 20 %"],
+      pros: ["Énorme : 8 chambres doubles, 12 salles de bain", "Maison de 1880 restaurée, piscine couverte et chauffée", "2 semaines : 5 500 €"],
+      cons: ["Pas de clim", "Pas de billard", "≈ 2 h de Fafe, plage à ≈ 45 min"],
+      url: "https://www.escapadarural.com/casa-rural/pontevedra/a-casa-da-pastora/precios?dateIn=16-07-2027&dateOut=30-07-2027&capacity=13", maps: "42.65787,-8.45495"
+    },
+    {
+      id: "desassossego", pick: "Nouveau · clim", name: "Casa do Desassossego", place: "Riba de Mouro, Monção (Viana do Castelo)", country: "Portugal", tone: "#3b2f6b",
+      photos: [AB("prohost-api/Hosting-1538269543668136903/original/6afafe8e-32c3-4bdf-8ce3-435f32a53b92.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/ec6bbb0d-7182-4fac-b4fd-4cb18403b3cb.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/b041a968-e963-4435-b5d4-73f9c198ee2c.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/1144eb09-9585-4202-9605-f448c974b79a.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/f4daf92a-3383-48a6-ab44-4ee0c262f9a9.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/006c14a0-e933-41d3-8db3-15ce8255788e.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/d9580b6e-82f0-42b2-9899-a4ade9ac73a5.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/80f68711-a5fd-417c-bdf9-07ead3299d73.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/52173720-c9a5-43aa-9f2a-87e8484843e0.jpeg")],
+      total: 3304, ppnLabel: "≈ 36 €",
+      price: { basis: "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, du 16 au 23 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 3 304 €. Frais de service Airbnb compris. Pour 2 semaines : 5 948 € (6 720 € sur Vrbo).", fees: AB_FEES, minStay: "Annulation gratuite avant le 16 juin 2027." },
+      trust: ["ok", "Prix vérifié Airbnb · 9,0/10 Vrbo (8 avis)", "Prix et disponibilité vérifiés sur Airbnb le 7 décembre 2026 avec 13 voyageurs, pour 2 semaines (16 → 30 juillet) et 1 semaine (16 → 23). Aussi sur Vrbo (9,0/10, 8 avis). Peu d'avis sur Airbnb (4,33 ★, 3 avis)."],
+      cap: "13", capNote: "Airbnb : 13 voyageurs maximum.",
+      bedrooms: 6,
+      rooms: ["6 suites, chacune avec sa salle de bain", "5 suites avec 1 lit double, 1 suite avec 1 lit simple", "2 lits supplémentaires possibles dans 2 suites", "2 canapés dans le salon"],
+      beds: { double: 5, single: 1, bunk: 0, sofa: 2, total: 8 },
+      baths: "6 + 1 WC", bathsNote: "Une salle de bain privée avec douche par suite (description) + 1 WC (Vrbo).",
+      size: null,
+      kitchens: "1", kitchenNote: "Cuisine entièrement équipée : four, plaques, lave-vaisselle, congélateur, cafetière.",
+      living: "Salon avec cheminée, espace repas, balcon",
+      equip: [
+        ["Climatisation", "Climatisation listée par Airbnb.", true],
+        ["Piscine privée", "Piscine extérieure privée (saisonnière), vue sur la montagne.", true],
+        ["Sauna", "Sauna listé.", true],
+        ["Une salle de bain par chambre", "6 suites, chacune avec sa salle de bain.", true],
+        ["Barbecue", "Barbecue, jardin, terrasse pour bronzer.", false],
+        ["Wi-Fi", "Wi-Fi + Ethernet, espace de travail.", false]
+      ],
+      acts: [
+        ["Monção (vin Alvarinho)", "≈ 25 min", "Temps estimé."],
+        ["Serra da Peneda (parc du Gerês)", "sur place", "Village de montagne, randonnées (selon l'annonce)."],
+        ["Fafe", "≈ 1 h 15", "Temps estimé."],
+        ["Plage (Caminha, Moledo)", "≈ 1 h", "Temps estimé."]
+      ],
+      rules: ["13 voyageurs maximum", "Animaux acceptés", "Non fumeur", "Horaires de calme"],
+      pros: ["Une salle de bain par suite + clim + sauna", "Maison de maître en pierre, au calme", "2 semaines : 5 948 €"],
+      cons: ["Peu d'avis sur Airbnb (3)", "Pas de billard", "13e couchage : lit d'appoint ou canapé"],
+      url: "https://www.airbnb.fr/rooms/1538269543668136903?adults=13&check_in=2027-07-16&check_out=2027-07-30", maps: "42.03320,-8.33250"
     }
   ];
   /* Maisons retirées du top le 6 déc. 2026 (notes du groupe au moment du retrait) */
@@ -944,6 +1084,9 @@
     /* Retirées le 7 déc. 2026 : la note du groupe est calculée en direct à partir des votes */
     outeiro: { g: "dq", why: "Elle avait tout : piscine, tennis, billard, baby-foot, clim, une salle de bain par chambre. Elle aurait eu 5 étoiles. Mais l'hôte habite sur le domaine, dans une 3e maison : pas assez d'intimité pour nous." },
     monteirinho: { g: "dq", why: "Pas de climatisation (ventilateurs seulement). En plein mois de juillet, impossible." },
+    cruces: { g: "nope", why: "En bas du classement (3,3/5) et pas de clim : remplacée le 7 déc. 2026." },
+    raiz: { g: "nope", why: "Avant-dernière du classement, et seulement 3 salles de bain pour 13 : remplacée le 7 déc. 2026." },
+    portaria: { g: "nope", why: "Dernière du classement : remplacée le 7 déc. 2026." },
     eira: { g: "dq", why: "Trop chère : 7 777 € la maison pour 2 semaines, soit ≈ 1 073 € par personne voyage complet, alors que Mourinho, Paxariñas ou Casa António coûtent moins cher." }
   };
   const HOUSES = ALL_HOUSES.filter(h => !GONE[h.id]);
@@ -1127,7 +1270,7 @@
   function showGone() {
     const by = g => REMOVED.filter(h => GONE[h.id].g === g);
     $("#dTitle").textContent = "Maisons retirées";
-    $("#dBody").innerHTML = `<p class="muted">Le 6 décembre 2026, 4 maisons sont sorties du top. Le 7 décembre, 3 des nouvelles ont été disqualifiées et remplacées par Casa da Boavista, Quinta da Raíz et Maison da Portaria (clim et piscine obligatoires).</p>
+    $("#dBody").innerHTML = `<p class="muted">Le 6 décembre 2026, 4 maisons sont sorties du top. Le 7 décembre, 3 des nouvelles ont été disqualifiées et remplacées par Casa da Boavista, Quinta da Raíz et Maison da Portaria (clim et piscine obligatoires). Puis les 3 dernières du classement (Vila de Cruces, Raíz, Portaria) ont laissé la place à 4 nouvelles : Lapa do Gato, Ferreiro, Pastora et Desassossego.</p>
       <h3>Disqualifiées</h3>${by("dq").map(goneCard).join("")}
       <h3>Pas disponible</h3>${by("rip").map(goneCard).join("")}
       <h3>Ne nous ont pas plu</h3>${by("nope").map(goneCard).join("")}`;
@@ -1187,7 +1330,7 @@
   $("#dots").addEventListener("click", onGo);
   $("#side").addEventListener("click", onGo);
   function renderSide() {
-    $("#side").innerHTML = `<h3>Les 10 maisons · voyage / pers.</h3>` + HOUSES.map((h, i) => `<button class="sitem ${i === current ? "on" : ""}" data-go="${i}">
+    $("#side").innerHTML = `<h3>Les ${HOUSES.length} maisons · voyage / pers.</h3>` + HOUSES.map((h, i) => `<button class="sitem ${i === current ? "on" : ""}" data-go="${i}">
       ${h.photos[0] ? `<img src="${h.photos[0]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="ph0"></i>`}
       <span><b>${i + 1}. ${esc(h.name)}</b><small>${h.country} · ${has2(h) ? "2 sem. ≈ " + eur(trip(h, 2)) : "1 sem. seulement : " + eur(trip(h, 1))}</small></span>
       <em>${me.scores[h.id] ? "★".repeat(me.scores[h.id]) : ""}</em></button>`).join("");
@@ -1367,10 +1510,10 @@
   window.addEventListener("online", () => { if (!live.ws) live.connect(); });
 
   /* Nouvelles maisons depuis le 6 déc. : montrées une fois à ceux qui étaient déjà venus voter */
-  const NEW_VER = "2026-12-07", NEW_IDS = ["boavista", "raiz", "portaria", "segade"];
+  const NEW_VER = "2026-12-07b", NEW_IDS = ["lapagato", "ferreiro", "pastora", "desassossego", "boavista", "segade"];
   function showNew(list) {
     $("#dTitle").textContent = list.length > 1 ? list.length + " nouvelles maisons" : "Nouvelle maison";
-    $("#dBody").innerHTML = `<p class="muted">Depuis ta dernière visite, la sélection a changé : 3 maisons ont été disqualifiées (bouton « Retirées » en haut). Les nouvelles ont toutes la clim et une piscine privée.</p>
+    $("#dBody").innerHTML = `<p class="muted">Depuis ta dernière visite, la sélection a changé : les maisons en bas du classement sont parties (bouton « Retirées » en haut) et de nouvelles sont arrivées. Toutes ont une piscine privée ; Casa da Pastora n'a pas la clim et le prix de Lapa do Gato est à négocier.</p>
       ${list.map(h => `<div class="gone newh">${h.photos[0] ? `<img src="${h.photos[0]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="noimg"></i>`}
         <div><b>${esc(h.name)}</b><small>${esc(h.place)} · ${h.country}</small>
         <p>${has2(h) ? `2 semaines (${esc(h.two.dates)}) : <b class="inl">${eur(h.two.total)}</b> · ≈ ${eur(trip(h, 2))} / pers. voyage complet` : `1 semaine : ${eur(h.total)}`}</p>
@@ -1391,6 +1534,7 @@
     if (list.length) showNew(list);
   }
 
+  $("#nh").textContent = HOUSES.length;
   layout(); renderVote(); renderResults();
   live.connect();
   if (!me.name) askName();
