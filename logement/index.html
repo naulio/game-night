@@ -337,10 +337,11 @@
   const AB = p => "https://a0.muscache.com/im/pictures/" + p + "?im_w=1200";
   const VERIF = "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, arrivée le 16 juillet 2027, départ le 23 juillet 2027 (7 nuits), relevé le 4 décembre 2026. Frais de service Airbnb compris.";
   const VERIF6 = "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, arrivée le 16 juillet 2027, départ le 23 juillet 2027 (7 nuits), relevé le 6 décembre 2026. Frais de service Airbnb compris.";
+  const NEAR_SRC = "Distance depuis la position de l'annonce (l'adresse exacte est donnée à la réservation), temps en voiture estimé. Lieux trouvés sur OpenStreetMap le 9 déc. 2026 : horaires et ouverture en juillet à vérifier.";
   const AB_FEES = "Taxe de séjour et caution éventuelles : affichées au moment de réserver. Le prix peut bouger d'ici là : il est vrai à la date du relevé.";
   const ALL_HOUSES = [
     {
-      id: "mourinho", pick: "Top 1", name: "Quinta de Mourinho", place: "Feitosa, Ponte de Lima (Viana do Castelo)", country: "Portugal", tone: "#2f6b3a", road: 138,
+      id: "mourinho", pick: "Finale", name: "Quinta de Mourinho", place: "Feitosa, Ponte de Lima (Viana do Castelo)", country: "Portugal", tone: "#2f6b3a", road: 138,
       photos: ["https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/3c9afcbb.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/43056d27.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/6ebc3120.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/0615ac84.jpg?impolicy=resizecrop&rw=1200&ra=fit", "https://media.vrbo.com/lodging/94000000/93170000/93169200/93169120/9df43eaf.jpg?impolicy=resizecrop&rw=1200&ra=fit"],
       total: 3414, ppnLabel: "≈ 38 €",
       price: { basis: "Vrbo en euros, formulaire rempli : 13 voyageurs, du samedi 17 au samedi 24 juillet 2027 (7 nuits) : 3 414 € taxes et frais compris (3 764 € sans la remise « réservation anticipée » de 350 €), relevé le 6 décembre 2026. L'arrivée le vendredi 16 est refusée : arrivée le samedi. L'ancien chiffre (≈ 3 100 €) venait d'une conversion depuis les dollars et était trop bas.", fees: "Linge de lit et serviettes fournis. Réservation « non remboursable » à ce tarif. Demande de réservation : l'hôte accepte ou non.", minStay: "Pas d'annonce Airbnb trouvée pour cette maison. Une villa de Ponte de Lima au texte presque identique existe sur Airbnb, mais ce n'est pas la même maison (4 546 €)." },
@@ -373,6 +374,7 @@
       rules: ["Arrivée dès 16 h", "Enfants acceptés", "Chiens acceptés", "Pas de détecteur de fumée ni de CO déclaré ; extincteur présent", "Enregistrement 111732/AL"],
       pros: ["Ton n°1 : 9,8/10 en avis", "Terrain de foot 1 ha + ping-pong + piscine sécurisée", "Wi-Fi confirmé (250+ Mbps)"],
       cons: ["Arrivée le samedi 17 (pas le vendredi 16)", "Réservation non remboursable", "Pas de billard (ping-pong seulement)"],
+      near: [["Courses", [["Supermarchés : Intermarché, Auchan, Pingo Doce", "≈ 2–3 min", "À l'entrée de Ponte de Lima : Intermarché Super et Auchan à 400 m, Pingo Doce à 500 m (l'annonce dit « Intermarché à 2 min »).", "41.75454,-8.58494"], ["Grosses courses : Continente Modelo, Aldi, Lidl", "≈ 3–5 min", "Continente Modelo à 700 m, Aldi à 900 m, Lidl à 2,4 km. Centre commercial Centro Ibérico à 1,4 km.", "41.75962,-8.58602"], ["Petite épicerie : Mercearia Tradicional", "≈ 4 min", "Épicerie de quartier à Ponte de Lima (1,6 km).", "41.76722,-8.58422"], ["Boulangerie : À Antiga (artisanale)", "≈ 3 min", "Boulangerie artisanale à 1 km. Autre : Momentos Únicos (1,3 km).", "41.75907,-8.57957"], ["Boucherie : Talho Viana", "≈ 3 min", "À 1,1 km, pratique pour le barbecue.", "41.76197,-8.58205"]]], ["Sortir", [["Cafés : Sabores e Segredos, Amor & Canela", "≈ 2 min", "Cafés et pâtisseries à 600 m – 1 km.", "41.75772,-8.58484"], ["Restaurants : Taberna Davila, Sonho do Capitão", "≈ 2 min", "À 600–900 m. Aussi Carne no Espeto, Restaurante Budapeste.", "41.75723,-8.58456"], ["Bars : Arte e Baco, Chusso Bar, Taberna Cadeia Velha", "≈ 5 min", "Petits bars du centre historique de Ponte de Lima (1,6–1,7 km), près du pont romain.", "41.76848,-8.58314"], ["Boîtes de nuit : Moon Light, Club Postilhão (Viana)", "≈ 25 min", "À Viana do Castelo (≈ 18–20 km). Autres : Cervannis et Moínho Club côté Braga (≈ 20 km).", "41.67329,-8.78124"]]], ["Activités", [["Nautique : Clube Náutico de Ponte de Lima", "≈ 3 min", "Kayak et canoë sur le Lima, à 1,3 km (l'annonce parle de sports nautiques à 3 min).", "41.76514,-8.59166"], ["Plage de rivière : Azenhas de Estorãos", "≈ 10 min", "Baignade en rivière à ≈ 6 km. Praia fluvial da Toca à ≈ 8 km.", "41.78529,-8.64464"], ["Bowling House Viana do Castelo", "≈ 25 min", "Bowling de la chaîne Bowling House, avenue de Cabo Verde à Viana (≈ 20 km). Il y en a aussi un à Braga.", "Bowling House Viana do Castelo"], ["Karting : Kivi Kart, Kartódromo de Viana", "≈ 25 min", "Deux pistes à Darque, Viana do Castelo (≈ 20 km). Kartódromo de Braga à ≈ 22 km.", "41.67941,-8.80709"], ["Parc aquatique : Sereia da Gelfa", "≈ 30 min", "Vila Praia de Âncora (≈ 23 km). Autre : parc aquatique de Vila Nova de Cerveira (≈ 24 km).", "41.79641,-8.86212"], ["Surf : écoles de Viana do Castelo", "≈ 30 min", "Xlife Surf School, centre de surf de Viana (≈ 22 km).", "41.68008,-8.82907"], ["Escape game : Braga Escape Game", "≈ 30 min", "À Braga (≈ 27 km).", "41.54480,-8.41560"]]]],
       url: "https://www.vrbo.com/11291299ha?startDate=2027-07-17&endDate=2027-07-24&adults=13", maps: "Feitosa Ponte de Lima"
     },
     {
@@ -626,7 +628,7 @@
       url: "https://www.airbnb.fr/rooms/883910092436327007?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "41.83208,-8.77258"
     },
     {
-      id: "antonio", pick: "Nouveau", name: "Casa António", place: "Padornelo, Paredes de Coura (Viana do Castelo)", country: "Portugal", tone: "#5a3d8a", road: 138,
+      id: "antonio", pick: "Finale", name: "Casa António", place: "Padornelo, Paredes de Coura (Viana do Castelo)", country: "Portugal", tone: "#5a3d8a", road: 138,
       photos: [AB("prohost-api/Hosting-43468245/original/48de4c56-b4d2-4bcd-a3df-82907ef97f4f.jpeg"), AB("miso/Hosting-43468245/original/dc91241d-4c97-4f85-bcc6-414995942a92.jpeg"), AB("miso/Hosting-43468245/original/9d7bf823-9135-4187-9826-907958ddfb39.jpeg"), AB("miso/Hosting-43468245/original/17b19270-1ece-4c74-9401-4ea1012a2e8d.jpeg"), AB("miso/Hosting-43468245/original/5a5c1501-7f9f-457e-a54d-5c6a63196d90.jpeg"), AB("miso/Hosting-43468245/original/026ca030-8aaa-445d-9d33-3664a3e8fcf2.jpeg"), AB("prohost-api/Hosting-43468245/original/1d5f0abd-cc88-451b-9795-ad4baf6dfaf6.jpeg"), AB("miso/Hosting-43468245/original/3c0a5817-8b00-4891-a875-7d1dd4824c26.jpeg")],
       total: 3691, ppnLabel: "≈ 41 €",
       price: { basis: VERIF + " Total : 3 691 €.", fees: AB_FEES, minStay: "Aussi sur Booking (8,7/10), mais Booking n'affiche aucun prix pour ces dates et 13 personnes." },
@@ -658,6 +660,7 @@
       rules: ["15 voyageurs max", "Animaux acceptés", "Non fumeur", "Pas de fête, calme à respecter", "Enregistrement 74288/AL"],
       pros: ["Clim + ping-pong + vélos + 1 ha de terrain", "Plage de rivière à 3 km", "4,83 ★ sur 42 avis"],
       cons: ["Pas de fête autorisée", "Océan à 40 min", "≈ 593 € par personne : juste sous 600"],
+      near: [["Courses", [["Supérette : Intermarché Contact", "≈ 4 min", "Petit Intermarché à Paredes de Coura (1,7 km), avec boulangerie. Minipreço / My Auchan à 2,3 km.", "41.91221,-8.55642"], ["Grosses courses : Valença (Lidl, Continente, Intermarché)", "≈ 20 min", "Valença à ≈ 14 km. Pingo Doce à Arcos de Valdevez (≈ 15 km). Mercadona et Gadis à Tui, en Espagne (≈ 16 km).", "42.02665,-8.63758"], ["Boulangerie : Padaria Jardim", "≈ 4 min", "À Paredes de Coura (1,9 km). Aussi Pastelaria Conselheiro (2 km).", "41.91113,-8.55941"], ["Boucherie : Talho Araújo", "≈ 4 min", "À Paredes de Coura (2 km).", "41.91306,-8.56131"]]], ["Sortir", [["Cafés : Café Central, Café do Pi", "≈ 4 min", "Centre de Paredes de Coura (2 km).", "41.91133,-8.55825"], ["Restaurant : Forno do Minho", "≈ 3 min", "À 1,4 km. Aussi Churrasqueira Carla, pizzerias Lagoa Azul et Romântica (2 km).", "41.91437,-8.55410"], ["Bars : Guppy Bar, PUB Albergaria", "≈ 4 min", "Centre de Paredes de Coura (2 km). La ville est connue pour son festival de musique (en août).", "41.91325,-8.56146"], ["Boîtes de nuit : Fim do Mundo, Velvet, Pagode (Monção)", "≈ 25 min", "Vers Monção, à ≈ 14–16 km.", "42.06085,-8.51077"]]], ["Activités", [["Plage de rivière de Casaldate", "≈ 2 min", "À moins de 1 km. Plage du Taboão à 2,4 km.", "41.91494,-8.53499"], ["Mini-golf + cinéma du Centro Cultural", "≈ 4 min", "À Paredes de Coura (2,2 km).", "41.91142,-8.56275"], ["Parc aquatique de Vila Nova de Cerveira", "≈ 25 min", "À ≈ 17 km.", "41.93744,-8.74866"], ["Karting : Go-Kart Porriño (Espagne)", "≈ 30 min", "À ≈ 26 km. Kivi Kart à Viana do Castelo (≈ 35 km).", "42.14210,-8.63370"], ["Trampolines : Diver Jump (Nigrán)", "≈ 40 min", "En Espagne, à ≈ 32 km. Paintball Radiación à Vigo (≈ 30 km).", "42.13243,-8.79725"], ["Bowling : A Boleira, Bolera Samil (Vigo)", "≈ 45 min", "À ≈ 37–38 km. Bowling House de Viana do Castelo à ≈ 45 min aussi.", "42.23876,-8.71589"], ["Escape game : Eskapark (Vigo)", "≈ 45 min", "À ≈ 36 km.", "42.21953,-8.70362"], ["Surf : Moledo, Vila Praia de Âncora", "≈ 40 min", "À ≈ 28–30 km.", "41.84888,-8.87013"]]]],
       url: "https://www.airbnb.fr/rooms/43468245?adults=13&check_in=2027-07-16&check_out=2027-07-23", maps: "41.92197,-8.5409"
     },
     {
@@ -835,7 +838,7 @@
       url: "https://www.airbnb.fr/rooms/27625320?adults=13&check_in=2027-07-17&check_out=2027-07-24", maps: "42.53,-8.4366"
     },
     {
-      id: "boavista", pick: "Nouveau · clim", name: "Casa da Boavista", place: "Gémeos, Celorico de Basto (Braga)", country: "Portugal", tone: "#2f5f6b", road: 138,
+      id: "boavista", pick: "Finale", name: "Casa da Boavista", place: "Gémeos, Celorico de Basto (Braga)", country: "Portugal", tone: "#2f5f6b", road: 138,
       photos: [AB("hosting/Hosting-3130705/original/b4395238-29c7-4559-a9bd-fd935810264a.jpeg"), AB("hosting/Hosting-3130705/original/34c87683-1230-4a84-b67d-b1f8a03326cc.jpeg"), AB("hosting/Hosting-3130705/original/133d8f1e-996b-47d7-a55b-95a66c154aca.jpeg"), AB("hosting/Hosting-3130705/original/117d7335-9498-44d6-bbd1-223d34ac8244.jpeg"), AB("hosting/Hosting-3130705/original/8a670dc3-3c6d-4121-ae54-dc81a9a00575.jpeg"), AB("hosting/Hosting-3130705/original/cc27a82d-6c33-4333-a15c-04eb413abb24.jpeg"), AB("hosting/Hosting-3130705/original/a665423f-b208-47ce-8771-075469105254.jpeg"), AB("hosting/Hosting-3130705/original/f3637e12-bbab-45fe-9100-dbc6b17e37c8.jpeg"), AB("hosting/Hosting-3130705/original/4f42eed6-fe01-471b-900e-6b388b0e55a8.jpeg")],
       total: 2448, ppnLabel: "≈ 27 €",
       price: { basis: "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, du samedi 17 au samedi 24 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 2 448 €. Frais de service Airbnb compris. Arrivée le vendredi 16 refusée par le calendrier (« Veuillez indiquer une autre date d'arrivée »).", fees: AB_FEES, minStay: "Annulation gratuite avant le 17 juin 2027." },
@@ -867,6 +870,7 @@
       rules: ["16 voyageurs et plus", "Pas d'animaux", "Non fumeur", "Pas de fête", "Enregistrement 3285"],
       pros: ["Le moins cher pour 2 semaines : 4 895 €", "Une salle de bain par chambre + clim", "À ≈ 35 min de Fafe"],
       cons: ["Arrivée le samedi 17 (pas le vendredi 16)", "Pas de billard", "Plage à ≈ 1 h 15"],
+      near: [["Courses", [["Supermarchés : Pingo Doce, Continente Bom Dia", "≈ 2 min", "À ≈ 1 km, à Celorico de Basto.", "41.40053,-7.98888"], ["Grosses courses : Fafe (Mercadona, Continente, Aldi)", "≈ 25 min", "Mercadona, Continente, Intermarché Super et Aldi à Fafe (≈ 15 km). Lidl et Continente Modelo à Amarante (≈ 15 km).", "41.44640,-8.16206"], ["Boulangerie : Camélias", "≈ 1 min", "À 400 m. Aussi Padaria A Bijou (900 m) et Art Cake (600 m). La maison propose aussi du pain frais livré le matin (annonce, payant).", "41.39202,-8.00047"], ["Boucherie : Talhos Novos", "≈ 1 min", "À 500 m.", "41.39002,-7.99932"]]], ["Sortir", [["Restaurants : Os Grilos, Sal & Brasa", "≈ 1 min", "Os Grilos à 100 m, Sal & Brasa et A Ribeira à 400 m, pizzeria Don Corleone à 600 m.", "41.39324,-7.99683"], ["Bars : Cubo Lounge, Dois Moinhos", "≈ 2 min", "À 400–700 m. Hangar de Basto à ≈ 3 km.", "41.39202,-8.00065"], ["Boîtes de nuit : Giannini, Hôtel Musique (Amarante)", "≈ 20 min", "À Amarante (≈ 15 km). Andrómeda Superclub et Bclub à Vila Real (≈ 30 min).", "41.31585,-8.14385"]]], ["Activités", [["Plage de rivière de Fermil", "≈ 6 min", "Sur le Tâmega (≈ 4 km). Praia fluvial do Caneiro à ≈ 11 km.", "41.42752,-7.98471"], ["Mini-golf", "≈ 6 min", "À ≈ 4 km.", "41.41036,-7.95595"], ["Bowling : Zona Bowling Fafe", "≈ 20 min", "À Fafe (≈ 14 km). Bowling House Guimarães à ≈ 35 min.", "41.45438,-8.14203"], ["Karting de Fafe", "≈ 20 min", "Kartódromo de Fafe (≈ 14–18 km).", "41.45765,-8.13763"], ["Cinéma : Amarante", "≈ 20 min", "Cinema Teixeira de Pascoaes (≈ 15 km). Cinémas NOS à Vila Real.", "41.27212,-8.08265"], ["Parcs aquatiques : Fafe, Amarante", "≈ 25 min", "Parque Aquático de Fafe (≈ 16 km), Amarante (≈ 18 km).", "41.43918,-8.18237"], ["Escape room : Umbra (Vila Real)", "≈ 30 min", "À ≈ 25 km.", "41.30805,-7.72202"], ["Paintball : NaturWaterPark", "≈ 40 min", "Vila Real (≈ 33 km).", "41.25566,-7.65034"]]]],
       url: "https://www.airbnb.fr/rooms/3130705?adults=13&check_in=2027-07-17&check_out=2027-07-31", maps: "41.39423,-7.99724"
     },
     {
@@ -974,7 +978,7 @@
       url: "https://www.booking.com/hotel/pt/quinta-de-mesquitela.fr.html?checkin=2027-07-16&checkout=2027-07-30&group_adults=13&no_rooms=1&group_children=0", maps: "40.58521,-7.74502"
     },
     {
-      id: "ferreiro", pick: "Nouveau · clim", name: "Casa do Ferreiro", place: "Vilariño, Cambados (Pontevedra)", country: "Espagne", tone: "#1f5b6b",
+      id: "ferreiro", pick: "Finale", name: "Casa do Ferreiro", place: "Vilariño, Cambados (Pontevedra)", country: "Espagne", tone: "#1f5b6b",
       photos: ["https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e8d5eff15.webp", "https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e81976c91.webp", "https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e81ed7b3e.webp", "https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e8249a784.webp", "https://webp.er2.co/es/pontevedra/0000000003093/750/62c3e82b4cc95.webp"],
       total: 3290, ppnLabel: "≈ 36 €",
       price: { basis: "Prix affiché par EscapadaRural après avoir rempli le formulaire : 13 personnes, du 16 au 23 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 3 290 €. Pour 2 semaines : 6 580 €.", fees: "Acompte de 50 %. Pas de caution. Taxe de séjour : non indiquée.", minStay: "Annulation gratuite avant le 1er juillet 2027. Le propriétaire confirme la réservation." },
@@ -1005,6 +1009,7 @@
       rules: ["15 personnes maximum", "Arrivée à partir de 18 h, départ avant 11 h", "Acompte de 50 %", "Annonce EscapadaRural"],
       pros: ["Clim dans les 6 chambres doubles, chacune avec sa salle de bain", "Plages à 15–20 min, Cambados à 2 km", "2 semaines : 6 580 €"],
       cons: ["Pas de jeux (billard, ping-pong)", "≈ 2 h 10 de Fafe", "Dates à faire confirmer par le propriétaire"],
+      near: [["Courses", [["Supermarché à pied : Lidl", "300 m", "Lidl à 300 m de la maison.", "42.51641,-8.79746"], ["Mercadona", "≈ 2 min", "À 1 km (l'annonce dit 500 m). Froiz, Gadis, Eroski et Dia à Cambados (1,6–2 km).", "42.51681,-8.80578"], ["Grosses courses : Alcampo (Vilagarcía)", "≈ 15 min", "Hypermarché Alcampo + Supeco à ≈ 9 km. Aldi à ≈ 9 km côté Sanxenxo.", "42.59515,-8.75565"], ["Boulangeries : Aquisgrán, Helenca", "≈ 4 min", "Centre de Cambados (1,7 km). Aussi Anita (1,9 km).", "42.51822,-8.81387"], ["Marché au poisson de Cambados", "≈ 4 min", "Poisson et fruits de mer du jour sur la place du marché (annonce).", "Praza de Abastos Cambados"]]], ["Sortir", [["Restaurants : Ribadomar, A Casa da Leña", "≈ 3 min", "Fruits de mer à Cambados (1,5–1,7 km). Furancho D'Andrade à 1,4 km.", "42.51813,-8.81225"], ["Vin Albariño : vinothèques de Fefiñáns", "≈ 4 min", "Vinoteca Ribeira de Fefiñáns, Vago Viños… Cambados est la capitale de l'Albariño.", "42.51796,-8.81600"], ["Bars : Velvet, A Leria, Brothers, Aquelarre", "≈ 4 min", "Une dizaine de bars dans le centre de Cambados (1,7 km), quartier de Fefiñáns.", "42.51791,-8.81439"], ["Boîte de nuit : Harbour (Vilagarcía)", "≈ 15 min", "À ≈ 9,5 km. L'été, autres boîtes à Sanxenxo et Portonovo (≈ 20 min).", "42.59902,-8.76808"]]], ["Activités", [["Plage : Praia da Alameda", "≈ 4 min", "Plage de la ría à 2 km. Praia da Torre à 2,5 km.", "42.50957,-8.81787"], ["Plage de A Lanzada (surf, kitesurf)", "≈ 20 min", "Grande plage de l'océan (≈ 10 km), écoles de surf.", "42.44730,-8.87984"], ["Kayak : club O Muíño", "≈ 4 min", "Club de canoë à 2 km.", "42.51515,-8.76635"], ["O Grove et l'île de A Toxa", "≈ 15 min", "Port, centres commerciaux et sorties en bateau à O Grove (≈ 6 km).", "42.48464,-8.85093"], ["Cinéma : Multicines Gran Arousa", "≈ 15 min", "Vilagarcía de Arousa (≈ 9 km).", "42.59871,-8.76762"], ["Karting : Kart Sanxenxo", "≈ 20 min", "À ≈ 13 km.", "42.41485,-8.86612"], ["Paintball Rías Baixas", "≈ 30 min", "Cerdedo-Cotobade (≈ 20 km).", "42.50253,-8.54654"], ["Bowling : A Boleira, Bolera Samil (Vigo)", "≈ 40 min", "À ≈ 32–34 km. Escape game Eskapark à Vigo aussi.", "42.23876,-8.71589"]]]],
       url: "https://www.escapadarural.com/casa-rural/pontevedra/casa-do-ferreiro/precios?dateIn=16-07-2027&dateOut=30-07-2027&capacity=13", maps: "42.51598,-8.79357"
     },
     {
@@ -1042,7 +1047,7 @@
       url: "https://www.escapadarural.com/casa-rural/pontevedra/a-casa-da-pastora/precios?dateIn=16-07-2027&dateOut=30-07-2027&capacity=13", maps: "42.65787,-8.45495"
     },
     {
-      id: "desassossego", pick: "Nouveau · clim", name: "Casa do Desassossego", place: "Riba de Mouro, Monção (Viana do Castelo)", country: "Portugal", tone: "#3b2f6b",
+      id: "desassossego", pick: "Finale", name: "Casa do Desassossego", place: "Riba de Mouro, Monção (Viana do Castelo)", country: "Portugal", tone: "#3b2f6b",
       photos: [AB("prohost-api/Hosting-1538269543668136903/original/6afafe8e-32c3-4bdf-8ce3-435f32a53b92.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/ec6bbb0d-7182-4fac-b4fd-4cb18403b3cb.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/b041a968-e963-4435-b5d4-73f9c198ee2c.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/1144eb09-9585-4202-9605-f448c974b79a.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/f4daf92a-3383-48a6-ab44-4ee0c262f9a9.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/006c14a0-e933-41d3-8db3-15ce8255788e.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/d9580b6e-82f0-42b2-9899-a4ade9ac73a5.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/80f68711-a5fd-417c-bdf9-07ead3299d73.jpeg"), AB("prohost-api/Hosting-1538269543668136903/original/52173720-c9a5-43aa-9f2a-87e8484843e0.jpeg")],
       total: 3304, ppnLabel: "≈ 36 €",
       price: { basis: "Prix total affiché par Airbnb après avoir rempli le formulaire : 13 voyageurs, du 16 au 23 juillet 2027 (7 nuits), relevé le 7 décembre 2026 : 3 304 €. Frais de service Airbnb compris. Pour 2 semaines : 5 948 € (6 720 € sur Vrbo).", fees: AB_FEES, minStay: "Annulation gratuite avant le 16 juin 2027." },
@@ -1072,6 +1077,7 @@
       rules: ["13 voyageurs maximum", "Animaux acceptés", "Non fumeur", "Horaires de calme"],
       pros: ["Une salle de bain par suite + clim + sauna", "Maison de maître en pierre, au calme", "2 semaines : 5 948 €"],
       cons: ["Peu d'avis sur Airbnb (3)", "Pas de billard", "13e couchage : lit d'appoint ou canapé"],
+      near: [["Courses", [["Épicerie du village", "≈ 1 min", "Petite épicerie à 300 m et café-épicerie Cruzeiro à 500 m. Boucherie au village (100 m).", "42.03539,-8.33335"], ["Boulangerie : Padaria Merufe", "≈ 10 min", "À ≈ 5 km.", "42.03125,-8.39392"], ["Supermarchés : Melgaço (Continente, Intermarché)", "≈ 20 min", "Continente Bom Dia, Intermarché Contact, My Auchan à Melgaço (≈ 10 km). Eroski et Dia à Arbo, en Espagne.", "42.10814,-8.26456"], ["Grosses courses : Monção (Continente, Lidl, Pingo Doce)", "≈ 25 min", "Continente Modelo, Lidl, Intermarché, Pingo Doce à Monção (≈ 14 km). Mercadona à Ponteareas, en Espagne (≈ 21 km).", "42.07279,-8.49683"]]], ["Sortir", [["Restaurant : Café-restaurante Lala (Tangil)", "≈ 8 min", "À ≈ 4 km. Restaurante Jardim à ≈ 5,5 km.", "41.99994,-8.35459"], ["Bars au bord de l'eau : Sr. do Rio, Mouro à Vista", "≈ 12 min", "À la plage de rivière de Ponte do Mouro (≈ 7 km).", "42.07333,-8.39488"], ["Boîtes de nuit : Oh My God, Chez Manu, Fábrika (Monção)", "≈ 25 min", "À Monção (≈ 12–15 km). Aussi Fim do Mundo et Pagode.", "42.07811,-8.47306"]]], ["Activités", [["Randonnée : Serra da Peneda (parc du Gerês)", "sur place", "Village de montagne, sentiers depuis la maison (annonce).", "42.0332,-8.3325"], ["Plage de rivière de Ponte do Mouro", "≈ 12 min", "Baignade + bars (≈ 7 km). Messegães aussi à ≈ 7 km.", "42.07349,-8.39489"], ["Cinéma : Casa das Artes (Arcos de Valdevez)", "≈ 30 min", "À ≈ 22 km.", "41.84752,-8.41709"], ["Kayak : Penedo Teimporta", "≈ 30 min", "Club de canoë sur le Minho (≈ 22 km).", "42.05625,-8.60303"], ["Karting : Go-Kart Porriño (Espagne)", "≈ 35 min", "À ≈ 28 km.", "42.14210,-8.63370"], ["Parc aquatique de Vila Nova de Cerveira", "≈ 45 min", "À ≈ 36 km.", "41.93744,-8.74866"], ["Bowling : A Boleira (Vigo)", "≈ 50 min", "À ≈ 39 km. Escape game et trampolines à Vigo et Nigrán aussi.", "42.23876,-8.71589"]]]],
       url: "https://www.airbnb.fr/rooms/1538269543668136903?adults=13&check_in=2027-07-16&check_out=2027-07-30", maps: "42.03320,-8.33250"
     }
   ];
@@ -1082,14 +1088,22 @@
     roja: { g: "nope", why: "Dernière du classement : que des 2 et des 3.", note: "2,5/5 · 4 votes" },
     gondar: { g: "nope", why: "Belles prestations (piscine, salle de jeux), mais logement pas assez grand pour 13 et peu motivant : 3/5 pour tout le monde.", note: "3/5 · 4 votes" },
     /* Retirées le 7 déc. 2026 : la note du groupe est calculée en direct à partir des votes */
-    outeiro: { g: "dq", why: "Elle avait tout : piscine, tennis, billard, baby-foot, clim, une salle de bain par chambre. Elle aurait eu 5 étoiles. Mais l'hôte habite sur le domaine, dans une 3e maison : pas assez d'intimité pour nous." },
-    monteirinho: { g: "dq", why: "Pas de climatisation (ventilateurs seulement). En plein mois de juillet, impossible." },
-    cruces: { g: "nope", why: "En bas du classement (3,3/5) et pas de clim : remplacée le 7 déc. 2026." },
-    raiz: { g: "nope", why: "Avant-dernière du classement, et seulement 3 salles de bain pour 13 : remplacée le 7 déc. 2026." },
-    portaria: { g: "nope", why: "Dernière du classement : remplacée le 7 déc. 2026." },
-    eira: { g: "dq", why: "Trop chère : 7 777 € la maison pour 2 semaines, soit ≈ 1 073 € par personne voyage complet, alors que Mourinho, Paxariñas ou Casa António coûtent moins cher." }
+    outeiro: { g: "dq", why: "Elle avait tout : piscine, tennis, billard, baby-foot, clim, une salle de bain par chambre. Elle aurait eu 5 étoiles. Mais l'hôte habite sur le domaine, dans une 3e maison : pas assez d'intimité pour nous.", note: "4/5 · 1 vote" },
+    monteirinho: { g: "dq", why: "Pas de climatisation (ventilateurs seulement). En plein mois de juillet, impossible.", note: "2/5 · 1 vote" },
+    paxarinas: { g: "nope", why: "Éliminée le 9 déc. 2026 : on garde 5 finalistes pour le vote final.", note: "3/5 · 4 votes" },
+    venda: { g: "nope", why: "Éliminée le 9 déc. 2026 : on garde 5 finalistes pour le vote final.", note: "2,5/5 · 4 votes" },
+    rosa: { g: "nope", why: "Éliminée le 9 déc. 2026 : on garde 5 finalistes pour le vote final.", note: "3/5 · 4 votes" },
+    segade: { g: "nope", why: "Éliminée le 9 déc. 2026 : on garde 5 finalistes pour le vote final.", note: "2,7/5 · 3 votes" },
+    lapagato: { g: "nope", why: "Éliminée le 9 déc. 2026 : on garde 5 finalistes pour le vote final.", note: "2/5 · 3 votes" },
+    pastora: { g: "nope", why: "Éliminée le 9 déc. 2026 : on garde 5 finalistes pour le vote final.", note: "1,3/5 · 3 votes" },
+    cruces: { g: "nope", why: "En bas du classement (3,3/5) et pas de clim : remplacée le 7 déc. 2026.", note: "3,3/5 · 4 votes" },
+    raiz: { g: "nope", why: "Avant-dernière du classement, et seulement 3 salles de bain pour 13 : remplacée le 7 déc. 2026.", note: "3/5 · 1 vote" },
+    portaria: { g: "nope", why: "Dernière du classement : remplacée le 7 déc. 2026.", note: "1/5 · 1 vote" },
+    eira: { g: "dq", why: "Trop chère : 7 777 € la maison pour 2 semaines, soit ≈ 1 073 € par personne voyage complet, alors que Mourinho, Paxariñas ou Casa António coûtent moins cher.", note: "3/5 · 1 vote" }
   };
-  const HOUSES = ALL_HOUSES.filter(h => !GONE[h.id]);
+  /* Finale du 9 déc. 2026, dans l'ordre des notes de Lucas */
+  const ORDER = ["mourinho", "antonio", "ferreiro", "desassossego", "boavista"];
+  const HOUSES = ORDER.map(id => ALL_HOUSES.find(h => h.id === id)).filter(h => h && !GONE[h.id]);
   const REMOVED = ALL_HOUSES.filter(h => GONE[h.id]);
 
   const $ = s => document.querySelector(s);
@@ -1116,6 +1130,8 @@
   const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const me = store.me || (store.me = { id: "v" + randomId(10), name: "", scores: {}, t: 0 });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* stockage bloqué */ } };
+  /* 9 déc. 2026 : finale à 5 maisons, tous les votes repartent de zéro (le prénom est gardé) */
+  if (store.round !== 2) { store.round = 2; me.scores = {}; me.t = 0; store.others = {}; save(); }
   const voters = new Map();
   /* Copie locale des votes des autres : si le serveur public oublie une partie, on la republie */
   store.others = store.others || {};
@@ -1164,6 +1180,7 @@
         </div>
         <div><h3>Sur place</h3><div class="chips">${h.equip.map((e, k) => `<button class="chip tap ${e[2] ? "star" : ""}" ${d("equip", ` data-k="${k}"`)}>${esc(e[0])}</button>`).join("")}</div></div>
         <div><h3>À proximité</h3><div class="rows">${h.acts.map((a, k) => `<button class="row tap" ${d("act", ` data-k="${k}"`)}><span>${esc(a[0])}</span><b>${esc(a[1])}</b></button>`).join("")}</div></div>
+        ${(h.near || []).map((g, gi) => `<div><h3>${esc(g[0])}</h3><div class="rows">${g[1].map((a, k) => `<button class="row tap" ${d("near", ` data-k="${gi * 100 + k}"`)}><span>${esc(a[0])}</span><b>${esc(a[1])}</b></button>`).join("")}</div></div>`).join("")}
         <div><h3>En bref</h3><div class="proscons">${h.pros.map(p => `<p>${esc(p)}</p>`).join("")}${h.cons.map(p => `<p class="con">${esc(p)}</p>`).join("")}</div></div>
         <div class="rows full">
           <button class="row tap" ${d("rules")}><span>Règles de la maison</span><b>${h.rules.length}</b></button>
@@ -1248,6 +1265,9 @@
       const e = h.equip[k]; title = e[0]; body = `<p>${esc(e[1])}</p>`;
     } else if (kind === "act") {
       const a = h.acts[k]; title = a[0]; body = `<p><b>${esc(a[1])}</b></p><p>${esc(a[2])}</p>`;
+    } else if (kind === "near") {
+      const a = h.near[Math.floor(k / 100)][1][k % 100]; title = a[0];
+      body = `<p><b>${esc(a[1])}</b> en voiture (estimation)</p><p>${esc(a[2])}</p><p><a class="btn primary" style="padding:0 22px;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[3])}" target="_blank" rel="noopener">Voir sur la carte</a></p><p class="muted">${esc(NEAR_SRC)}</p>`;
     } else if (kind === "rules") {
       title = "Règles de la maison"; body = `<ul>${h.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul>`;
     }
@@ -1270,7 +1290,7 @@
   function showGone() {
     const by = g => REMOVED.filter(h => GONE[h.id].g === g);
     $("#dTitle").textContent = "Maisons retirées";
-    $("#dBody").innerHTML = `<p class="muted">Le 6 décembre 2026, 4 maisons sont sorties du top. Le 7 décembre, 3 des nouvelles ont été disqualifiées et remplacées par Casa da Boavista, Quinta da Raíz et Maison da Portaria (clim et piscine obligatoires). Puis les 3 dernières du classement (Vila de Cruces, Raíz, Portaria) ont laissé la place à 4 nouvelles : Lapa do Gato, Ferreiro, Pastora et Desassossego.</p>
+    $("#dBody").innerHTML = `<p class="muted">Le 6 décembre 2026, 4 maisons sont sorties du top. Le 7 décembre, 3 des nouvelles ont été disqualifiées et remplacées par Casa da Boavista, Quinta da Raíz et Maison da Portaria (clim et piscine obligatoires). Puis les 3 dernières du classement (Vila de Cruces, Raíz, Portaria) ont laissé la place à 4 nouvelles : Lapa do Gato, Ferreiro, Pastora et Desassossego. Le 9 décembre, finale : 5 maisons gardées, 6 éliminées, et tous les votes remis à zéro (notes ci-dessous figées au 9 décembre).</p>
       <h3>Disqualifiées</h3>${by("dq").map(goneCard).join("")}
       <h3>Pas disponible</h3>${by("rip").map(goneCard).join("")}
       <h3>Ne nous ont pas plu</h3>${by("nope").map(goneCard).join("")}`;
@@ -1432,7 +1452,7 @@
 
   /* ---------- Direct : petit client MQTT 3.1.1 sur WebSocket (comme Game Night) ---------- */
   const BROKER = params.get("broker") || "wss://broker.emqx.io:8084/mqtt";
-  const TOPIC = "fafe-trip-logement/v1/" + ROOM + "/";
+  const TOPIC = "fafe-trip-logement/v2/" + ROOM + "/";
   const te = new TextEncoder(), td = new TextDecoder();
   const u16 = n => [(n >> 8) & 255, n & 255];
   const mstr = s => u16(te.encode(s).length).concat(Array.from(te.encode(s)));
@@ -1510,10 +1530,10 @@
   window.addEventListener("online", () => { if (!live.ws) live.connect(); });
 
   /* Nouvelles maisons depuis le 6 déc. : montrées une fois à ceux qui étaient déjà venus voter */
-  const NEW_VER = "2026-12-07b", NEW_IDS = ["lapagato", "ferreiro", "pastora", "desassossego", "boavista", "segade"];
+  const NEW_VER = "2026-12-09", NEW_IDS = ORDER;
   function showNew(list) {
-    $("#dTitle").textContent = list.length > 1 ? list.length + " nouvelles maisons" : "Nouvelle maison";
-    $("#dBody").innerHTML = `<p class="muted">Depuis ta dernière visite, la sélection a changé : les maisons en bas du classement sont parties (bouton « Retirées » en haut) et de nouvelles sont arrivées. Toutes ont une piscine privée ; Casa da Pastora n'a pas la clim et le prix de Lapa do Gato est à négocier.</p>
+    $("#dTitle").textContent = "Finale : " + HOUSES.length + " maisons";
+    $("#dBody").innerHTML = `<p class="muted">C'est la finale : on garde 5 maisons, les autres sont dans « Retirées ». Tous les votes ont été remis à zéro : note les 5 maisons, même si tu l'avais déjà fait. Nouveau : supermarchés, boulangeries, bars, boîtes et activités autour de chaque maison (touche une ligne pour la voir sur la carte).</p>
       ${list.map(h => `<div class="gone newh">${h.photos[0] ? `<img src="${h.photos[0]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="noimg"></i>`}
         <div><b>${esc(h.name)}</b><small>${esc(h.place)} · ${h.country}</small>
         <p>${has2(h) ? `2 semaines (${esc(h.two.dates)}) : <b class="inl">${eur(h.two.total)}</b> · ≈ ${eur(trip(h, 2))} / pers. voyage complet` : `1 semaine : ${eur(h.total)}`}</p>
